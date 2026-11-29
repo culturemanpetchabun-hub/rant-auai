@@ -1,0 +1,394 @@
+<title>ฆ้องวงเล็ก 3 มิติ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pridi:wght@500;600&family=Sarabun:wght@400;600&display=swap">
+<style>
+/* layout: เวทีโมเดลเต็มความกว้าง ปุ่มมุมมองลอยบนเวที แถบควบคุมและแป้นโน้ตอยู่ใต้เวที */
+:root{
+  --bg:#eceeea;--panel:#ffffff;--fg:#1e2420;--mut:#5b645d;--line:#d3d8d1;
+  --brass:#8f6510;--brass-soft:#f3e6c4;--lacquer:#a12531;
+  --stage1:#fbfaf6;--stage2:#d6d9d1;
+  --f-display:'Pridi',Georgia,serif;--f-body:'Sarabun',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121513;--panel:#1b201d;--fg:#e8ebe7;--mut:#9ba49d;--line:#2e3631;
+  --brass:#e0b453;--brass-soft:#3a2f17;--lacquer:#ec6b77;--stage1:#2c322e;--stage2:#0d100e;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121513;--panel:#1b201d;--fg:#e8ebe7;--mut:#9ba49d;--line:#2e3631;
+  --brass:#e0b453;--brass-soft:#3a2f17;--lacquer:#ec6b77;--stage1:#2c322e;--stage2:#0d100e;color-scheme:dark}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+h1{font-family:var(--f-display);font-weight:600;font-size:1.65rem;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:.95rem}
+.stage{position:relative;height:clamp(360px,68vh,760px);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,var(--stage1),var(--stage2));border:1px solid var(--line)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.views{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.views button{pointer-events:auto}
+.hitinfo{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);font-size:.92rem;font-variant-numeric:tabular-nums;pointer-events:none}
+.hitinfo b{font-family:var(--f-display);font-size:1.1rem;color:var(--brass);margin-right:4px}
+button,select,input[type=number]{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--brass)}
+button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);color:var(--panel);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.bar label{display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--brass);width:140px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.88rem;border:1px solid var(--line);color:var(--mut)}
+.chip.syn::before,.chip.real::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lacquer)}
+.chip.real::before{background:#2f9a5b}
+.keys{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}
+.key{display:grid;justify-items:center;padding:6px 0 4px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:background .12s}
+.key .n{font-family:var(--f-display);font-size:1.15rem;line-height:1.3}
+.key .k{font-size:.72rem;color:var(--mut);letter-spacing:.06em}
+.key.on{background:var(--brass-soft);border-color:var(--brass)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.panel h2{font-family:var(--f-display);font-weight:500;font-size:1.1rem;margin:0}
+.tune{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tune label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px;font-size:.9rem}
+.tune input{width:100%;min-width:0;padding:4px 6px;font-variant-numeric:tabular-nums;cursor:text}
+.mut{color:var(--mut);font-size:.9rem;margin:0}
+.err{color:var(--lacquer)}
+@media (max-width:720px){
+  .keys{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .stage{height:clamp(320px,58vh,560px)}
+  h1{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){.key{transition:none}}
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+'use strict';
+/* ===== ข้อมูลเครื่องดนตรี ===== */
+// ชื่อโน้ต 18 ลูก เรียงจากลูกเสียงต่ำ (ซ้ายล่าง) วนขึ้นด้านบนไปลูกเสียงสูง (ขวาล่าง) ตรงกับแอปฝึกตี
+const GL=['ทฺ','ดฺ','รฺ','มฺ','ฟฺ','ซฺ','ลฺ','ทฺ','ด','ร','ม','ฟ','ซ','ล','ท','ดํ','รํ','มํ'];
+// ความถี่ตั้งต้น (Hz): มาตราเสียงไทย 7 เสียงเท่า ใช้สูตรเดียวกับแอปฝึกตี  แก้ค่าได้ที่นี่หรือในแผง "ปรับความถี่"
+const DEFAULT_FREQ=GL.map((_,j)=>Math.round(392*Math.pow(2,(j-5)/7)*10)/10);
+// ปุ่มแป้นพิมพ์ (ใช้ตำแหน่งปุ่ม จึงใช้ได้แม้เปิดแป้นภาษาไทย)
+const KEYCODES=['KeyA','KeyS','KeyD','KeyF','KeyG','KeyH','KeyJ','KeyK','KeyL','KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY','KeyU','KeyI','KeyO'];
+const KEYLAB=KEYCODES.map(c=>c.slice(3));
+// ตำแหน่งลูกฆ้อง วัดจากภาพอ้างอิงมุมบน (พิกัดภาพ px, จุดศูนย์กลางวง 249,258; 100 px = 1 หน่วย)
+const GPX=[[78,337],[50,286],[52,233],[62,183],[88,140],[125,107],[170,86],[213,72],[258,68],[302,72],[346,85],[384,110],[414,145],[437,187],[447,230],[447,272],[437,314],[410,354]];
+const GONGS=GPX.map(([x,y],j)=>({x:(x-249)/100,z:(y-258)/100,r:0.295-j*0.0042}));
+const FREQ_KEY='gong3d.freqs.v1';
+function loadFreqs(){try{const a=JSON.parse(localStorage.getItem(FREQ_KEY));if(Array.isArray(a)&&a.length===18&&a.every(v=>v>20&&v<8000))return a}catch(e){}return DEFAULT_FREQ.slice()}
+function saveFreqs(a){try{localStorage.setItem(FREQ_KEY,JSON.stringify(a))}catch(e){}}
+
+/* ===== เสียง ===== */
+const AU={ctx:null,master:null,vol:.7,freqs:loadFreqs(),sample:null};
+function audioInit(){
+  if(!AU.ctx){
+    const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();
+    const comp=AU.ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.attack.value=.002;comp.release.value=.2;
+    AU.master=AU.ctx.createGain();AU.master.gain.value=AU.vol;AU.master.connect(comp).connect(AU.ctx.destination);
+  }
+  if(AU.ctx.state==='suspended')AU.ctx.resume();
+  return AU.ctx;
+}
+function setVolume(v){AU.vol=v;if(AU.master)AU.master.gain.setTargetAtTime(v,AU.ctx.currentTime,.02)}
+function playGong(j,vel=1){
+  const ctx=audioInit(),t=ctx.currentTime+.004,f=AU.freqs[j];
+  if(AU.sample){
+    const s=AU.sample,per=s.bufs.length===18,src=ctx.createBufferSource(),g=ctx.createGain();
+    src.buffer=per?s.bufs[j]:s.bufs[0];src.playbackRate.value=per?1:f/AU.freqs[s.ref];
+    g.gain.value=vel;src.connect(g).connect(AU.master);src.start(t);return;
+  }
+  // เสียงสังเคราะห์: ฆ้องมีปุ่ม เสียงพื้นฐานชัด มีเสียงย่อยที่ไม่เป็นฮาร์โมนิกแท้ และเสียงสั่นพริ้วจากผิวโลหะไม่สมมาตร
+  const bus=ctx.createGain(),lp=ctx.createBiquadFilter(),sz=j/17,len=2.9-1.5*sz;
+  lp.type='lowpass';lp.frequency.value=Math.min(16000,f*9);bus.gain.value=.34*vel;
+  bus.connect(lp).connect(AU.master);
+  [[1,1,1],[1.5,.10,.35],[2.02,.42,.55],[2.98,.22,.32],[4.15,.11,.2],[5.6,.05,.12]].forEach(([r,a,d],q)=>{
+    [-1,1].forEach(sg=>{
+      const o=ctx.createOscillator(),g=ctx.createGain(),fr=f*r*(1+sg*.0011*(q+1));
+      o.type='sine';o.frequency.setValueAtTime(fr*1.006,t);o.frequency.exponentialRampToValueAtTime(fr,t+.06);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*.5,t+.003);g.gain.exponentialRampToValueAtTime(.0004,t+len*d);
+      o.connect(g).connect(bus);o.start(t);o.stop(t+len*d+.05);
+    });
+  });
+  // เสียงกระทบของไม้ตีบนปุ่มฆ้อง
+  const n=Math.floor(ctx.sampleRate*.03),nb=ctx.createBuffer(1,n,ctx.sampleRate),nd=nb.getChannelData(0);
+  for(let k=0;k<n;k++)nd[k]=(Math.random()*2-1)*Math.pow(1-k/n,2.5);
+  const ns=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();
+  bp.type='bandpass';bp.frequency.value=Math.min(9000,f*4.5);bp.Q.value=.9;ng.gain.value=.55;
+  ns.buffer=nb;ns.connect(bp).connect(ng).connect(bus);ns.start(t);
+}
+
+/* ===== ฉาก 3 มิติ ===== */
+const D=Math.PI/180;
+const P=(R,th,y)=>new THREE.Vector3(R*Math.cos(th),y,R*Math.sin(th));
+const TG=th=>new THREE.Vector3(-Math.sin(th),0,Math.cos(th));
+const VIEWS={
+  top:{p:[0,10.4,1.4],t:[0,0,-.12]},
+  front:{p:[0,1.5,7.6],t:[0,-.05,0]},
+  side:{p:[7.6,1.5,0],t:[0,-.05,0]},
+  persp:{p:[4.4,4.6,5.8],t:[0,-.05,0]}
+};
+function makeEngine(host,{onHit}){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);
+
+  // แสงสะท้อนรอบตัว (สร้างห้องจำลองแล้วแปลงเป็น environment map) ทำให้ทองเหลืองสะท้อนแสงสมจริง
+  const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene();
+  es.add(new THREE.Mesh(new THREE.BoxGeometry(24,24,24),new THREE.MeshBasicMaterial({color:0x141210,side:THREE.BackSide})));
+  const lp=(w,h,x,y,z,k,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c||0xffffff,side:THREE.DoubleSide}));m.material.color.multiplyScalar(k);m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+  lp(6,6,1.5,11,1,1.6);lp(7,2.5,-10,3,2,.9,0xffd9a0);lp(7,2.5,10,4,-3,.7,0xd2e2ff);lp(12,1.5,0,2,11,.6);
+  scene.environment=pm.fromScene(es,.035).texture;
+
+  scene.add(new THREE.HemisphereLight(0xfff6e8,0x2a2018,.35));
+  const sun=new THREE.DirectionalLight(0xfff1dc,1.15);sun.position.set(2.5,9,4.5);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.shadow.bias=-.0004;scene.add(sun);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.ShadowMaterial({opacity:.24}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.62;ground.receiveShadow=true;scene.add(ground);
+
+  // วัสดุ
+  const brass=new THREE.MeshPhysicalMaterial({color:0xcaa24c,metalness:1,roughness:.26,clearcoat:.35,clearcoatRoughness:.25});
+  const rattan=new THREE.MeshStandardMaterial({color:0x7a4f22,roughness:.42,metalness:.25});
+  const wood=new THREE.MeshStandardMaterial({color:0x2a140a,roughness:.5,metalness:0,side:THREE.DoubleSide});
+  const turned=new THREE.MeshStandardMaterial({color:0x3f1f0e,roughness:.4});
+  const tip=new THREE.MeshStandardMaterial({color:0x26140b,roughness:.35});
+  const cord=new THREE.MeshStandardMaterial({color:0xd9d2bd,roughness:.85});
+  // ค่าสีด้านบนเขียนแบบ sRGB แปลงเป็น linear ให้สีออกตรงหลังเรนเดอร์
+  [brass,rattan,wood,turned,tip,cord].forEach(m=>m.color.convertSRGBToLinear());
+  const root=new THREE.Group();scene.add(root);
+  const shade=m=>{m.castShadow=true;m.receiveShadow=true;return m};
+
+  // ไม้แหลมปิดปลายหวาย
+  function finial(pos,dir,rad){
+    const g=new THREE.Group(),q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());
+    const ring=shade(new THREE.Mesh(new THREE.CylinderGeometry(rad*1.25,rad*1.25,.04,14),tip));
+    const pts=[[0,0],[rad*1.15,0],[rad*1.3,.035],[rad*1.05,.09],[rad*.55,.16],[0,.2]].map(a=>new THREE.Vector2(a[0],a[1]));
+    const cone=shade(new THREE.Mesh(new THREE.LatheGeometry(pts,16),tip));cone.position.y=.02;
+    g.add(ring,cone);g.quaternion.copy(q);g.position.copy(pos);root.add(g);
+  }
+  // หวายดัดโค้ง: ส่วนโค้งตามวง + ปลายตรงยื่นเข้าหาช่องเปิดด้านหน้า
+  function hoop(R,y,ts,te,ext,rad){
+    const pts=[];
+    pts.push(P(R,ts,y).add(TG(ts).multiplyScalar(-ext)));pts.push(P(R,ts,y).add(TG(ts).multiplyScalar(-ext*.5)));
+    const n=60;for(let i=0;i<=n;i++)pts.push(P(R,ts+(te-ts)*i/n,y));
+    pts.push(P(R,te,y).add(TG(te).multiplyScalar(ext*.5)));pts.push(P(R,te,y).add(TG(te).multiplyScalar(ext)));
+    const curve=new THREE.CatmullRomCurve3(pts);
+    root.add(shade(new THREE.Mesh(new THREE.TubeGeometry(curve,320,rad,12,false),rattan)));
+    finial(pts[0],pts[0].clone().sub(pts[1]),rad);
+    finial(pts[pts.length-1],pts[pts.length-1].clone().sub(pts[pts.length-2]),rad);
+  }
+  function rod(a,b,r,mat){
+    const d=b.clone().sub(a),m=shade(new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),mat));
+    m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());root.add(m);return m;
+  }
+  const YT=.3,YM=.15,YL=-.46,RO=2.3,RI=1.52;
+  hoop(RO,YT,125*D,415*D,.5,.036);
+  hoop(RO,YM,126*D,414*D,.46,.03);
+  hoop(RO-.06,YL,122*D,418*D,.62,.036);
+  hoop(RI,YT,128*D,412*D,.42,.033);
+  hoop(RI+.05,YL,126*D,414*D,.55,.033);
+  // เสาหวายวงนอก
+  for(let a=135;a<=405;a+=18){const t=a*D;rod(P(RO-.06,t,YL),P(RO,t,YT),.017,rattan)}
+  // คานล่างเชื่อมวงในกับวงนอก
+  [150,205,270,335,390].forEach(a=>{const t=a*D;rod(P(RI+.05,t,YL),P(RO-.06,t,YL),.02,rattan)});
+  // เสาไม้กลึงวงใน (ระหว่างลูกฆ้อง)
+  const balProf=[[.03,0],[.046,.025],[.03,.07],[.026,.2],[.05,.32],[.026,.44],[.026,.66],[.046,.72],[.032,.76]].map(a=>new THREE.Vector2(a[0],a[1]));
+  const balGeo=new THREE.LatheGeometry(balProf,14);
+  const ang=GONGS.map(g=>Math.atan2(g.z,g.x)).map(t=>t<0?t+2*Math.PI:t);
+  for(let j=0;j<17;j++){const t=(ang[j]+ang[j+1])/2,b=shade(new THREE.Mesh(balGeo,turned)),p=P(RI+.02,t,YL);b.position.copy(p);root.add(b)}
+
+  // หัวโขนไม้ปลายวงทั้งสองข้าง
+  const hs=new THREE.Shape();
+  hs.moveTo(0,0);hs.lineTo(1.0,0);hs.lineTo(1.0,.22);
+  hs.quadraticCurveTo(1.04,.6,.84,.7);hs.quadraticCurveTo(.66,.74,.7,.58);hs.quadraticCurveTo(.66,.42,.46,.4);
+  hs.quadraticCurveTo(.22,.38,.12,.56);hs.quadraticCurveTo(.06,.72,0,.78);hs.lineTo(0,0);
+  const hGeo=new THREE.ExtrudeGeometry(hs,{depth:.4,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelSegments:3,curveSegments:18});
+  hGeo.scale(.85,.95,1);
+  function huakhon(th,open){
+    const U=open<0?TG(th).multiplyScalar(-1):TG(th),Y=new THREE.Vector3(0,1,0),Rv=new THREE.Vector3(Math.cos(th),0,Math.sin(th));
+    const m=shade(new THREE.Mesh(hGeo,wood)),M=new THREE.Matrix4().makeBasis(U,Y,Rv);
+    M.setPosition(P(RI+.2,th,YL+.02));m.matrixAutoUpdate=false;m.matrix.copy(M);root.add(m);
+  }
+  huakhon(138*D,-1);huakhon(402*D,1);
+
+  // ลูกฆ้อง: หน้าตัดหมุนรอบแกน (ปุ่ม ไหล่ หน้าฆ้อง ขอบโค้งลง ฉัตร)
+  const prof=[[0,.36],[.07,.356],[.14,.335],[.2,.3],[.25,.245],[.28,.185],[.3,.145],[.34,.128],[.5,.12],[.7,.105],[.84,.088],[.94,.055],[.995,.01],[1.01,-.08],[1.005,-.25],[.99,-.36],[.965,-.385],[.93,-.37]];
+  const gGeo=new THREE.LatheGeometry(prof.map(a=>new THREE.Vector2(a[0],a[1])),56);
+  const gongs=[],pickables=[];
+  GONGS.forEach((G,j)=>{
+    const grp=new THREE.Group(),mat=brass.clone();mat.side=THREE.DoubleSide;mat.emissive=new THREE.Color(0xffb84a);mat.emissiveIntensity=0;
+    const body=shade(new THREE.Mesh(gGeo,mat));body.scale.setScalar(G.r);body.userData.j=j;grp.add(body);pickables.push(body);
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(G.r*.34,G.r*.018,8,48),mat);ring.rotation.x=Math.PI/2;ring.position.y=G.r*.128;grp.add(ring);
+    const ring2=new THREE.Mesh(new THREE.TorusGeometry(G.r*.82,G.r*.012,8,64),mat);ring2.rotation.x=Math.PI/2;ring2.position.y=G.r*.08;grp.add(ring2);
+    const y0=YT+G.r*.36+.005;grp.position.set(G.x,y0,G.z);root.add(grp);
+    gongs.push({grp,mat,y0,t0:0,a:0,ph:Math.random()*6});
+    // เชือกหนังรองลูกฆ้อง ขึงไขว้ระหว่างหวายวงนอกกับวงใน
+    const th=ang[j],R=Math.hypot(G.x,G.z);
+    [1,-1].forEach(s=>{
+      const a=P(RO,th+s*.075,YT),b=P(RI,th-s*.095,YT),mid=P(R,th,YT-.025);
+      const c=new THREE.CatmullRomCurve3([a,mid,b]);
+      root.add(shade(new THREE.Mesh(new THREE.TubeGeometry(c,20,.008,5,false),cord)));
+    });
+    [P(RO,th,YT),P(RI,th,YT)].forEach(p=>{const k=new THREE.Mesh(new THREE.TorusGeometry(.045,.01,6,14),cord);k.position.copy(p);k.lookAt(p.clone().add(TG(th)));root.add(k)});
+  });
+
+  // ป้ายชื่อโน้ต
+  const labels=[];
+  function labelTex(txt,key){
+    const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');
+    x.fillStyle='rgba(24,20,14,.78)';x.beginPath();x.arc(128,72,62,0,7);x.fill();
+    x.fillStyle='#fff6dc';x.font='600 70px Pridi, Sarabun, serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,66);
+    x.fillStyle='#e7c46e';x.font='600 26px Sarabun, sans-serif';x.fillText(key,128,118);
+    const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;
+  }
+  function buildLabels(){
+    labels.forEach(s=>{root.remove(s);s.material.map.dispose();s.material.dispose()});labels.length=0;
+    GONGS.forEach((G,j)=>{
+      const th=ang[j],s=new THREE.Sprite(new THREE.SpriteMaterial({map:labelTex(GL[j],KEYLAB[j]),depthTest:false,transparent:true}));
+      s.scale.set(.64,.4,1);s.position.copy(P(RO+.42,th,YT+.18));s.renderOrder=10;root.add(s);labels.push(s);
+    });
+  }
+  buildLabels();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(buildLabels);
+
+  // กล้องและการควบคุม
+  const pointer=new THREE.Vector2(),ray=new THREE.Raycaster();
+  function pick(e){
+    const r=renderer.domElement.getBoundingClientRect();
+    pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);
+    const h=ray.intersectObjects(pickables,false)[0];return h?h.object.userData.j:-1;
+  }
+  const cv=renderer.domElement;
+  // ลงทะเบียนก่อน OrbitControls: ถ้านิ้ว/เมาส์แตะลูกฆ้อง ให้ตีและไม่หมุนกล้อง (หลายนิ้วตีพร้อมกันได้)
+  cv.addEventListener('pointerdown',e=>{const j=pick(e);if(j>=0){e.stopImmediatePropagation();e.preventDefault();strike(j,1)}});
+  let hoverT=0;cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-hoverT<50)return;hoverT=now;cv.style.cursor=pick(e)>=0?'pointer':'grab'});
+  const controls=new THREE.OrbitControls(camera,cv);
+  controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=2.6;controls.maxDistance=18;controls.rotateSpeed=.8;
+  controls.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};
+  let tween=null;
+  function setView(name,instant){
+    const v=VIEWS[name]||VIEWS.top,to={p:new THREE.Vector3(...v.p),t:new THREE.Vector3(...v.t)};
+    if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){camera.position.copy(to.p);controls.target.copy(to.t);controls.update();tween=null;return}
+    tween={fp:camera.position.clone(),ft:controls.target.clone(),to,s:performance.now(),d:750};
+  }
+  function fit(){
+    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+    renderer.setSize(w,h,false);camera.aspect=w/h;
+    // จอแนวตั้ง: ขยายมุมกล้องให้เห็นทั้งวง
+    camera.fov=camera.aspect<1.15?2*Math.atan(Math.tan(34*D/2)/camera.aspect)/D:35;
+    camera.updateProjectionMatrix();
+  }
+  const ro=new ResizeObserver(fit);ro.observe(host);fit();setView('top',true);
+
+  // การตี: ลูกฆ้องสั่นเล็กน้อยและเรืองแสงจาง ๆ แล้วค่อย ๆ หยุด
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches?.35:1;
+  function strike(j,vel){playGong(j,vel);const g=gongs[j];g.t0=performance.now();g.a=Math.min(1.3,g.a*.4+vel);onHit&&onHit(j)}
+  let raf=0;
+  function loop(now){
+    raf=requestAnimationFrame(loop);
+    if(tween){const k=Math.min(1,(now-tween.s)/tween.d),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      camera.position.lerpVectors(tween.fp,tween.to.p,e);controls.target.lerpVectors(tween.ft,tween.to.t,e);if(k>=1)tween=null}
+    controls.update();
+    for(const g of gongs){
+      if(!g.t0)continue;const dt=(now-g.t0)/1000,e=g.a*Math.exp(-dt*4.2)*calm;
+      if(e<.003){g.t0=0;g.a=0;g.grp.rotation.set(0,0,0);g.grp.position.y=g.y0;g.mat.emissiveIntensity=0;continue}
+      g.grp.rotation.x=e*.05*Math.sin(dt*44+g.ph);g.grp.rotation.z=e*.05*Math.sin(dt*51+g.ph*1.7);
+      g.grp.position.y=g.y0-.022*g.a*Math.exp(-dt*16)*calm;g.mat.emissiveIntensity=Math.min(.45,e*.5);
+    }
+    renderer.render(scene,camera);
+  }
+  raf=requestAnimationFrame(loop);
+  return {
+    strike,setView,
+    setLabels(v){labels.forEach(s=>s.visible=v)},
+    dispose(){cancelAnimationFrame(raf);ro.disconnect();controls.dispose();renderer.dispose();cv.remove()}
+  };
+}
+
+/* ===== ส่วนติดต่อผู้ใช้ (React) ===== */
+const h=React.createElement,{useState,useEffect,useRef,useCallback}=React;
+const VIEW_BTNS=[['top','มุมบน'],['front','ด้านหน้า'],['side','ด้านข้าง'],['persp','สามมิติ']];
+function App(){
+  const host=useRef(null),eng=useRef(null),flash=useRef({});
+  const [labels,setLabels]=useState(true),[vol,setVol]=useState(70),[view,setViewS]=useState('top');
+  const [hit,setHit]=useState(null),[on,setOn]=useState({}),[freqs,setFreqs]=useState(AU.freqs.slice());
+  const [panel,setPanel]=useState(''),[sample,setSample]=useState(null),[sErr,setSErr]=useState(''),[gl,setGl]=useState(true);
+  const onHit=useCallback(j=>{
+    setHit({j,f:AU.freqs[j]});setOn(o=>({...o,[j]:true}));
+    clearTimeout(flash.current[j]);flash.current[j]=setTimeout(()=>setOn(o=>{const n={...o};delete n[j];return n}),180);
+  },[]);
+  useEffect(()=>{
+    try{eng.current=makeEngine(host.current,{onHit})}catch(e){console.error(e);setGl(false);return}
+    const kd=e=>{
+      if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target;
+      if(tg&&(tg.tagName==='INPUT'||tg.tagName==='SELECT'||tg.tagName==='TEXTAREA'))return;
+      const j=KEYCODES.indexOf(e.code);if(j>=0){e.preventDefault();eng.current.strike(j,1)}
+    };
+    window.addEventListener('keydown',kd);
+    return ()=>{window.removeEventListener('keydown',kd);eng.current&&eng.current.dispose()};
+  },[]);
+  useEffect(()=>{eng.current&&eng.current.setLabels(labels)},[labels]);
+  useEffect(()=>{setVolume(vol/100)},[vol]);
+  const go=v=>{setViewS(v);eng.current&&eng.current.setView(v)};
+  const setF=(j,v)=>{const a=freqs.slice();a[j]=v;setFreqs(a);if(v>20&&v<8000){AU.freqs[j]=v;saveFreqs(AU.freqs)}};
+  const resetF=()=>{AU.freqs=DEFAULT_FREQ.slice();setFreqs(AU.freqs.slice());saveFreqs(AU.freqs)};
+  async function loadFiles(list){
+    setSErr('');const files=[...list];if(!files.length)return;
+    try{
+      const ctx=audioInit();
+      files.sort((a,b)=>a.name.localeCompare(b.name,'th',{numeric:true}));
+      const use=files.length>=18?files.slice(0,18):files.slice(0,1);
+      const bufs=await Promise.all(use.map(f=>f.arrayBuffer().then(b=>new Promise((ok,no)=>ctx.decodeAudioData(b,ok,no)))));
+      AU.sample={bufs,ref:8,names:use.map(f=>f.name)};setSample({n:bufs.length,ref:8,name:use[0].name});
+    }catch(e){setSErr('เปิดไฟล์เสียงไม่ได้ ใช้ไฟล์ .mp3 .wav หรือ .m4a แล้วลองใหม่')}
+  }
+  const setRef=j=>{if(AU.sample){AU.sample.ref=j;setSample(s=>({...s,ref:j}))}};
+  const synth=()=>{AU.sample=null;setSample(null)};
+
+  const viewBtns=VIEW_BTNS.map(([k,t])=>h('button',{key:k,'aria-pressed':view===k,onClick:()=>go(k)},t))
+    .concat(h('button',{key:'reset',onClick:()=>go('top'),title:'กลับไปมุมมองเริ่มต้น (มุมบน)'},'↺ คืนค่ามุมมอง'));
+  return h('div',{className:'wrap'},
+    h('header',null,h('h1',null,'ฆ้องวงเล็ก ๑๘ ลูก'),h('p',null,'ลากเพื่อหมุน · หมุนล้อหรือถ่างสองนิ้วเพื่อซูม · แตะลูกฆ้องหรือกดแป้นพิมพ์เพื่อตี')),
+    h('div',{className:'stage'},
+      h('div',{ref:host,style:{position:'absolute',inset:0}}),
+      !gl&&h('p',{className:'mut',style:{position:'absolute',inset:'40% 16px auto',textAlign:'center'}},'เบราว์เซอร์นี้เปิด WebGL ไม่ได้ จึงแสดงโมเดล 3 มิติไม่ได้ ยังตีด้วยแป้นด้านล่างได้'),
+      h('div',{className:'views'},viewBtns),
+      h('div',{className:'hitinfo','aria-live':'polite'},hit?[h('b',{key:'n'},GL[hit.j]),`ลูกที่ ${hit.j+1} · ${AU.freqs[hit.j].toFixed(1)} Hz`]:'ยังไม่ได้ตี')
+    ),
+    h('div',{className:'bar'},
+      h('button',{'aria-pressed':labels,onClick:()=>setLabels(v=>!v)},labels?'ซ่อนชื่อโน้ต':'แสดงชื่อโน้ต'),
+      h('label',null,'ความดัง',h('input',{id:'vol',type:'range',min:0,max:100,value:vol,onChange:e=>setVol(+e.target.value)}),h('span',{style:{fontVariantNumeric:'tabular-nums',minWidth:'2.5em'}},vol+'%')),
+      h('span',{className:'chip '+(sample?'real':'syn')},sample?'เสียงจากไฟล์บันทึกจริง':'เสียงสังเคราะห์ (Web Audio)'),
+      h('button',{'aria-pressed':panel==='sound',onClick:()=>setPanel(p=>p==='sound'?'':'sound')},'ไฟล์เสียงจริง'),
+      h('button',{'aria-pressed':panel==='tune',onClick:()=>setPanel(p=>p==='tune'?'':'tune')},'ปรับความถี่')
+    ),
+    h('div',{className:'keys',role:'group','aria-label':'แป้นลูกฆ้อง เรียงจากเสียงต่ำไปสูง'},
+      GL.map((n,j)=>h('div',{key:j,className:'key'+(on[j]?' on':''),role:'button',tabIndex:0,'aria-label':`ตีลูกที่ ${j+1} โน้ต ${n}`,
+        onPointerDown:e=>{e.preventDefault();eng.current?eng.current.strike(j,1):(playGong(j),onHit(j))},
+        onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();eng.current?eng.current.strike(j,1):(playGong(j),onHit(j))}}},
+        h('span',{className:'n'},n),h('span',{className:'k'},KEYLAB[j])))
+    ),
+    panel==='sound'&&h('section',{className:'panel'},
+      h('h2',null,'ใช้เสียงฆ้องที่บันทึกจริง'),
+      h('p',{className:'mut'},'เลือกไฟล์ 18 ไฟล์ (ตั้งชื่อเรียงลำดับ เช่น 01.wav ถึง 18.wav จากลูกต่ำไปสูง) จะใช้ไฟล์ละลูก หรือเลือกไฟล์เดียวแล้วระบุว่าเป็นเสียงลูกใด ระบบจะปรับระดับเสียงให้ลูกอื่นตามความถี่ที่ตั้งไว้ ไฟล์จะอยู่ในหน้านี้เท่านั้นจนกว่าจะรีโหลด'),
+      h('div',{className:'bar'},
+        h('input',{id:'sfile',type:'file',accept:'audio/*',multiple:true,onChange:e=>loadFiles(e.target.files)}),
+        sample&&sample.n===1&&h('label',null,'ไฟล์นี้คือเสียงลูก',h('select',{id:'sref',value:sample.ref,onChange:e=>setRef(+e.target.value)},GL.map((n,j)=>h('option',{key:j,value:j},`${j+1} · ${n}`)))),
+        sample&&h('button',{onClick:synth},'กลับไปใช้เสียงสังเคราะห์')
+      ),
+      sample&&h('p',{className:'mut'},sample.n===18?'ใช้ไฟล์แยกครบ 18 ลูก':`ใช้ไฟล์ ${sample.name} เป็นต้นแบบ`),
+      sErr&&h('p',{className:'mut err'},sErr)
+    ),
+    panel==='tune'&&h('section',{className:'panel'},
+      h('h2',null,'ความถี่ของลูกฆ้องแต่ละลูก (Hz)'),
+      h('p',{className:'mut'},'ค่าตั้งต้นใช้มาตราเสียงไทย 7 เสียงเท่า ฐาน 392 Hz แก้แล้วจำไว้ในเบราว์เซอร์นี้ ตีลูกนั้นเพื่อฟังผล'),
+      h('div',{className:'tune'},GL.map((n,j)=>h('label',{key:j},`${j+1} ${n}`,h('input',{id:'f'+j,type:'number',step:'0.1',min:'20',max:'8000',value:freqs[j],onChange:e=>setF(j,+e.target.value)})))),
+      h('div',{className:'bar'},h('button',{onClick:resetF},'คืนค่าความถี่ตั้งต้น'))
+    ),
+    h('p',{className:'mut'},'โมเดลจำลองจากภาพถ่ายฆ้องวงเล็ก ตำแหน่งและขนาดลูกฆ้องวัดจากภาพมุมบน ลูกที่ 1 (ซ้ายล่าง) เสียงต่ำสุด ไล่ขึ้นไปทางขวาถึงลูกที่ 18')
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
