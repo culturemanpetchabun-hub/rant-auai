@@ -9,7 +9,8 @@
  */
 const ACCESS_KEY = 'เปลี่ยนเป็นรหัสของคุณ';
 const SHEET_NAME = 'songs';
-const HEADERS = ['id', 'name', 'ins', 'text', 'bpm', 'mode', 'chapType', 'chapOn', 'updated'];
+// tun = การตั้งเสียง (pp ทางปี่พาทย์ / ks ทางเครื่องสาย) · nt = หน้าทับของเพลง (เก็บเป็นข้อความ JSON)
+const HEADERS = ['id', 'name', 'ins', 'text', 'bpm', 'mode', 'chapType', 'chapOn', 'updated', 'tun', 'nt'];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -19,7 +20,12 @@ function sheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     sh.setFrozenRows(1);
     // เก็บทุกช่องเป็นข้อความล้วน กันไม่ให้โน้ตที่ขึ้นต้นด้วย = ถูกตีความเป็นสูตร
-    sh.getRange('A:I').setNumberFormat('@');
+    sh.getRange('A:K').setNumberFormat('@');
+  }
+  // ชีตที่สร้างจากสคริปต์รุ่นเก่า: เติมหัวคอลัมน์ใหม่ (tun, nt) ให้ครบ
+  if (sh.getLastColumn() < HEADERS.length) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
+    sh.getRange('A:K').setNumberFormat('@');
   }
   return sh;
 }
@@ -63,7 +69,7 @@ function doPost(e) {
     if (body.action === 'put') {
       const s = body.song || {};
       if (!body.id || typeof s.name !== 'string' || typeof s.text !== 'string') return json_({ ok: false, error: 'bad-song' });
-      const row = HEADERS.map(k => k === 'id' ? String(body.id) : (s[k] === undefined || s[k] === null ? '' : String(s[k])));
+      const row = HEADERS.map(k => k === 'id' ? String(body.id) : (s[k] === undefined || s[k] === null ? '' : typeof s[k] === 'object' ? JSON.stringify(s[k]) : String(s[k])));
       const at = findRow_(sh, body.id);
       if (at > 0) sh.getRange(at, 1, 1, HEADERS.length).setValues([row]);
       else sh.getRange(sh.getLastRow() + 1, 1, 1, HEADERS.length).setValues([row]);

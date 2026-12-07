@@ -1048,7 +1048,7 @@ function shWhy(e){
   if(s.startsWith('script:'))return 'สคริปต์ใน Google ทำงานผิดพลาด: '+s.slice(7)+' · ตรวจว่าสร้างสคริปต์จากเมนู ส่วนขยาย → Apps Script ของชีตนั้น และ Deploy เวอร์ชันล่าสุดแล้ว';
   return 'เชื่อมต่อไม่ได้ ('+s+')';
 }
-const normSong=s=>({id:String(s.id),name:String(s.name||''),ins:CAT[s.ins]?s.ins:'ranat',tun:s.tun==='pp'||s.tun==='ks'?s.tun:undefined,text:String(s.text||''),bpm:+s.bpm||undefined,mode:s.mode||undefined,chapType:s.chapType?String(s.chapType):undefined,chapOn:!(s.chapOn===false||s.chapOn==='false'||s.chapOn==='FALSE'),updated:+s.updated||0});
+const normSong=s=>({id:String(s.id),name:String(s.name||''),ins:CAT[s.ins]?s.ins:'ranat',tun:s.tun==='pp'||s.tun==='ks'?s.tun:undefined,text:String(s.text||''),bpm:+s.bpm||undefined,mode:s.mode||undefined,chapType:s.chapType?String(s.chapType):undefined,chapOn:!(s.chapOn===false||s.chapOn==='false'||s.chapOn==='FALSE'),nt:(()=>{try{const n=typeof s.nt==='string'?JSON.parse(s.nt):s.nt;return n&&typeof n.t==='string'?n:undefined}catch(e){}})(),updated:+s.updated||0});
 async function sGet(){
   if(store.mode==='db'){const q=await store.col.get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
   if(store.mode==='sheet')return (await shCall({action:'list'})).songs.map(normSong);
@@ -1089,7 +1089,7 @@ function renderSongList(){
   if(list.some(s=>s.id===keep))slist.value=keep;
 }
 document.getElementById('sfilt').onchange=renderSongList;
-function curSong(name){return {name,text:src.value,bpm:+bpm.value,ins:document.getElementById('scat').value,tun:INS.tun,mode:document.getElementById('mode').value,chapType:chapType.value,chapOn:chapOn.checked,updated:Date.now()}}
+function curSong(name){return {name,text:src.value,bpm:+bpm.value,ins:document.getElementById('scat').value,tun:INS.tun,mode:document.getElementById('mode').value,chapType:chapType.value,chapOn:chapOn.checked,nt:(()=>{try{return NT.snap()}catch(e){}})(),updated:Date.now()}}
 ssave.onclick=async()=>{
   const name=sname.value.trim();if(!name){stState.textContent='· ใส่ชื่อเพลงก่อนบันทึก';return}
   const data=curSong(name),ex=songs.find(s=>s.name===name&&catOf(s)===data.ins),id=ex?ex.id:'s'+Date.now();
@@ -1108,6 +1108,7 @@ sload.onclick=()=>{
   if(s.ins&&s.ins!==ins.value){ins.value=s.ins;ins.onchange()}
   if(s.tun&&s.tun!==INS.tun){const t=document.getElementById('tun');t.value=s.tun;t.onchange({target:t})}
   src.value=s.text||'';caret=null;sname.value=s.name;
+  if(s.nt){try{NT.apply(s.nt)}catch(e){}}
   if(s.bpm){bpm.value=s.bpm;bv.textContent=s.bpm}
   // ระนาดตีคู่แปดเสมอ (เพลงเก่าที่บันทึกโหมดอื่นไว้จะใช้คู่แปด)
   if(s.chapType){chapType.value=s.chapType;drawChap()}
@@ -1128,7 +1129,7 @@ async function doDownload(name,text){
 }
 async function putSong(sg){
   const cat=CAT[sg.ins]?sg.ins:'ranat',ex=songs.find(x=>x.name===sg.name&&catOf(x)===cat),id=ex?ex.id:'s'+Date.now()+Math.floor(Math.random()*1000);
-  const data={name:sg.name,text:sg.text||'',bpm:sg.bpm,ins:cat,tun:sg.tun,mode:sg.mode,chapType:sg.chapType,chapOn:sg.chapOn,updated:sg.updated||Date.now()};
+  const data={name:sg.name,text:sg.text||'',bpm:sg.bpm,ins:cat,tun:sg.tun,mode:sg.mode,chapType:sg.chapType,chapOn:sg.chapOn,nt:sg.nt,updated:sg.updated||Date.now()};
   await sPut(id,data);
   songs=songs.filter(x=>x.id!==id).concat([Object.assign({id},data)]);
 }
@@ -1182,10 +1183,11 @@ if(sheetCfg)store={mode:'sheet',col:null};
 loadSongs();
 function initAccount(){(async()=>{
   try{
-    if(sheetCfg)return;
+    // หน้าทับเก็บในบัญชีเสมอ (แม้ใช้ Google Sheets เก็บเพลง)
     if(window.claude&&claude.use){
       const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-      if(db&&user){const id=await user.id();if(id){store={mode:'db',col:db.collection('data/users/'+id+'/songs')};loadSongs()}}
+      if(db&&user){const id=await user.id();if(id){try{NT.attachDb(db.collection('data/users/'+id+'/natab'))}catch(e){}
+        if(!sheetCfg){store={mode:'db',col:db.collection('data/users/'+id+'/songs')};loadSongs()}}}
     }
   }catch(e){}
 })()}
@@ -1217,7 +1219,13 @@ const NT=(()=>{
   const LS='natab.v1';let st={sel:'lao',on:false,txt:{},mine:[]};
   try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
   st.mine=st.mine||[];st.off=st.off||{};st.txt=st.txt||{};
-  const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+  // ที่เก็บหน้าทับ: บัญชี claude.ai (db) ถ้ามี + เบราว์เซอร์เครื่องนี้ (localStorage)
+  // หน้าเว็บบน claude.ai อาจไม่มี localStorage ให้ใช้ จึงต้องเก็บลงบัญชีด้วย ไม่อย่างนั้นปิดหน้าแล้วหาย
+  let dbCol=null;
+  const save=()=>{st.updated=Date.now();let ok=false;
+    try{localStorage.setItem(LS,JSON.stringify(st));ok=localStorage.getItem(LS)!=null}catch(e){}
+    if(dbCol)return dbCol.doc('state').set({json:JSON.stringify(st),updated:st.updated}).then(()=>true,()=>ok);
+    return Promise.resolve(ok)};
   const $=id=>document.getElementById(id),sel=$('ntSel'),srcEl=$('ntSrc'),grid=$('ntGrid'),msg=$('ntMsg');
   const mineOf=k=>st.mine.find(x=>x.k===k);
   const def=k=>(LIST.find(x=>x[0]===k)||LIST[0])[2];
@@ -1314,7 +1322,29 @@ const NT=(()=>{
     OPTS[k].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{ac();hit(k,x,true)};$('ntAud').appendChild(b)})});
   sel.onchange=()=>{st.sel=sel.value;save();fill();show()};
   srcEl.oninput=()=>{render(srcEl.value);msg.textContent+=' · ยังไม่ได้บันทึก'};
-  $('ntSave').onclick=()=>{const m=mineOf(st.sel);if(m)m.t=srcEl.value;else st.txt[st.sel]=srcEl.value;save();fill();render(srcEl.value);msg.textContent='บันทึกแล้ว · รอบละ '+L+' จังหวะ'};
+  $('ntSave').onclick=async()=>{const m=mineOf(st.sel);if(m)m.t=srcEl.value;else st.txt[st.sel]=srcEl.value;
+    fill();render(srcEl.value);msg.textContent='กำลังบันทึก…';const ok=await save();
+    msg.textContent=ok?('บันทึกแล้ว'+(dbCol?' (ในบัญชี claude.ai)':' (ในเบราว์เซอร์เครื่องนี้)')+' · รอบละ '+L+' จังหวะ')
+      :'บันทึกไม่สำเร็จ: เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล · ให้บันทึกเพลง (เมนู 💾 บันทึก) หน้าทับจะถูกเก็บไปกับเพลงด้วย'};
+  // โหลดหน้าทับที่เก็บในบัญชี claude.ai (ใช้ฉบับที่บันทึกล่าสุดระหว่างบัญชีกับเครื่องนี้)
+  async function attachDb(col){
+    dbCol=col;
+    try{const q=await col.get(),d=q.docs.find(x=>x.id==='state');
+      if(d){const r=d.data(),o=JSON.parse(r.json||'{}');
+        if((+o.updated||0)>=(+st.updated||0)){Object.assign(st,o);st.mine=st.mine||[];st.off=st.off||{};st.txt=st.txt||{};
+          fill();show();$('ntOn').checked=!!st.on;Object.keys(INAME).forEach(k=>{const c=$('ntI_'+k);if(c)c.checked=!st.off[k]})}
+        else save()}
+      else if(st.updated)save();
+    }catch(e){}
+  }
+  // หน้าทับไปกับเพลง: เก็บชื่อ โน้ต และสถานะเปิด/ปิด ตอนบันทึกเพลง แล้วคืนค่าตอนเปิดเพลง
+  function snap(){const m=mineOf(st.sel),l=LIST.find(x=>x[0]===st.sel);return {n:m?m.n:(l?l[1]:''),k:m?'':st.sel,t:srcEl.value,on:!!$('ntOn').checked}}
+  function apply(o){
+    if(!o||typeof o.t!=='string')return;
+    if(o.k&&LIST.some(x=>x[0]===o.k)){st.sel=o.k;if(o.t!==def(o.k))st.txt[o.k]=o.t;else delete st.txt[o.k]}
+    else{let m=st.mine.find(x=>x.n===o.n);if(!m){m={k:'u'+Date.now(),n:o.n||'หน้าทับจากเพลง',t:o.t};st.mine.push(m)}else m.t=o.t;st.sel=m.k}
+    st.on=!!o.on;$('ntOn').checked=st.on;save();fill();show();
+  }
   $('ntReset').onclick=()=>{delete st.txt[st.sel];save();fill();show();msg.textContent='คืนค่าตัวอย่างแล้ว'};
   let delArm=0;
   $('ntDel').onclick=()=>{const m=mineOf(st.sel);if(!m)return;
@@ -1329,7 +1359,7 @@ const NT=(()=>{
   $('ntOn').onchange=()=>{st.on=$('ntOn').checked;save()};
   $('ntTry').onclick=()=>{ac();load();stop();render(srcEl.value);if(!L){msg.textContent='ยังไม่มีโน้ตหน้าทับ';return}
     const bt=60000/+bpm.value;for(let n=0;n<L*2;n++)beat(n,200+n*bt,bt);T(()=>{mark(-1);msg.textContent='ฟังครบ 2 รอบแล้ว'},200+L*2*bt);msg.textContent='กำลังเล่น 2 รอบ…'};
-  return {on:()=>$('ntOn').checked&&L>0,beat,clear:()=>mark(-1),SAMPLES,load};
+  return {on:()=>$('ntOn').checked&&L>0,beat,clear:()=>mark(-1),SAMPLES,load,attachDb,snap,apply};
 })();
 // เมนูปรับเสียง (มิกซ์เซอร์)
 {
