@@ -16,6 +16,7 @@
   เผยแพร่ด้วย `publish_files` (as `index.html`, path `ranat-repo\index.html`, base_version จาก `list_files`) · ทุกอย่างฝังในไฟล์เดียว (ไฟล์แยกเปิดจาก file:// ไม่ได้)
   **ผู้ใช้ต้องการให้เผยแพร่ซ้ำที่ artifact เดิมทุกครั้งที่แก้**
 - **git:** `ranat-repo/` (branch main, remote `github.com/culturemanpetchabun-hub/rant-auai`) · push เมื่อผู้ใช้สั่งเท่านั้น · API แสดงว่า repo เป็น public (ผู้ใช้บอกว่าตั้ง private แล้ว ให้ตรวจ)
+- **ใช้แบบไม่มีเน็ต / ติดตั้งเป็นแอป (PWA):** `manifest.webmanifest`, `sw.js` (cache `mtteacher-v1`: index.html แบบ network-first, ไอคอน, ฟอนต์ Google), `icons/` · โค้ดลงทะเบียนอยู่ต้น `<head>` ทำงานเฉพาะบนเว็บไซต์ (GitHub Pages) ไม่ทำบน claude.ai และ file:// · ต้องเปิดครั้งแรกตอนมีเน็ต
 - **Google Sheets:** `ranat-repo/google-sheets/Code.gs` (Apps Script) และ `README.md` (คู่มือไทย)
   `โค้ดพร้อมวาง-GoogleSheets.txt` (โฟลเดอร์หลัก, **มีรหัส ACCESS_KEY จริง ห้ามใส่ใน git/repo**)
 - **artifact แยก (เลิกใช้):** ฆ้อง 3 มิติ https://claude.ai/artifact/DNWnohz3189iSQnvzAxPLx และ `ranat-repo/gong3d.html` ผู้ใช้ยังไม่ได้สั่งลบ

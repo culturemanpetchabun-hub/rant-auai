@@ -2,6 +2,18 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AUAI MTTeacher</title>
+<meta name="theme-color" content="#0b3326">
+<script>
+// ติดตั้งเป็นแอปและใช้งานแบบไม่มีอินเทอร์เน็ต: เฉพาะเมื่อเปิดจากเว็บไซต์ (เช่น GitHub Pages)
+// ไม่ทำบน claude.ai (ไม่อนุญาต) และไม่ทำตอนเปิดจากไฟล์ในเครื่อง (ไฟล์อยู่ในเครื่องอยู่แล้ว)
+(function(){
+  var h=location.hostname,web=/^https?:$/.test(location.protocol)&&!/claude\.ai$|claudeusercontent\.com$|claude\.site$/.test(h);
+  if(!web)return;
+  [['manifest','manifest.webmanifest'],['apple-touch-icon','icons/apple-touch-icon.png'],['icon','icons/icon-192.png']].forEach(function(a){
+    var l=document.createElement('link');l.rel=a[0];l.href=a[1];document.head.appendChild(l)});
+  if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+})();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mitr:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* ธีมไทยร่วมสมัย: เขียวมรกตเข้ม/เขียวขวด ทองโบราณ พื้นผิวผ้าไหม ลายประจำยามจาง ลายไทยประดับสี่มุม กรอบเส้นทอง · ช่องพิมพ์โน้ตสีขาว */
