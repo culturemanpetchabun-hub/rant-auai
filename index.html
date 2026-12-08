@@ -1519,6 +1519,8 @@ sdel.onclick=async()=>{
   }catch(e){stState.textContent='· ลบไม่สำเร็จ'}
 };
 async function doDownload(name,text){
+  // แอป Android (WebView): บันทึกไฟล์ลงโฟลเดอร์ Download ผ่านตัวแอป
+  try{if(window.AndroidApp&&AndroidApp.saveFile)return !!AndroidApp.saveFile(name,text)}catch(e){}
   try{if(window.claude&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:text});return true}}}catch(e){}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}
 }
