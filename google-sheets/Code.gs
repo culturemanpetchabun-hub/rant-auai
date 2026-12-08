@@ -9,8 +9,8 @@
  */
 const ACCESS_KEY = 'เปลี่ยนเป็นรหัสของคุณ';
 const SHEET_NAME = 'songs';
-// tun = การตั้งเสียง (pp ทางปี่พาทย์ / ks ทางเครื่องสาย) · nt = หน้าทับของเพลง (เก็บเป็นข้อความ JSON)
-const HEADERS = ['id', 'name', 'ins', 'text', 'bpm', 'mode', 'chapType', 'chapOn', 'updated', 'tun', 'nt'];
+// tun = การตั้งเสียง (pp ทางปี่พาทย์ / ks ทางเครื่องสาย) · nt = หน้าทับของเพลง · band = โน้ตเครื่องอื่นในวง (รวมวง) (เก็บเป็นข้อความ JSON)
+const HEADERS = ['id', 'name', 'ins', 'text', 'bpm', 'mode', 'chapType', 'chapOn', 'updated', 'tun', 'nt', 'band'];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -20,12 +20,12 @@ function sheet_() {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
     sh.setFrozenRows(1);
     // เก็บทุกช่องเป็นข้อความล้วน กันไม่ให้โน้ตที่ขึ้นต้นด้วย = ถูกตีความเป็นสูตร
-    sh.getRange('A:K').setNumberFormat('@');
+    sh.getRange('A:L').setNumberFormat('@');
   }
-  // ชีตที่สร้างจากสคริปต์รุ่นเก่า: เติมหัวคอลัมน์ใหม่ (tun, nt) ให้ครบ
+  // ชีตที่สร้างจากสคริปต์รุ่นเก่า: เติมหัวคอลัมน์ใหม่ (tun, nt, band) ให้ครบ
   if (sh.getLastColumn() < HEADERS.length) {
     sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
-    sh.getRange('A:K').setNumberFormat('@');
+    sh.getRange('A:L').setNumberFormat('@');
   }
   return sh;
 }
