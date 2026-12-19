@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"sync/atomic"
 	"time"
 )
@@ -64,16 +65,27 @@ const beatJS = `<script>(function(){function b(){fetch('/__alive',{cache:'no-sto
 
 var lastBeat atomic.Int64
 
+var gfontRe = regexp.MustCompile(`<link href="https://fonts.googleapis.com/[^"]*" rel="stylesheet">`)
+
 func main() {
+	sub, _ := fs.Sub(webFS, "web")
+	if len(os.Args) > 1 && os.Args[1] == "--uninstall" {
+		uninstall()
+		return
+	}
+	if maybeInstall(sub) {
+		return
+	}
 	ln, err := net.Listen("tcp", addr)
 	if err != nil {
 		// แอปเปิดอยู่แล้ว: เปิดหน้าต่างใหม่อย่างเดียว
 		openWindow()
 		return
 	}
-	sub, _ := fs.Sub(webFS, "web")
 	page, _ := fs.ReadFile(sub, "index.html")
 	page = bytes.Replace(page, []byte("</body></html>"), []byte(beatJS+"</body></html>"), 1)
+	// ใช้ฟอนต์ที่ฝังในโปรแกรม (web/fonts) แทนการโหลดจาก Google จึงใช้ได้แม้ไม่มีอินเทอร์เน็ต
+	page = gfontRe.ReplaceAll(page, []byte(`<link href="/fonts/fonts.css" rel="stylesheet">`))
 	mux := http.NewServeMux()
 	files := http.FileServer(http.FS(sub))
 	mux.HandleFunc("/__alive", func(w http.ResponseWriter, r *http.Request) {

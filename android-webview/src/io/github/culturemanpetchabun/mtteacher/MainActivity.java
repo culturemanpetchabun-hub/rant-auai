@@ -89,6 +89,30 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            // กล่องข้อความ alert / confirm / prompt ของหน้าเว็บ: แสดงเป็นกล่องของ Android เอง (บางเครื่องไม่แสดงให้ถ้าไม่ได้กำหนดไว้)
+            @Override
+            public boolean onJsAlert(WebView v, String url, String msg, final android.webkit.JsResult r) {
+                new android.app.AlertDialog.Builder(MainActivity.this).setMessage(msg).setCancelable(false)
+                    .setPositiveButton("ตกลง", (d, w) -> r.confirm()).show();
+                return true;
+            }
+            @Override
+            public boolean onJsConfirm(WebView v, String url, String msg, final android.webkit.JsResult r) {
+                new android.app.AlertDialog.Builder(MainActivity.this).setMessage(msg).setCancelable(false)
+                    .setPositiveButton("ตกลง", (d, w) -> r.confirm())
+                    .setNegativeButton("ยกเลิก", (d, w) -> r.cancel()).show();
+                return true;
+            }
+            @Override
+            public boolean onJsPrompt(WebView v, String url, String msg, String def, final android.webkit.JsPromptResult r) {
+                final android.widget.EditText in = new android.widget.EditText(MainActivity.this);
+                in.setSingleLine(true);
+                if (def != null) in.setText(def);
+                new android.app.AlertDialog.Builder(MainActivity.this).setMessage(msg).setView(in).setCancelable(false)
+                    .setPositiveButton("ตกลง", (d, w) -> r.confirm(in.getText().toString()))
+                    .setNegativeButton("ยกเลิก", (d, w) -> r.cancel()).show();
+                return true;
+            }
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> cb, FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
