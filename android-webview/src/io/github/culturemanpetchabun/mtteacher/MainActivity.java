@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
 
     WebView web;
     ValueCallback<Uri[]> fileCallback;
+    boolean gone;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -78,6 +79,17 @@ public class MainActivity extends Activity {
                 } catch (IOException e) {
                     return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
                 }
+            }
+
+            // เครื่องหน่วยความจำน้อยปิดตัวแสดงหน้าเว็บ: เปิดหน้าใหม่แทนแอปเด้งออก (หน้าเว็บจำเครื่องและโน้ตล่าสุดไว้เอง)
+            @Override
+            public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                gone = true;
+                setContentView(new View(MainActivity.this));
+                view.destroy();
+
+                recreate();
+                return true;
             }
 
             @Override
@@ -130,8 +142,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (saved != null) web.restoreState(saved);
-        else web.loadUrl(START);
+        // โหลดหน้าใหม่เสมอ: หน้าเว็บจำเครื่องดนตรีและโน้ตล่าสุดไว้ใน localStorage แล้ว
+        web.loadUrl(START);
         hideBars();
     }
 
@@ -173,7 +185,9 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         web.evaluateJavascript(
-            "(function(){var b=document.body;"
+            "(function(){var b=document.body,a=document.getElementById('ask');"
+            + "if(a){a.close();return 1}"
+            + "if(b.classList.contains('scFS')){document.getElementById('scFS').click();return 1}"
             + "if(b.classList.contains('neFS')){document.getElementById('neFS').click();return 1}"
             + "if(b.classList.contains('stage')){document.getElementById('sgExit').click();return 1}"
             + "return 0})()",
@@ -190,17 +204,12 @@ public class MainActivity extends Activity {
         fileCallback = null;
     }
 
-    @Override
-    protected void onSaveInstanceState(Bundle out) {
-        super.onSaveInstanceState(out);
-        web.saveState(out);
-    }
 
     @Override
-    protected void onPause() { super.onPause(); web.onPause(); }
+    protected void onPause() { super.onPause(); if (!gone) web.onPause(); }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); hideBars(); }
+    protected void onResume() { super.onResume(); if (!gone) web.onResume(); hideBars(); }
 
     // หน้าเว็บเรียก AndroidApp.saveFile(ชื่อไฟล์, ข้อความ) ตอนกด "ส่งออกเพลง"
     class Bridge {
@@ -213,7 +222,7 @@ public class MainActivity extends Activity {
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues v = new ContentValues();
                     v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
-                    v.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, safe.endsWith(".html") ? "text/html" : "application/json");
                     v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                     Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                     if (uri != null) {
