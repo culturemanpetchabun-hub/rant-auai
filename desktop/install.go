@@ -119,6 +119,9 @@ func maybeInstall(sub fs.FS) bool {
 		return false
 	}
 	os.MkdirAll(dir, 0o755)
+	if statErr == nil {
+		stopOthers() // ตัวเก่าที่เปิดค้างทำให้เขียนทับไฟล์ไม่ได้
+	}
 	if err := copyFile(self, target); err != nil {
 		ask("ติดตั้งไม่สำเร็จ: "+err.Error()+"\n\nถ้าแอปเปิดอยู่ ให้ปิดหน้าต่างแอปทั้งหมด รอสักครู่ แล้วลองใหม่", mbOK|mbError)
 		return false
