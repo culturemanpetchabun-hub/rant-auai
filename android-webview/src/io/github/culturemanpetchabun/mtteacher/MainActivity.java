@@ -131,9 +131,12 @@ public class MainActivity extends Activity {
                 fileCallback = cb;
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("*/*");
+                String[] at = params == null ? null : params.getAcceptTypes();
+                boolean img = at != null && at.length > 0 && at[0] != null && at[0].startsWith("image/");
+                i.setType(img ? "image/*" : "*/*");
+                i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params != null && params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 try {
-                    startActivityForResult(Intent.createChooser(i, "เลือกไฟล์เพลง"), PICK_FILE);
+                    startActivityForResult(Intent.createChooser(i, img ? "เลือกภาพโน้ต" : "เลือกไฟล์เพลง"), PICK_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     return false;
@@ -199,7 +202,10 @@ public class MainActivity extends Activity {
         super.onActivityResult(req, res, data);
         if (req != PICK_FILE || fileCallback == null) return;
         Uri[] r = null;
-        if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
+        if (res == RESULT_OK && data != null && data.getClipData() != null && data.getClipData().getItemCount() > 0) {
+            r = new Uri[data.getClipData().getItemCount()];
+            for (int k = 0; k < r.length; k++) r[k] = data.getClipData().getItemAt(k).getUri();
+        } else if (res == RESULT_OK && data != null && data.getData() != null) r = new Uri[]{data.getData()};
         fileCallback.onReceiveValue(r);
         fileCallback = null;
     }
