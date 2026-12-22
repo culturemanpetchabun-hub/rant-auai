@@ -18,7 +18,7 @@ import (
 	"unsafe"
 )
 
-const appName = "AUAI MTTeacher"
+const appName = "บรรเลงเพลงไทย"
 const regKey = `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AUAI-MTTeacher`
 
 func installDir() string {
@@ -107,13 +107,13 @@ func maybeInstall(sub fs.FS) bool {
 		return false
 	}
 	_, statErr := os.Stat(target)
-	q := "ต้องการติดตั้ง AUAI MTTeacher ลงในคอมพิวเตอร์เครื่องนี้หรือไม่?\n\n" +
+	q := "ต้องการติดตั้ง บรรเลงเพลงไทย ลงในคอมพิวเตอร์เครื่องนี้หรือไม่?\n\n" +
 		"• สร้างไอคอนบนหน้าจอ (Desktop) และในเมนู Start\n" +
 		"• ใช้งานได้โดยไม่ต้องต่ออินเทอร์เน็ต\n" +
 		"• เพลงที่บันทึกเก็บไว้ในเครื่องนี้\n\n" +
 		"กด \"ไม่\" เพื่อใช้งานเลยโดยไม่ติดตั้ง"
 	if statErr == nil {
-		q = "เครื่องนี้ติดตั้ง AUAI MTTeacher ไว้แล้ว\n\nต้องการอัปเดตเป็นไฟล์นี้หรือไม่? (เพลงที่บันทึกไว้ยังอยู่ครบ)\n\nกด \"ไม่\" เพื่อใช้งานเลยโดยไม่อัปเดต"
+		q = "เครื่องนี้ติดตั้ง บรรเลงเพลงไทย ไว้แล้ว\n\nต้องการอัปเดตเป็นไฟล์นี้หรือไม่? (เพลงที่บันทึกไว้ยังอยู่ครบ)\n\nกด \"ไม่\" เพื่อใช้งานเลยโดยไม่อัปเดต"
 	}
 	if ask(q, mbYesNo|mbQuestion) != idYes {
 		return false
@@ -132,9 +132,9 @@ func maybeInstall(sub fs.FS) bool {
 	// ทางลัดบน Desktop และเมนู Start
 	ps := "$w=New-Object -ComObject WScript.Shell;" +
 		"foreach($d in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){" +
-		"$s=$w.CreateShortcut((Join-Path $d 'AUAI MTTeacher.lnk'));" +
+		"Remove-Item -LiteralPath (Join-Path $d 'AUAI MTTeacher.lnk') -ErrorAction SilentlyContinue;$s=$w.CreateShortcut((Join-Path $d 'บรรเลงเพลงไทย.lnk'));" +
 		"$s.TargetPath=" + psQuote(target) + ";$s.WorkingDirectory=" + psQuote(dir) + ";" +
-		"$s.IconLocation=" + psQuote(ico) + ";$s.Description='AUAI MTTeacher - ฝึกดนตรีไทย';$s.Save()}"
+		"$s.IconLocation=" + psQuote(ico) + ";$s.Description='บรรเลงเพลงไทย - ฝึกดนตรีไทย';$s.Save()}"
 	hidden("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps)
 
 	// รายการใน "แอปที่ติดตั้ง" ของ Windows เพื่อถอนการติดตั้งได้
@@ -147,7 +147,7 @@ func maybeInstall(sub fs.FS) bool {
 	reg("NoModify", "REG_DWORD", "1")
 	reg("NoRepair", "REG_DWORD", "1")
 
-	ask("ติดตั้งเรียบร้อย\n\nครั้งต่อไปเปิดแอปจากไอคอน \"AUAI MTTeacher\" บนหน้าจอหรือในเมนู Start\nไฟล์ที่ดาวน์โหลดมานี้ลบทิ้งได้", mbOK|mbInfo)
+	ask("ติดตั้งเรียบร้อย\n\nครั้งต่อไปเปิดแอปจากไอคอน \"บรรเลงเพลงไทย\" บนหน้าจอหรือในเมนู Start\nไฟล์ที่ดาวน์โหลดมานี้ลบทิ้งได้", mbOK|mbInfo)
 	c := exec.Command(target)
 	c.Dir = dir
 	if c.Start() != nil {
@@ -157,11 +157,11 @@ func maybeInstall(sub fs.FS) bool {
 }
 
 func uninstall() {
-	if ask("ต้องการถอนการติดตั้ง AUAI MTTeacher หรือไม่?\n\n(เพลงที่บันทึกไว้ในเครื่องจะไม่ถูกลบ ติดตั้งใหม่แล้วยังอยู่)", mbYesNo|mbQuestion) != idYes {
+	if ask("ต้องการถอนการติดตั้ง บรรเลงเพลงไทย หรือไม่?\n\n(เพลงที่บันทึกไว้ในเครื่องจะไม่ถูกลบ ติดตั้งใหม่แล้วยังอยู่)", mbYesNo|mbQuestion) != idYes {
 		return
 	}
 	ps := "foreach($d in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){" +
-		"Remove-Item -LiteralPath (Join-Path $d 'AUAI MTTeacher.lnk') -ErrorAction SilentlyContinue}"
+		"Remove-Item -LiteralPath (Join-Path $d 'AUAI MTTeacher.lnk') -ErrorAction SilentlyContinue;Remove-Item -LiteralPath (Join-Path $d 'บรรเลงเพลงไทย.lnk') -ErrorAction SilentlyContinue}"
 	hidden("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps)
 	hidden("reg", "delete", regKey, "/f")
 	ask("ถอนการติดตั้งเรียบร้อย", mbOK|mbInfo)
