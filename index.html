@@ -3865,7 +3865,7 @@ function bandRender(){
     const n=ok?withIns(id,()=>buildModel(txt).total):0;
     const tr=document.createElement('tr');if(cur)tr.className='cur';
     const c0=document.createElement('td'),cb=document.createElement('input');cb.type='checkbox';cb.title='ร่วมบรรเลง';
-    /* ติ๊กได้แม้ยังไม่มีโน้ต = แสดงภาพเครื่องนั้นในจอแสดงผล (ผู้ใช้ขอ 2026-12-22) */const shown=()=>isDrum(id)?!!PSHOW[id]:melShown(id);
+    /* ติ๊กได้แม้ยังไม่มีโน้ต = แสดงภาพเครื่องนั้นในจอแสดงผล (ผู้ใช้ขอ 2026-12-22) */const shown=()=>!!PSHOW[id];/* เครื่องไม่มีโน้ต: แสดงในจอเมื่อติ๊กไว้ (ห้ามเรียก melShown ที่นี่ เพราะ bandRender ทำงานตอนเปิดแอปก่อนประกาศ) */
     cb.checked=cur||(ok?!!BAND.on[id]:shown());cb.disabled=cur;cb.onchange=()=>{BAND.on[id]=cb.checked&&ok;if(!ok||isDrum(id)||!cb.checked)PSHOW[id]=cb.checked;else if(PSHOW[id]===false)delete PSHOW[id];try{localStorage.setItem('perc.show',JSON.stringify(PSHOW))}catch(e){}if(window.pickDraw)pickDraw();if(typeof percSync==='function')setTimeout(percSync,40);if(document.body.classList.contains('stage')&&typeof bandViewSync==='function')bandViewSync();if(cb.checked){BAND.play=true;if(PSHOW[id]===false&&!isDrum(id))delete PSHOW[id]}if(BAND.sc&&BAND.sc.rows.includes(id)){if(cb.checked)delete BAND.sc.mut[id];else BAND.sc.mut[id]=1}BAND.save();bandRender()};c0.appendChild(cb);
     const c1=document.createElement('td');c1.className='bn';c1.textContent=INSDEF[id].name;
     const c2=document.createElement('td');c2.className='bs';
