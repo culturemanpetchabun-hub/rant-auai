@@ -221,14 +221,23 @@ public class MainActivity extends Activity {
     class Bridge {
         @JavascriptInterface
         public boolean saveFile(String name, String text) {
+            return write(name, text == null ? new byte[0] : text.getBytes(StandardCharsets.UTF_8));
+        }
+
+        // ไฟล์ที่ไม่ใช่ข้อความ เช่น โน้ตแบบ Word (.docx) ส่งมาเป็น base64
+        @JavascriptInterface
+        public boolean saveBytes(String name, String b64) {
+            try { return write(name, android.util.Base64.decode(b64, android.util.Base64.DEFAULT)); } catch (Exception e) { return false; }
+        }
+
+        private boolean write(String name, byte[] bytes) {
             String safe = name == null || name.isEmpty() ? "mtteacher-songs.json" : name.replaceAll("[\\\\/:*?\"<>|]", "_");
-            byte[] bytes = text == null ? new byte[0] : text.getBytes(StandardCharsets.UTF_8);
             boolean ok = false;
             try {
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues v = new ContentValues();
                     v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
-                    v.put(MediaStore.MediaColumns.MIME_TYPE, safe.endsWith(".html") ? "text/html" : "application/json");
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, safe.endsWith(".docx") ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : safe.endsWith(".html") ? "text/html" : "application/json");
                     v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                     Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                     if (uri != null) {
