@@ -555,6 +555,10 @@ main{padding-block:8px}.card{padding:9px;margin-bottom:8px}.row{gap:5px 6px;marg
 @media (max-width:900px){.bandtab,.bandtab tbody{display:block;width:100%}.bandtab tr{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:3px 0;border-bottom:1px solid rgba(212,175,104,.18)}.bandtab td{display:block;border:0!important;padding:1px 2px!important;width:auto!important}.bandtab td.bs{flex:1 1 120px;white-space:normal}.bandtab td.bb{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;white-space:normal}.bandtab td.bb button{margin:0}}
 @media (max-width:480px){.brand .bsub{letter-spacing:.06em;font-size:.58rem;overflow:hidden}.brand .bsub::before{display:none}body:not(.stage) .kbar button{min-width:28px;padding:2px 5px}body:not(.stage) .kbar #infoTog{font-size:0}.kbar #infoTog::before{content:'?';font-size:.85rem}#noteEdit{overflow-x:clip}}
 @media (pointer:coarse){.card :is(button,select),#mselHost .msel select,.brand .bsave button,.card .subm button,#scoreCard .sctabs button{min-height:34px}}
+/* พอดีจอเดียว ไม่ต้องเลื่อน (ผู้ใช้ขอ 2026-12-24): ความสูงภาพ = ที่เหลือของจอ (--fitH ตั้งโดย fitScreen) · เมนูซ้าย: ปุ่มบันทึกอยู่แถวเดียวกับช่องเลือกเครื่อง */
+body.fith:not(.stage) #insCard>#svg{max-height:var(--fitH)}
+body.fith.solo:not(.stage) main{padding-bottom:0!important}body.fith:not(.stage) #playCard{margin-bottom:6px}body.fith:not(.stage) .kara{--kfs:calc(min(clamp(26px,4.4vw,46px),5.2vh)*var(--kscale)*var(--kstage))}body.fith:not(.stage) #svg.gsz[data-g="1"]{min-height:0}#mselHost.withsave .bsave button{min-height:30px;padding:2px 9px;font-size:.84rem;gap:5px;border-radius:8px}#mselHost.withsave .bsave svg{width:16px;height:16px}
+#mselHost.withsave{display:flex;align-items:center;gap:8px}#mselHost.withsave .bsave{flex:0 0 auto}#mselHost.withsave .msel{flex:1 1 auto;min-width:0}
 /* แถบปุ่มใต้คาราโอเกะแบบเล็ก แถวเดียว · คำอธิบายซ่อนไว้ก่อน */
 body:not(.stage) .kbar{gap:4px;margin-top:4px}body:not(.stage) .kbar button{min-width:28px;min-height:28px;padding:2px 7px;margin:0;font-size:.8rem;line-height:1.1;border-radius:8px}body:not(.stage) .kbar .kfont{gap:4px}.kbar #karaTog+#infoTog{margin-left:0}
 @media (pointer:coarse){body:not(.stage) .kbar button{min-height:34px;min-width:32px}}
@@ -5598,4 +5602,19 @@ If the images hold no Thai letter notation (for example Western staff notation),
  g.ondblclick=()=>{pos=null;dock();save('fp.pos2',null);place()};
  let last='';function sync(){const s=inSc(),k=[s,whole,!!run]+'';if(k===last)return;last=k;[$('fpF'),mf].forEach(b=>{b.hidden=!s;b.style.display=s?'':'none'});all.hidden=!s;all.style.display=s?'':'none';all.textContent=whole?'🎻':'♪';all.title=whole?'กำลังเลือก: เล่นทั้งวง (กดเพื่อเล่นเครื่องเดียว)':'กำลังเลือก: เล่นเครื่องเดียว (กดเพื่อเล่นทั้งวง)';all.setAttribute('aria-label',all.title);mp.textContent=run?'⏸':'▶';mp.setAttribute('aria-label',run?'หยุดชั่วคราว':'เล่น');mp.title=mp.getAttribute('aria-label')}
  setInterval(()=>{sync();padFS()},250);sync();padFS();place()}
-</script></body></html>
+</script><script>
+/* พอดีจอเดียว: ย่อภาพเครื่องดนตรีให้ภาพ โน้ต และแถบเล่นเห็นครบโดยไม่ต้องเลื่อน (จอคอมและแท็บเล็ต) */
+{const B=document.body,$=i=>document.getElementById(i),sv=$('svg'),card=$('insCard'),pc=$('playCard'),host=$('mselHost'),hd=document.querySelector('header.brand'),bs=document.querySelector('.bsave');let last='',q=0;
+ function fitScreen(){q=0;
+  const side=innerWidth>=900&&B.classList.contains('mside')&&!host.hidden&&!!host.querySelector('.msel');
+  if(side!==(bs.parentNode===host)){if(side)host.prepend(bs);else hd.appendChild(bs);host.classList.toggle('withsave',side)}
+  B.classList.toggle('solo',![...document.querySelectorAll('main>.card')].some(e=>e!==card&&e!==pc&&e.offsetHeight));
+  let v='';
+  if(innerWidth>=700&&innerHeight>=520&&!B.classList.contains('stage')&&sv.parentNode===card){
+   const dock=B.classList.contains('fpd')&&!B.classList.contains('fpc'),r=sv.getBoundingClientRect(),end=(dock?pc:card).getBoundingClientRect().bottom,ib=$('infoBox');
+   v=Math.max(190,Math.floor(innerHeight-(end+scrollY-r.height-(ib&&!ib.hidden?ib.offsetHeight:0))-10))+'px'}
+  if(v===last)return;last=v;B.classList.toggle('fith',!!v);if(v)B.style.setProperty('--fitH',v);else B.style.removeProperty('--fitH');dispatchEvent(new Event('resize'))}
+ const go=()=>{if(!q)q=requestAnimationFrame(fitScreen)};
+ const ro=new ResizeObserver(go);[card,pc,host,hd,document.querySelector('main')].forEach(e=>ro.observe(e));new MutationObserver(go).observe(B,{attributes:true,attributeFilter:['class']});addEventListener('resize',go);fitScreen()}
+</script>
+</body></html>
