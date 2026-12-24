@@ -2645,7 +2645,7 @@ const TMPF={1:300,2:220,3:150},TMP0={...TMPF,a:null,z:null};
 // ค่าเริ่มต้นที่ผู้ใช้ตั้งเอง (tempo.def) ใช้กับเพลงใหม่ทุกเพลง · TOLD = ค่าเริ่มต้นเดิมก่อนรุ่น 2.95
 try{const d=JSON.parse(localStorage.getItem('tempo.def'))||{};for(const k in TMPF){const n=Math.round(+d[k]);if(n>=40&&n<=400)TMP0[k]=n}}catch(e){}
 const TOLD={1:300,2:120,3:90},TMP={...TMP0};
-/* ===== ระบบลงจบ 8 แบบ (ผู้ใช้ขอ 2026-12-22) · ค่าเก็บไปกับเพลง · ค่าที่ตั้งล่าสุดเป็นค่าเริ่มของเพลงใหม่ ===== */
+/* ===== ระบบลงจบ 8 แบบ (ผู้ใช้ขอ 2026-12-22) · วิธีลงจบเก็บไปกับเพลง · เพลงใหม่เริ่มที่ ลงตามทาง เสมอ (ผู้ใช้กำหนด 2026-12-25) · end.v1 จำเฉพาะตัวเลขที่ตั้งไว้ ===== */
 const END_S={thod:'ทอดลง',beat:'ลงตามจังหวะ',tight:'ลงกระชับ',roll:'ลงกรอ',ring:'ลงทอดเสียง',rush:'ลงเร่ง',luk:'ลงลูกหมด',asis:'ลงตามทาง (ตามโน้ตที่เขียน)'};
 const END_CMDS=['ทอดลง','ลงกรอ','ลงกระชับ','ลงเร่ง','ลงทอดเสียง','ลงตามจังหวะ','ลงลูกหมด','ลงตามทาง'];
 // ปุ่มลัดคำสั่ง (สกอร์ + พิมพ์โน้ต): จอกว้าง = แสดงครบทุกปุ่มหลายแถว จัดเป็นกลุ่ม · จอเล็ก = แถวเดียวเลื่อนได้ กด ▾ เพื่อดูครบ (ผู้ใช้ขอ 2026-12-23)
@@ -2657,8 +2657,8 @@ const cmdSep=b=>{const s=document.createElement('span');s.className='sep';b.appe
 const cmdTog=(B,box,draw)=>{const o=cmdOpen();box.classList.toggle('wrapc',o);const b=B(o?'▴ ย่อ':'▾ ดูครบ',()=>{try{localStorage.setItem('cmd.open',o?'0':'1')}catch(e){}draw()},'tg',o?'ย่อคำสั่งเหลือแถวเดียว':'แสดงคำสั่งครบทุกปุ่ม');b.setAttribute('aria-expanded',o)};
 /* ปรับค่าระหว่างเล่น = มีผลทันที (ผู้ใช้ขอ 2026-12-22): เล่นต่อจากตำแหน่งเดิมด้วยค่าใหม่ */
 function liveRe(){if(typeof run==='undefined'||!run||!playPos)return;clearTimeout(liveRe.t);liveRe.t=setTimeout(()=>{if(run&&playPos)start(playPos.gb,playPos.k)},60)}
-const END0={s:'thod',bars:4,to:45,hold:2,hold1:1,acc:120,len:.5,rel:80,roll:4,ring:4,up:150,uacc:120};
-const endDef=()=>{let g={};try{g=JSON.parse(localStorage.getItem('end.v1'))||{}}catch(e){}return Object.assign({},END0,g)};
+const END0={s:'asis',bars:4,to:45,hold:2,hold1:1,acc:120,len:.5,rel:80,roll:4,ring:4,up:150,uacc:120};
+const endDef=()=>{let g={};try{g=JSON.parse(localStorage.getItem('end.v1'))||{}}catch(e){}return Object.assign({},END0,g,{s:END0.s})};
 const ENDG=endDef();var ENDX=null,ENDC=0;
 function endUI(){const s=document.getElementById('endSel');if(s)s.value=ENDG.s}
 function setEnd(o){const g=endDef();for(const k in END0)ENDG[k]=o&&o[k]!=null?o[k]:g[k];if(!END_S[ENDG.s])ENDG.s=END0.s;endUI()}
@@ -5271,7 +5271,7 @@ var SCO=(()=>{
   $('scAddB').onclick=()=>addDlg();
   // เพิ่มทั้งชุด: แถวทำนองว่างที่ไม่อยู่ในชุดเอาออก แถวที่มีโน้ตแล้วเก็บไว้เสมอ
   $('scSet').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;closeEd();change(()=>{const s=sc(),w=v.split(',');s.rows=s.rows.filter(id=>w.includes(id)||cellsHave(id)&&!(isP(id)&&s.auto[id]));w.forEach(addRow);const ord=[...w,...s.rows.filter(x=>!w.includes(x))];s.rows.sort((a,b)=>(isP(a)-isP(b))||ord.indexOf(a)-ord.indexOf(b))});if(innerWidth<700)tab('')};
-  $('scNew').onclick=async()=>{closeEd();if(!await ask('เริ่มสกอร์ใหม่?\nโน้ตทุกแถวจะว่าง เพลงที่บันทึกไว้แล้วไม่หาย และกด ↶ เรียกโน้ตเดิมคืนได้','เริ่มใหม่'))return;stop();loopSel=null;change(()=>{bars=8;pre={};post={};sc().mut={};for(const k in C)C[k]=[];for(const id in BAND.parts)if(!sc().rows.includes(id))delete BAND.parts[id]});sname.value=neName.value=$('scName').value='';slist.value='';openId=null;setTmp();sel=null;showSelB();meta();at((vis().find(l=>l.id===INS.id)||vis()[0]).key,0,0)};
+  $('scNew').onclick=async()=>{closeEd();if(!await ask('เริ่มสกอร์ใหม่?\nโน้ตทุกแถวจะว่าง เพลงที่บันทึกไว้แล้วไม่หาย และกด ↶ เรียกโน้ตเดิมคืนได้','เริ่มใหม่'))return;stop();loopSel=null;change(()=>{bars=8;pre={};post={};sc().mut={};for(const k in C)C[k]=[];for(const id in BAND.parts)if(!sc().rows.includes(id))delete BAND.parts[id]});sname.value=neName.value=$('scName').value='';slist.value='';openId=null;setTmp();setEnd();sel=null;showSelB();meta();at((vis().find(l=>l.id===INS.id)||vis()[0]).key,0,0)};
   $('scName').oninput=()=>{sname.value=neName.value=$('scName').value;meta()};
   async function save(){flush();write();const n=$('scName').value.trim();if(!n){msg('พิมพ์ชื่อเพลงก่อน แล้วกดบันทึก');$('scName').focus();return}sname.value=neName.value=n;msg('กำลังบันทึก…');await ssave.onclick();msg(stState.textContent.replace(/^·\s*/,''))}
   $('scSave').onclick=()=>save();
@@ -5411,13 +5411,13 @@ var SCO=(()=>{
   // เปิดแอปใหม่: เอาโน้ตของสกอร์ที่เขียนค้างไว้กลับมา แทนตัวอย่างฝึก
   if(sc()&&sc().rows.includes(INS.id)&&BAND.parts[INS.id]!=null){src.value=BAND.parts[INS.id];caret=null;drawStrip()}
   // จำเครื่องและโน้ตล่าสุดไว้: มือถือที่ล้างหน่วยความจำหรือโหลดหน้าใหม่เอง จะกลับมาที่เครื่องเดิม ไม่กลับเป็นระนาดเอก
-  const keep=()=>{try{flush();BAND.sync();BAND.save();localStorage.setItem('last.v1',JSON.stringify({end:{...ENDG},ins:INS.id,text:src.value,name:sname.value,song:slist.value,bpm:baseBpm!=null?baseBpm:+bpm.value,ch:chapType.value,tempo:{...TMP,v:2},open:openId}))}catch(e){}};
+  const keep=()=>{try{flush();BAND.sync();BAND.save();localStorage.setItem('last.v1',JSON.stringify({ev:2,end:{...ENDG},ins:INS.id,text:src.value,name:sname.value,song:slist.value,bpm:baseBpm!=null?baseBpm:+bpm.value,ch:chapType.value,tempo:{...TMP,v:2},open:openId}))}catch(e){}};
   // เปลี่ยนไปแสดงกลองที่อยู่ในสกอร์: ใช้โน้ตของแถวนั้นเสมอ · เปลี่ยนเครื่องแล้วปรับแป้นโน้ตให้ตรงชนิดเครื่อง
   {const _io=ins.onchange;ins.onchange=()=>{const v=ins.value;if(v!==INS.id&&isDrum(v)&&sc()&&sc().rows.includes(v)){if(sig!==mkSig())load();BAND.parts[v]=partText(v)}_io();neHelpTxt();keep()}}
   try{const s=JSON.parse(localStorage.getItem('last.v1')||'null');if(s&&INSDEF[s.ins]){
     if(s.ins!==INS.id){BAND.cur=null;ins.value=s.ins;ins.onchange()}
     if(s.text!=null&&src.value!==s.text){src.value=s.text;caret=null;drawStrip()}
-    const oT=setTmp(s.tempo);setEnd(s.end);openId=s.open||null;if(s.ch&&CH[s.ch]){chapType.value=s.ch;drawChap()}if(s.bpm)bpm.value=bv.value=oldBpm(oT,s.bpm,chapType.value);
+    const oT=setTmp(s.tempo);setEnd(s.ev||s.open?s.end:{...s.end,s:null});openId=s.open||null;if(s.ch&&CH[s.ch]){chapType.value=s.ch;drawChap()}if(s.bpm)bpm.value=bv.value=oldBpm(oT,s.bpm,chapType.value);
     sname.value=neName.value=s.name||'';if(s.song){slist.value=s.song;if(slist.value!==s.song)slist.value=''}}}catch(e){console.warn(e)}
   let kt=0;const soon=()=>{clearTimeout(kt);kt=setTimeout(keep,800)};['input','change','click'].forEach(n=>document.addEventListener(n,soon,true));
   addEventListener('pagehide',keep);document.addEventListener('visibilitychange',()=>{if(document.hidden)keep()});
