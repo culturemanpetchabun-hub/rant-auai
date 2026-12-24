@@ -501,8 +501,11 @@ body.stage.jk.bandview #insCard>#jkCv{display:none!important}body.jk .kara{margi
 .scc span.b.gp::before{content:'';position:absolute;top:8%;left:12%;right:12%;height:22%;border:1.4px solid #b8934a;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
 .scc .dn{bottom:-5px}
 #sbPan{position:fixed;z-index:400;box-sizing:border-box;background:#0c3a2c;border:1px solid #D4AF68;border-radius:12px;padding:8px 10px;display:grid;gap:6px;box-shadow:0 6px 20px #0009;font-size:14px}#sbPan[hidden]{display:none}#sbPan .sbr{display:flex;flex-wrap:wrap;gap:5px;align-items:center}#sbPan .sbr>i{font-style:normal;color:#D4AF68;font-size:12px;width:62px}#sbPan .sbm{flex:1;color:#ffe9b0;font-size:16px}#sbPan button{min-height:32px;margin:0;padding:3px 9px;font-size:14px;line-height:1.15}#sbPan button small{display:block;font-size:11px;opacity:.85}#sbPan button[aria-pressed=true]{background:#D4AF68;color:#0b2a20;border-color:#ffe9b0}#sbPan button:disabled{opacity:.35}#sbPan .sbo>div{display:flex;flex-wrap:wrap;gap:4px;flex:1}#sbPan .sbo button{min-width:32px;padding:3px 5px}
-.gw{position:relative;display:inline-block}.gr{position:absolute;right:12%;bottom:calc(100% + .02em);display:flex;gap:.12em;font-size:.62em;font-weight:600;line-height:1;white-space:nowrap}.scc .gr .nt,.chip .gr .nt{padding-top:4px}.gr .nt .up{top:0}.gr .nt b{box-sizing:border-box}.gr .nt .up b{width:3.5px;height:3.5px;border-width:1px}.gr .nt .dn b{width:2.5px;height:2.5px}.gr .nt .dn{bottom:-2px}.gr svg{position:absolute;left:0;top:100%;width:100%;height:.5em;overflow:visible}.gr path{fill:none;stroke:#b8934a;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.gw{position:relative;display:inline-block}.gr{position:absolute;z-index:1;pointer-events:none;right:12%;bottom:calc(100% + .02em);display:flex;gap:.12em;font-size:.62em;font-weight:600;line-height:1;white-space:nowrap}.scc .gr .nt,.chip .gr .nt{padding-top:4px}.gr .nt .up{top:0}.gr .nt b{box-sizing:border-box}.gr .nt .up b{width:3.5px;height:3.5px;border-width:1px}.gr .nt .dn b{width:2.5px;height:2.5px}.gr .nt .dn{bottom:-2px}.gr svg{position:absolute;left:0;top:100%;width:100%;height:.5em;overflow:visible}.gr path{fill:none;stroke:#b8934a;stroke-width:1.4;vector-effect:non-scaling-stroke}
 .sct tr:has(.gr) td{height:calc(3.1rem*var(--scz,1))}.sct tr:has(.gr) .scc{box-sizing:border-box;padding-top:calc(.5rem*var(--scz,1))}.chip:has(.gr){padding-top:1.05em}
+/* พรมนิ้ว ตามภาพลายมือของผู้ใช้ (2026-12-24): โน้ตเล็ก 2 ตัวบนโน้ตหลัก เยื้องไปข้างหลังเล็กน้อย · เส้นโยงโค้งคลุมโน้ตเล็ก · เส้นคลื่นถี่อยู่บนเส้นโยง */
+.gr.tg{right:auto;left:38%;bottom:calc(100% - .05em);gap:.14em}.gr.tg svg{top:auto;bottom:calc(100% - .42em);height:1.3em;left:-.6em;width:calc(100% + 1em)}.gr.tg path.wv{stroke-width:1.15}.gw.g2 .gr{right:86%}.gw.g2 .gr.tg{right:auto}.gw:has(>.nt .up) .gr.tg{left:62%}.gr.tg:has(.up) svg{bottom:calc(100% - .22em)}
+.sct tr:has(.tg) td{height:calc(3.6rem*var(--scz,1))}.sct tr:has(.tg) .scc{padding-top:calc(1.1rem*var(--scz,1))}.chip:has(.tg){padding-top:1.5em}
 .sl{position:absolute;z-index:1;width:25%;height:100%;overflow:visible;pointer-events:none}.sl path{fill:none;stroke:#b8934a;stroke-width:1.4;vector-effect:non-scaling-stroke}
 </style>
 <style>
@@ -1436,7 +1439,7 @@ const KLB={L:{x:KLS,y:240,w:207,h:240,x0:108,x1:180,d:1,b:[[[0,0],[207,0]],[[95,
  R:{x:232-KLS,y:455,w:200,h:255,x0:92,x1:24,d:-1,b:[[[0,0],[200,0]],[[0,62],[26,62],[59,55],[80,61],[98,64.5],[112,67]],[[0,112],[26,109],[59,104],[86,106],[98,108.5],[112,110]],[[0,160],[26,158],[59,151],[88,149.5],[112,149]],[[0,255],[200,255]]]}};
 let KLU=null;const KLFIG=[];
 // พรมนิ้ว: นิ้วเปิดปิดตามจังหวะเดียวกับเสียง (เวลาเดียวกับ klTrill)
-function klTrillFig(i,t,D,m,id){if(document.hidden)return;const up=klF(i+1<N?i+1:i-1),b=klF(i);trillT(D).forEach((q,j)=>setTimeout(()=>{if(KLV[id]!==m)return;const f=j%2?b:up;KLFIG.forEach(x=>{if(x.i===i&&x.g.isConnected)x.set(f[0],f[1],i>7,1)})},Math.max(0,(t+q-ctx.currentTime)*1000)))}
+function klTrillFig(i,t,D,m,id){if(document.hidden)return;const up=klF(trTop(i)),b=klF(i);trillT(D).forEach((q,j)=>setTimeout(()=>{if(KLV[id]!==m)return;const f=j%2?b:up;KLFIG.forEach(x=>{if(x.i===i&&x.g.isConnected)x.set(f[0],f[1],i>7,1)})},Math.max(0,(t+q-ctx.currentTime)*1000)))}
 const klBake=()=>KLU||(KLU=(async()=>{
   const ld=u=>new Promise((r,j)=>{const m=new Image;m.onload=()=>r(m);m.onerror=j;m.src=u}),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},K=3,M=16,O={f:[]},url=c=>new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/png'));
   const jobs=[];
@@ -1585,7 +1588,7 @@ function planX(e,k,d,A,arr){
     case '^':case '^^':sabat(e,k,arr,A,B,add);return sbLeg(e,P);
     case '!':add(0,A,i,.95);add(.33,B,i,.75);add(.66,A,i,.8);return P;
     case '&':if(fl){// พรมนิ้ว: ลมเดียวต่อเนื่อง ค่อย ๆ พรมถี่ขึ้น เสียงค่อย ๆ เบาลงจนถึงโน้ตตัวถัดไป (เสียงทั้งหมดอยู่ที่รายการแรก ที่เหลือเป็นภาพนิ้ว)
-        const D=d*ROLLB/1000,u=i+1<N?i+1:i-1;add(0,A,i,1);P[0].dm=3;P[0].L=d;trillT(D).forEach((t,j)=>{add(t*1000/ROLLB,A,j%2?i:u,1);P[j+1].dm=4});return P}
+        TRV=e.tv||0;const D=d*ROLLB/1000,u=trTop(i);add(0,A,i,1);P[0].dm=3;P[0].L=d;P[0].tv=TRV;trillT(D).forEach((t,j)=>{add(t*1000/ROLLB,A,j%2?i:u,1);P[j+1].dm=4});return P}
       rep(8,4,j=>j%2?i+1:i);return P;
     case '~':case '~~':if(!fl){rollT(d).forEach((r,j)=>{add(r[0],hand(j),i,r[1]);if(INS.kind!=='jakhe')P[j].dm=2});return P}break;
     case '*':if(!fl){rep(4,2);return P}break;
@@ -1714,7 +1717,7 @@ function klEnv(m,lv,t,at,D,tr){
   if(tr){// ลมต่อเนื่อง: พองขึ้นนิด แล้วผ่อนลงเหลือราว 2 ใน 3 ตอนท้าย · ตอนนิ้วเปิดเบาลงเล็กน้อย
     const c=q=>{const u=q/D;return u<.3?1+.08*u/.3:1.08-.42*(u-.3)/.7};trillT(D).forEach((q,j)=>{if(q>at)m.gain.setTargetAtTime(lv*c(q)*(j%2?1:.86),t+q,.018)});m.gain.setTargetAtTime(0,t+Math.max(at,D-.03),.035)}
   else m.gain.setTargetAtTime(0,t+Math.max(at,D-.03),.035)}
-const klTrill=(p,base,i,t,D)=>{const r=Math.pow(2,(i+1<N?.92:-.92)/7);trillT(D).forEach((q,j)=>p.setTargetAtTime(j%2?base:base*r,t+q,.011))};
+const klTrill=(p,base,i,t,D)=>{const r=trR(i);trillT(D).forEach((q,j)=>p.setTargetAtTime(j%2?base:base*r,t+q,.011))};
 /* KLG = 1: โน้ตนี้ต่อจากโน้ตก่อนในลมเดียว (สะบัด/slur ผู้ใช้ขอ 2026-12-24) ไม่มีหัวเสียงใหม่ เกลี่ยเสียงเก่ากับใหม่เข้าหากัน */
 var KLG=0;
 function khluiSmp(v,i,D,tr,lg){
@@ -2234,8 +2237,15 @@ function rollT(d){
 // พรมนิ้ว: เวลา (วินาที) ที่นิ้วเปิดปิดแต่ละครั้ง เริ่มจากเสียงตรงก่อน แล้วพรมช้า → ถี่
 /* พรมนิ้วแบบคนเป่า (ผู้ใช้ขอ 2026-12-23): เป่าเสียงตรงสั้น ๆ แล้วพรมต่อเนื่องเกือบเต็มความยาวโน้ต ช้า → ถี่ขึ้น จังหวะนิ้วไม่เท่ากันเป๊ะ นิ้วเปิดสั้นกว่าปิด แล้วกลับมาพักที่เสียงหลักก่อนโน้ตถัดไป
    คืนเวลา (วินาที) ของการเปิด ปิด เปิด ปิด … เป็นคู่เสมอ */
-function trillT(D){const o=[],h=Math.min(.24,Math.max(.05,D*.12)),z=D-Math.min(.2,D*.1),r0=D<.9?7:5.2,r1=D<.9?8.5:8;let t=h,k=0;
-  while(k<200){const u=Math.min(1,(t-h)/Math.max(.3,Math.min(2.2,z-h))),p=(1+.07*Math.sin(k*2.4+1)+.04*Math.sin(k*5.1))/(r0+(r1-r0)*u);if(t+p*.5>z)break;o.push(t,t+p*(.44+.04*Math.sin(k*3.7)));t+=p;k++}return o}
+/* แบบพรมนิ้ว วัดจากไฟล์ "การพรมนิ้ว.mp3" ของผู้ใช้ (2026-12-24): [ชื่อ, คำอธิบาย, นิ้วเปิดขึ้นไปกี่เสียง, ช่วงเสียงจริง (เสียง), เริ่มกี่ครั้ง/วิ, กลาง, ท้าย, เสียงตรงก่อนพรม (วิ)]
+   ทุกแบบ: นิ้วเปิดนานราว 64% ของรอบ (เสียงบนยาวกว่าเสียงหลัก) ถี่ขึ้นเรื่อย ๆ แล้วพักเสียงตรงตอนท้ายราว 1 ใน 5 ของโน้ตยาว */
+const TRK=[['ปกติ','ขึ้น 1 เสียง ค่อย ๆ ถี่ขึ้น',1,1,3.3,6.2,8,.2],['ช้าไปเร็ว','เริ่มช้ามาก แล้วเร่งจนถี่',1,1,2,5.2,8.3,.36],['ครึ่งเสียง','เปิดนิ้วแค่ครึ่งรู เสียงขยับนิดเดียว',1,.61,3.2,6,7.6,.24],['เสียงห่าง','ข้ามขึ้น 2 เสียง',2,1.72,3.9,6.2,7.4,.17],['ห่างมาก','ข้ามขึ้น 3 เสียง',3,2.78,4.3,6.3,7.3,.16]];
+var TRV=0;// = แบบ (0–4) · ถ้าเลือกเสียงที่จะพรมเอง (ผู้ใช้ขอ 2026-12-24) = แบบ + 10×(ห่างกี่เสียง+50) ขึ้นหรือลงก็ได้
+const tvK=v=>(v||0)%10,tvD=v=>v>=10?Math.floor(v/10)-50:0,tvUp=(i,v)=>{const d=tvD(v),s=TRK[tvK(v)][2];return d&&i+d>=0&&i+d<N?i+d:i+s<N?i+s:i+1<N?N-1:i-1};
+const trTop=i=>tvUp(i,TRV);
+const trR=i=>{const k=tvK(TRV),s=TRK[k],u=trTop(i)-i;return Math.pow(2,(u===s[2]?s[3]:k===2?u-.39*Math.sign(u):u)/7)};
+function trillT(D){const K=TRK[tvK(TRV)],sh=D<.9,o=[],h=Math.min(K[7],Math.max(.05,D*.12)),z=D-(D<1.2?Math.min(.2,D*.1):Math.min(1.2,D*.21)),r0=sh?Math.max(K[4],6.2):K[4]+Math.max(0,1.2-(D-.9)*.6),r1=sh?7.6:K[5],r2=sh?8.6:K[6],tr1=tvK(TRV)===1;let t=h,k=0;
+  while(k<300){const u=Math.min(1,(t-h)/Math.max(.3,z-h)),e=tr1?u:1-Math.pow(1-u,2.4),r=(r0+(r1-r0)*e+(r2-r1)*Math.max(0,(u-.7)/.3))*(1+.045*Math.sin(k*2.4+1)+.025*Math.sin(k*5.1)),p=1/r,w=.64+.03*Math.sin(k*3.7);if(t+p*w>z)break;o.push(t,t+p*w);t+=p;k++}return o}
 // ความยาวจนถึงโน้ตตัวถัดไป ต่อข้ามบรรทัดในแถวมือเดียวกัน
 // ความยาวจนถึงโน้ตตัวถัดไป เดินตามลำดับที่บรรเลงจริง (seq) ไม่ใช่ตามบรรทัดที่เขียน: [กลับต้น] [ซ้ำ] จึงต่อเสียงข้ามไปจุดที่ย้อนไปได้ (2026-12-22)
 // ROWW = ลำดับของรอบถัดไปเมื่อเล่นวน (โน้ตตัวสุดท้ายลากต่อเข้ารอบใหม่)
@@ -2279,7 +2289,8 @@ const SBX=/ส((?:[ดรมฟซลท][\u0E4D\u0E3A]*){1,2})(\/?)(?=$|[,\s}])
 const sbV=t=>[...t.matchAll(/([ดรมฟซลท])([\u0E4D\u0E3A]*)/g)].map(m=>{let v=3+'ดรมฟซลท'.indexOf(m[1]);for(const c of m[2])v+=c==='\u0E4D'?7:-7;return v});
 const sbN=v=>{const o=Math.floor((v-3)/7);return SOL[((v-3)%7+7)%7]+(o<0?"\u0E3A".repeat(-o):"\u0E4D".repeat(o))};
 const sbAnn=s=>{const m=SBX.exec(s||'');if(!m)return null;const n=sbV(m[1]).map(v=>v-INS.lo).filter(i=>i>=0&&i<N);return n.length?{n,cut:!!m[2]}:null};
-const sbClean=s=>String(s).replace(/\{([^}]*)\}/g,(m,b)=>{b=b.replace(SBX,'').replace(/^[\s,]+|[\s,]+$/g,'').replace(/,{2,}/g,',');return b?'{'+b+'}':''});
+const sbClean=s=>String(s).replace(/\{([^}]*)\}/g,(m,b)=>{b=b.replace(SBX,'').replace(TVX,'').replace(/^[\s,]+|[\s,]+$/g,'').replace(/,{2,}/g,',');return b?'{'+b+'}':''});
+const TVX=/พ(?:([1-4])((?:[ดรมฟซลท][\u0E4D\u0E3A]*)?)|([ดรมฟซลท][\u0E4D\u0E3A]*))(?=$|[,\s}])/,tvAnn=(s,i)=>{const m=TVX.exec(s||'');if(!m)return 0;const k=+(m[1]||0),t=m[2]||m[3];if(!t||i==null)return k;const u=sbV(t)[0]-INS.lo;return u===i||u<0||u>=N?k:k+10*(u-i+50)};
 const txOf=e=>e.tx||(e.tech?[e.tech]:[]),hasT=(e,re)=>txOf(e).some(x=>re.test(x));
 const techNames=(a,k)=>a.map(x=>(TNX[k]&&TNX[k][x])||TN[x]||x).join(' แล้ว');
 // กดปุ่มเทคนิค: ยังไม่มี = เพิ่มต่อท้าย · มีแล้ว = เอาออก · แบบเดียวกัน (สะบัดขึ้น/ลง) แทนกัน · keep = ไม่เอาออก (ใส่ทั้งช่วง) · typed = พิมพ์ ^ ซ้ำเป็น ^^
@@ -2442,7 +2453,7 @@ function buildModel(txt){// txt = โน้ตของเครื่องอ�
   // ตำแหน่งคำสั่ง = จังหวะของโน้ตตัวแรกที่อยู่ถัดจากคำสั่ง
   const all=[];systems.forEach(s=>s.rows.forEach(r=>r.toks.forEach(t=>{if(!t.bar){t.sys=s;t.rh=r.hand;t.one=!(gong||hands);all.push(t)}})));all.sort((a,b)=>a.pos-b.pos);
   // คำกำกับการบรรเลงจะเข้ เช่น ฟ{2.6.3อ}: เป็นของโน้ตที่อยู่ติดข้างหน้า
-  anns.forEach(([p,s])=>{let t=null;for(const x of all){if(x.pos>=p)break;t=x}if(t&&t.i!=null){const a=accGet(s);if(a)t.acc=a;const z=sbAnn(s);if(z)t.sb=z;t.ann=jkAnn(accStrip(s.replace(SBX,'')))}});
+  anns.forEach(([p,s])=>{let t=null;for(const x of all){if(x.pos>=p)break;t=x}if(t&&t.i!=null){const a=accGet(s);if(a)t.acc=a;const z=sbAnn(s);if(z)t.sb=z;t.tv=tvAnn(s,t.i);t.ann=jkAnn(accStrip(s.replace(SBX,'').replace(TVX,'')))}});
   marks.forEach(mk=>{
     const t=all.find(x=>x.pos>mk.pos);if(!t){mk.gb=total;return}
     let g=t.gb;
@@ -2461,12 +2472,17 @@ function letterHTML(e){
 function graceHTML(e){
   const s=(e.lead||e.tech)==='^'?-1:1,one=n=>{const q=cl(e.sb?n:e.i+n*s)-e.i+SOL.indexOf(e.ch),o=e.o+Math.floor(q/7);return letterHTML({ch:SOL[((q%7)+7)%7],o})};
   return '<span class="gr" aria-label="'+(s<0?'สะบัดขึ้น':'สะบัดลง')+'">'+(e.sb?e.sb.n.map(one).join(''):one(2)+one(1))+'<svg viewBox="0 0 24 12" preserveAspectRatio="none" aria-hidden="true"><path d="'+(e.sb&&e.sb.cut?'M12 3V12':'M4 1C5 11 15 12 20 3M12 9V12')+'"/></svg></span>'}
-const techSup=(e,sb)=>{const r=txOf(e).filter(x=>!sb||x[0]!=='^');return r.length?'<sup style="font-size:.6em">'+r.map(x=>x==='&'&&INS.kind==='khlui'?'<svg viewBox="0 0 22 8" style="width:1.5em;height:.6em" role="img" aria-label="พรมนิ้ว"><path d="M1 4q2.5-5 5 0t5 0t5 0t5 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>':x==='>'?'&gt;':x==='&'?'&amp;':x).join('')+'</sup>':''};
+// พรมนิ้ว: ซ พรม → ซล ตัวเล็ก มีเส้นโยง และเส้นคลื่นถี่อยู่บนเส้นโยง
+const isTr=e=>INS.kind==='khlui'&&e.i!=null&&!e.bad&&SOL.includes(e.ch)&&txOf(e).includes('&');
+const TWV='M8.5 6.5L11.8 1L15.1 6.5L18.4 1L21.7 6.5L25 1L28.3 6.5L31.6 1L34.9 6.5L38.2 1L41.5 6.5';
+function trillHTML(e){const u=tvUp(e.i,e.tv),one=i=>{const q=i-e.i+SOL.indexOf(e.ch);return letterHTML({ch:SOL[((q%7)+7)%7],o:e.o+Math.floor(q/7)})};
+  return '<span class="gr tg" aria-label="พรมนิ้ว">'+one(e.i)+one(u)+'<svg viewBox="0 0 50 20" preserveAspectRatio="none" aria-hidden="true"><path class="wv" d="'+TWV+'"/><path d="M1 20C8 7 42 7 49 19"/></svg></span>'}
+const techSup=(e,sb)=>{const T=isTr(e),r=txOf(e).filter(x=>(!sb||x[0]!=='^')&&!(T&&x==='&'&&!['','ช','½'][tvK(e.tv)]));return r.length?'<sup style="font-size:.6em">'+r.map(x=>x==='&'&&T?['','ช','½'][tvK(e.tv)]:x==='&'&&INS.kind==='khlui'?'<svg viewBox="0 0 22 8" style="width:1.5em;height:.6em" role="img" aria-label="พรมนิ้ว"><path d="M1 4q2.5-5 5 0t5 0t5 0t5 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'+['','ช','½','↑2','↑3'][tvK(e.tv)]:x==='>'?'&gt;':x==='&'?'&amp;':x).join('')+'</sup>':''};
 const isSbt=e=>/^\^/.test(e.lead||e.tech||'')&&e.i!=null&&!e.bad&&SOL.includes(e.ch);
-const noteG=e=>'<span class="gw">'+graceHTML(e)+letterHTML(e)+'</span>';
+const noteG=e=>{const a=isSbt(e),b=isTr(e);return '<span class="gw'+(a&&b?' g2':'')+'">'+(a?graceHTML(e):'')+(b?trillHTML(e):'')+letterHTML(e)+'</span>'};
 function chipHTML(e){
   if(e.rest||e.hold||e.bar)return e.l;
-  if(isSbt(e))return noteG(e)+techSup(e,1);
+  if(isSbt(e)||isTr(e))return noteG(e)+techSup(e,1);
   return letterHTML(e)+techSup(e);
 }
 // โน้ตเร็วที่อยู่จังหวะเดียวกันรวมเป็นช่องเดียว
@@ -2919,9 +2935,9 @@ function start(from,fromK,cont){
         const nx=hs.slice(r+1).find(y=>y.t>x.t);// ข้ามโน้ตที่ตีพร้อมกัน (เช่น คู่แปด) ไม่ให้ไฮไลต์ดับทันที
         const hw=duoFix(humHit(INS.id,e,k,row.toks,hs,r,bk,chq[kk]),x,hs,e,duo,bk),tm=at+x.t*bk+(hw?hw.dt:0),gap=((nx?nx.t:Math.max(d,x.t+.15))-x.t)*bk,fast=gap<170,lead=Math.min(160,gap*.5);
         // โหมดฝึกเฉพาะมือเดียว: มืออีกข้างไม่แสดงท่าตี เหลือเสียงเบา ๆ เป็นแนวให้ฟัง
-        if(window.PR&&PR.hand!=='both'&&x.h!==PR.hand){TS(()=>humRun(hw,()=>jkW(x,()=>(KLG=x.lg,tone)(x.i,x.v*.3,x.dm,x.L?x.L*bk:gap))),tm);return}
+        if(window.PR&&PR.hand!=='both'&&x.h!==PR.hand){TS(()=>humRun(hw,()=>jkW(x,()=>(KLG=x.lg,TRV=x.tv||0,tone)(x.i,x.v*.3,x.dm,x.L?x.L*bk:gap))),tm);return}
         if(!fast)T(()=>jkW(x,()=>{H[x.h].style.transitionDuration='130ms';hover(x.h,x.i)}),tm-lead);
-        if(!mm)TS(()=>jkW(x,()=>humRun(hw,()=>(KLG=x.lg,tone)(x.i,x.v,x.dm,x.L?x.L*bk:gap))),tm);
+        if(!mm)TS(()=>jkW(x,()=>humRun(hw,()=>(KLG=x.lg,TRV=x.tv||0,tone)(x.i,x.v,x.dm,x.L?x.L*bk:gap))),tm);
         T(()=>jkW(x,()=>{H[x.h].style.transitionDuration=Math.min(130,gap*.6)+'ms';hit(x.h,x.i,x.h)}),tm);
         T(()=>release(x.h),tm+Math.min(110,gap*.6));
         T(()=>unlit(x.i),tm+(fast||wind?gap*.94:Math.min(gap*.94,bk*.85,500)));
@@ -2953,7 +2969,7 @@ function start(from,fromK,cont){
           // จอแสดงผลทั้งวง: เครื่องนี้มีภาพของตัวเอง (bandViewOf) = ตีให้เห็นด้วย · ไม่มีภาพ = เสียงอย่างเดียว
           hs.forEach((x,r)=>{
             const hw=duoFix(humHit(id,e,k,row.toks,hs,r,bk,chq[kk]),x,hs,e,duo2,bk),tm=at+x.t*bk+(hw?hw.dt:0),nx=hs.slice(r+1).find(y=>y.t>x.t),gap=((nx?nx.t:Math.max(d,x.t+.15))-x.t)*bk;
-            TS(()=>humRun(hw,()=>withIns(id,()=>jkW(x,()=>(KLG=x.lg,tone)(x.i,x.v,x.dm,x.L?x.L*bk:gap)))),tm);
+            TS(()=>humRun(hw,()=>withIns(id,()=>jkW(x,()=>(KLG=x.lg,TRV=x.tv||0,tone)(x.i,x.v,x.dm,x.L?x.L*bk:gap)))),tm);
             T(()=>{const v=bandViewOf(id);if(v)withView(v,()=>jkW(x,()=>hit(x.h,x.i,x.h)))},tm);
             T(()=>{const v=bandViewOf(id);if(v)withView(v,()=>release(x.h))},tm+Math.min(110,gap*.6));
             T(()=>{const v=bandViewOf(id);if(v)withView(v,()=>unlit(x.i))},tm+(wind?gap*.94:Math.min(gap*.9,bk*.85,500)));
@@ -3094,7 +3110,7 @@ function addAcc(w,set){
   if(!m){info.textContent='วางเคอร์เซอร์หลังโน้ตที่ต้องการเน้นหรือเบาก่อน';return}
   const nl=left.slice(0,m.index)+accTok(m[1]+(m[2]||''),w,set)+(m[3]||'');setText(nl+gap+v.slice(p),nl.length+(gap.includes('|')?gap.length:0))}
 function addTech(c){
-  if(c==='S')return SBP.open('ne');
+  if(c==='S')return SBP.open('ne');if(c==='&'&&INS.kind==='khlui')return SBP.open('ne','tr');
   if(GRID.tech(c))return;
   const p=pos0(),v=src.value,left=v.slice(0,p).replace(/[\s|]+$/,''),w=v.slice(left.length,p),right=v.slice(p);
   const base=left.replace(/((?:~~|\^\^|==|[*~^!%>&@=x;])+)$/,'');
@@ -3122,7 +3138,7 @@ const GUIDE={
  jakhe:[[';','ห้ามเสียง — ดีดแล้วแตะสายให้เสียงหยุดทันที'],['~','รัวไม้ดีด — ดีดเข้า-ออกสลับเร็วเบา ๆ บนเสียงเดียวกัน ยาวไปจนเหลือครึ่งจังหวะก่อนโน้ตตัวถัดไป · ใส่ - หรือ _ ตามหลังเพื่อรัวยาวขึ้น'],['*','เก็บ — ดีดถี่สม่ำเสมอ จังหวะละ 4 ครั้ง'],['^','สะบัดขึ้น — 3 เสียงเร็ว ๆ จากเสียงต่ำขึ้นมาหาโน้ต'],['^^','สะบัดลง — 3 เสียงเร็ว ๆ จากเสียงสูงลงมาหาโน้ต'],['!','สะเดาะ — เสียงเดียวกัน 3 ครั้งต่อจังหวะ'],['&','ขยี้ — สลับโน้ตนี้กับโน้ตที่สูงขึ้น 1 เสียง'],['=','ควบสายลวด — ดีดโน้ตพร้อมสายลวดเปล่า (ดฺ)'],['>','รูดสาย — ดีดครั้งเดียว แล้วรูดนิ้วที่กดไปตามสายจนถึงนมของโน้ตตัวถัดไป ให้เสียงต่อกัน · ใช้กับโน้ตที่กดนม ไม่ใช่สายเปล่า'],['x','ครั่นเสียง — ดีดแล้วสั่นนิ้วที่กดเร็วและเบา เสียงไหวเป็นคลื่น · ใส่ - หรือ _ ตามหลังเพื่อครั่นยาวขึ้น'],['@','ตบสาย (สะบัดนิ้ว) — นิ้วมือซ้ายตบหรือเกี่ยวสายเป็นเสียงสั้น ๆ โดยไม่ใช้มือขวา'],
  ['/','ดีดเข้า — สะบัดข้อมือจากขวาไปซ้าย เข้าหาลำตัว'],['V','ดีดออก — สะบัดข้อมือจากซ้ายไปขวา ออกนอกลำตัว · ใช้ข้อมือ ไม่เกร็งทั้งแขน'],['ทางดีดใน 1 ห้อง','1 โน้ต: /  · 2 โน้ต: / V  · 3 โน้ต: / V /  · 4 โน้ต: V / V /  · มากกว่านี้สลับไปโดยจบด้วยดีดเข้า · สะเดาะและสะบัดจบด้วยดีดเข้า · กำหนดเองเฉพาะโน้ต: พิมพ์ {ข} หรือ {อ} ต่อท้าย'],
  ['มือซ้าย','ข้อมือโก่งเล็กน้อย ปล่อยสบาย งุ้มนิ้ว กดให้แน่นพอดีค่อนไปทางด้านหลังของสันนม · ใช้นิ้วชี้ กลาง นาง เป็นหลัก นิ้วก้อยและหัวแม่มือใช้เป็นบางครั้ง เช่น ลูกทิง-นอย (กำหนดนิ้วด้วย {สาย.นม.นิ้ว})']],
- khlui:[['&','พรมนิ้ว — เป่าลมต่อเนื่อง เปิดปิดนิ้วสลับกับเสียงที่สูงขึ้น 1 เสียง เริ่มช้าแล้วถี่ขึ้น พรมไปเกือบสุดความยาวโน้ต แล้วกลับมาที่เสียงหลัก · ใส่ - ตามหลังเพื่อพรมยาวขึ้น'],['^','สะบัดขึ้น — นิ้วสะบัดเร็ว ๆ ในลมเดียว จากเสียงต่ำขึ้นมาหาโน้ต 1 หรือ 2 ตัว'],['^^','สะบัดลง — นิ้วสะบัดเร็ว ๆ ในลมเดียว จากเสียงสูงลงมาหาโน้ต 1 หรือ 2 ตัว'],['{ส…}','กำหนดโน้ตสะบัดเอง — กดปุ่มสะบัดแล้วเลือกโน้ต เช่น ล{สซ}^ = ซ แล้วลง ล'],['!','ตอดลม — ตัดลมด้วยลิ้น 3 ครั้งในโน้ตเดียว'],['-','ขีดที่ตามหลังโน้ต = เป่าลากเสียงต่อจนถึงโน้ตถัดไป']],
+ khlui:[['&','พรมนิ้ว — เป่าลมต่อเนื่อง เปิดปิดนิ้วสลับกับเสียงที่สูงกว่า เริ่มช้าแล้วถี่ขึ้น แล้วพักที่เสียงหลักตอนท้าย · กดปุ่มพรมนิ้วแล้วเลือกได้ 5 แบบ: ปกติ · ช้าไปเร็ว {พ1} · ครึ่งเสียง {พ2} · เสียงห่าง {พ3} · ห่างมาก {พ4} · เลื่อนเสียงที่จะพรมได้ในแถว “พรมกับ” เช่น ซ{พท}& = พรม ซ กับ ท · ใส่ - ตามหลังเพื่อพรมยาวขึ้น'],['^','สะบัดขึ้น — นิ้วสะบัดเร็ว ๆ ในลมเดียว จากเสียงต่ำขึ้นมาหาโน้ต 1 หรือ 2 ตัว'],['^^','สะบัดลง — นิ้วสะบัดเร็ว ๆ ในลมเดียว จากเสียงสูงลงมาหาโน้ต 1 หรือ 2 ตัว'],['{ส…}','กำหนดโน้ตสะบัดเอง — กดปุ่มสะบัดแล้วเลือกโน้ต เช่น ล{สซ}^ = ซ แล้วลง ล'],['!','ตอดลม — ตัดลมด้วยลิ้น 3 ครั้งในโน้ตเดียว'],['-','ขีดที่ตามหลังโน้ต = เป่าลากเสียงต่อจนถึงโน้ตถัดไป']],
  ranat:[['*','ตีเก็บ — สลับมือถี่ ๆ คู่แปด มือขวาตีโน้ตที่เขียน มือซ้ายตีต่ำลง 8 ลูก'],['~','ตีกรอ — ตีสลับมือซ้าย (ต่ำลง 8 ลูก) มือขวา (โน้ตที่เขียน) ถี่เท่ากันตลอด น้ำหนักมือเบา กรอยาวไปจนเหลือครึ่งจังหวะก่อนโน้ตตัวถัดไป · ใส่ - หรือ _ ตามหลังเพื่อกรอยาวขึ้น'],['^','ตีสะบัดขึ้น — 3 พยางค์จากเสียงต่ำขึ้นมาหาโน้ต'],['^^','ตีสะบัดลง — 3 พยางค์จากเสียงสูงลงมาหาโน้ต'],['!','ตีสะเดาะ — โน้ตเดียวกัน 3 ครั้งต่อจังหวะ'],['%','ตีรัว — สลับสองมือเร็วมากบนลูกเดียว'],['>','ตีกวาด — ไล่ลูกระนาดจากโน้ตนี้ไปหาโน้ตถัดไป'],['&','ตีขยี้ — สลับโน้ตกับเสียงข้างเคียงเร็ว ๆ'],['@','ตีกลอน — แปรทำนองเป็นลูกเล่นเก็บแปดสลับ + ขั้นคู่สอง (ขวาตีโน้ตที่เขียน ซ้ายต่ำลง 8 ลูก)']],
  gong:[['=','ตีฉาก — สองไม้ตีพร้อมกัน คู่แปด (โน้ตแถวมือซ้าย: ขวาตีสูงขึ้น 8 ลูก · โน้ตแถวมือขวา: ซ้ายตีต่ำลง 8 ลูก)'],['==','ตีฉาก คู่ 4 — หลักเดียวกัน แต่ห่างกัน 4 ลูก'],['*','ตีเก็บ — สลับมือถี่สม่ำเสมอแบบสับ-ซอย'],['~','ตีกรอ — ตีสลับมือซ้าย-ขวา ถี่เท่ากันตลอด น้ำหนักมือเบา กรอยาวไปจนเหลือครึ่งจังหวะก่อนโน้ตตัวถัดไป (โน้ตแถวมือขวา: ซ้ายตีต่ำลง 8 ลูก · โน้ตแถวมือซ้าย: ขวาตีสูงขึ้น 8 ลูก) · มี - หรือ _ ตามหลังจะกรอยาวขึ้น'],['^','ตีสะบัดขึ้น — 3 พยางค์จากเสียงต่ำขึ้นมาหาโน้ต'],['^^','ตีสะบัดลง — 3 พยางค์จากเสียงสูงลงมาหาโน้ต'],['!','ตีสะเดาะ — ซ้ำเสียงเร็ว ๆ ในช่วงสั้น'],['&','ตีขยี้ — เพิ่มความถี่พยางค์ ยังรักษาจังหวะเดิม'],['x','ตีไขว้มือ — ไม้ขวาตีเสียงต่ำ ไม้ซ้ายตีเสียงสูง ไขว้ข้ามกัน'],['>','ตีกวาด — ไล่ผ่านลูกฆ้องเรียงต่อกันอย่างรวดเร็ว'],[';','ตีประคบมือ — กดไม้ลงให้เสียงสั้นทึบ']]};
 const tp=document.createElement('div');tp.className='row pad';pad.after(tp);
@@ -4564,7 +4580,7 @@ const GRID={on:false,sel:null,last:null,lines:[],
       if(L.pre.trim()){const p=document.createElement('span');p.className='gpre';p.textContent=L.pre.trim();row.appendChild(p)}
       L.bars.forEach((bar,b)=>{const g=document.createElement('div');g.className='gbar';
         bar.forEach((t,c)=>{const e=document.createElement('button');e.type='button';e.className='gcell'+(t==='-'?' gdash':'')+(this.sel&&this.sel.l===l&&this.sel.b===b&&this.sel.c===c?' gsel':'');
-          e.textContent=t;e.onclick=()=>{this.grp=false;this.sel={l,b,c};this.last=isNoteTok(t)?{l,b,c}:null;if(isNoteTok(t))tokPlay(t);this.render();gridBox.focus({preventScroll:true})};g.appendChild(e)});
+          if(window.tokHTML&&(isNoteTok(t)||t[0]==='('))e.innerHTML=tokHTML(t);else e.textContent=t;e.onclick=()=>{this.grp=false;this.sel={l,b,c};this.last=isNoteTok(t)?{l,b,c}:null;if(isNoteTok(t))tokPlay(t);this.render();gridBox.focus({preventScroll:true})};g.appendChild(e)});
         row.appendChild(g)});
       box.appendChild(row)});
   },
@@ -4851,8 +4867,8 @@ var SCO=(()=>{
     const o=[[],[],[],[]];let q,t=0;
     if(isP(id)){const a=slotsOf(s,1),w=a.length>4?4/a.length:1;a.forEach(x=>{const g=x[0]==='('?x.slice(1,-1).match(PT)||[]:[x];g.forEach((y,i)=>{const p=t+w*i/g.length+1e-9,b=Math.min(3,Math.floor(p)),ac=accOf(y);y=y.replace(/\{[^}]*\}/,'');o[b].push({s:y==='-'||y==='_'?[]:y.split('+'),sub:p-b,acc:ac,html:accHTML(ac)+(y==='-'?DASH:y.includes('+')?'<span style="font-size:.74em;line-height:1.25;white-space:normal;text-align:center">'+y.split('+').map(esc).join('+<br>')+'</span>':esc(y))})});t+=w});return o}
     const f=FAST;FAST=true;try{q=withIns(id,()=>parse('| '+String(s||'').replace(/\[[^\]]*\]/g,m=>' '.repeat(m.length)).replace(/\{[^}]*\}/g,'')+' |'))}finally{FAST=f}
-    const AC=[...String(s||'').replace(/\[[^\]]*\]/g,'').matchAll(/[ดรมฟซลทdrmfslt][,'°˚\u030A\u0307\u0E4D⁰○◦\u0E3A\u0323]*(\{[^}\n]*\})?/g)].map(m=>{const a=accOf(m[1]);return {a,sb:m[1]?withIns(id,()=>sbAnn(m[1].slice(1,-1))):null}});let ai=0;
-    q.forEach(x=>{if(x.bar)return;const b=Math.min(3,Math.floor(t+1e-9));o[b].push({note:x.i!=null,bad:x.bad,html:x.i!=null?(x.sb=(AC[ai]||{}).sb,accHTML((AC[ai++]||{}).a))+withIns(id,()=>isSbt(x)?noteG(x)+techSup(x,1):letterHTML(x)+techSup(x)):x.hold?'<i class="r">–</i>':DASH});t+=x.sl});return o;
+    const AC=[...String(s||'').replace(/\[[^\]]*\]/g,'').matchAll(/[ดรมฟซลทdrmfslt][,'°˚\u030A\u0307\u0E4D⁰○◦\u0E3A\u0323]*(\{[^}\n]*\})?/g)].map(m=>{const a=accOf(m[1]);return {a,tz:(m[1]||'').slice(1,-1),sb:m[1]?withIns(id,()=>sbAnn(m[1].slice(1,-1))):null}});let ai=0;
+    q.forEach(x=>{if(x.bar)return;const b=Math.min(3,Math.floor(t+1e-9));o[b].push({note:x.i!=null,bad:x.bad,html:x.i!=null?(x.sb=(AC[ai]||{}).sb,x.tv=withIns(id,()=>tvAnn((AC[ai]||{}).tz,x.i)),accHTML((AC[ai++]||{}).a))+withIns(id,()=>isSbt(x)||isTr(x)?noteG(x)+techSup(x,1):letterHTML(x)+techSup(x)):x.hold?'<i class="r">–</i>':DASH});t+=x.sl});return o;
   }
   const BC={};function beats(id,s){const k=id+INS.tun+'|'+(s||'');return BC[k]||(BC[k]=beatsIn(id,s))}
   // เส้นโค้งของโน้ตเร็ว: โน้ตก่อนหน้าอยู่อีกมือ = โค้งข้ามแถวมาจากโน้ตนั้น · ไม่ใช่ = โค้งคร่อมกลุ่มโน้ต
@@ -5017,7 +5033,7 @@ var SCO=(()=>{
   const accent=w=>edit(s=>accTok(s,w),true);
   const noTech=()=>edit(s=>TRX.test(s)?sbClean(s.replace(TRX,'')):null);
   const sbk={id:()=>cur&&!isP(idOf(cur.k))?idOf((hot||cur).k):null,get:()=>{const h=hot||cur;return h&&h.b<bars?getA(h.k,h.b)[h.q]||'':''},edit:f=>{edit(f);focusKI()}};
-  const tech=(c,typed)=>{if(!c)return;if(c==='S')return SBP.open('sc');const keep=!!cur&&(isBlk()||rngCells().length>0),k=cur&&INSDEF[idOf((hot||cur).k)];let ts=null;edit(s=>{const m=s.match(TRX),w=s.replace(TRX,'');if(!NOTE_END.test(w)&&!/\}$/.test(w))return null;ts=techAdd(m?m[0]:'',c,typed,keep);return w+ts});if(ts!=null&&k)msg(ts?'เทคนิคของโน้ตนี้: '+techNames(techSplit(ts),k.kind):'เอาเทคนิคออกแล้ว')};
+  const tech=(c,typed)=>{if(!c)return;if(c==='S')return SBP.open('sc');const keep=!!cur&&(isBlk()||rngCells().length>0),k=cur&&INSDEF[idOf((hot||cur).k)];if(c==='&'&&!typed&&!keep&&k&&k.kind==='khlui')return SBP.open('sc','tr');let ts=null;edit(s=>{const m=s.match(TRX),w=s.replace(TRX,'');if(!NOTE_END.test(w)&&!/\}$/.test(w))return null;ts=techAdd(m?m[0]:'',c,typed,keep);return w+ts});if(ts!=null&&k)msg(ts?'เทคนิคของโน้ตนี้: '+techNames(techSplit(ts),k.kind):'เอาเทคนิคออกแล้ว')};
   function paren(){if(!cur)return;if(rng){const R0=rngCells(),b=R0.length&&R0[0][0],s=R0.filter(x=>x[0]===b);if(s.length>1){const a=getA(cur.k,b),p=isP(idOf(cur.k)),t='('+s.map(x=>a[x[1]].replace(/[()]/g,'')).filter(x=>!isRest(x)).join(p?' ':'')+')',q=s[s.length-1][1],k=cur.k;if(t!=='()'){undoPush();s.forEach(x=>a[x[1]]='-');a[q]=t;rng=null;setA(k,b,a);at(k,b,q);step(1)}}return}
     if(grp){const g=grp;endGrp();if(g===2)step(1,true);else showCur()}else{grp=1;msg('หลายตัวใน 1 จังหวะ: พิมพ์ครบแล้วกด ) หรือปุ่ม ( ) อีกครั้ง')}showCur();focusKI()}
   // ----- เลือกทั้งห้องหลายแถว (ผู้ใช้ขอ 2026-12-21) · sel.ks = แถวที่เลือก (ไม่มี = ทุกแถว) · A,B = มุมเริ่มและมุมสุดท้าย · sel.c = แค่ตำแหน่งเคอร์เซอร์ -----
@@ -5418,6 +5434,16 @@ var SBP=(()=>{
       edit:f=>{if(GRID.on){const s=GRID.last||GRID.sel,v=s&&GRID.cell(s);if(!v)return;const g=v[0]==='(',r=f(g?v.slice(1,-1):v);if(r!=null){GRID.lines[s.l].bars[s.b][s.c]=g?'('+r+')':r;GRID.commit()}return}
         const p=pos0(),v=src.value,left=v.slice(0,p).replace(/[\s|)]+$/,''),gap=v.slice(left.length,p),r=f(left);if(r!=null)setText(r+gap+v.slice(p),r.length+gap.length)}},
     sc:{pad:()=>document.getElementById('scPad'),id:()=>SCO.sbk.id(),get:()=>SCO.sbk.get().replace(/[()]/g,''),edit:f=>SCO.sbk.edit(f)}};
+  let mode='sb',tvL=0;
+  const trRead=t=>wi(()=>{const m=RX.exec(t||'');if(!m)return null;const v=sbV(m[1])[0]-INS.lo;return {v,on:m[3].includes('&'),tv:tvAnn((m[2]||'').slice(1,-1),v)}});
+  // k = แบบ (-1 = เอาออก) · d = พรมกับเสียงที่ห่างกี่เสียง (ไม่ระบุ = ตามแบบ)
+  const trPut=(k,d)=>{if(d&&(k===0||k>2)){const z={1:0,2:3,3:4}[d];k=z==null?0:z;if(z!=null)d=0}else if(d===1)d=0;let ok=false;T[on].edit(t=>{const m=RX.exec(t||'');if(!m)return null;ok=true;const b=(m[2]||'').slice(1,-1).replace(TVX,'').replace(/^[\s,]+|[\s,]+$/g,'').replace(/,{2,}/g,','),nt=d?wi(()=>sbN(sbV(m[1])[0]+d)):'',A=[b,k>0||nt?'พ'+(k>0?k:'')+nt:''].filter(Boolean).join(',');return t.slice(0,m.index)+m[1]+(A?'{'+A+'}':'')+(k<0?techSplit(m[3]).filter(x=>x!=='&').join(''):techAdd(m[3],'&',false,true))});
+    if(!ok){say('วางเคอร์เซอร์หลังโน้ตที่ต้องการพรมก่อน');return}if(k>=0)tvL=d||k>2?0:k;draw(true);if(k>=0)trHear()};
+  function trHear(){const r=trRead(T[on].get());if(!r||r.v<0)return;ac();if(run)return;wi(()=>{khluiOff(.02);TRV=r.tv;try{tone(r.v,.95,r.on?3:0,2600)}finally{TRV=0}})}
+  function trDraw(B,row){const r=trRead(T[on].get()),h=row('','sbh'),p=document.createElement('b');p.className='sbm';p.setAttribute('aria-live','polite');const nm=i=>wi(()=>sbN(i+INS.lo)),n=wi(()=>N),u=r?wi(()=>tvUp(r.v,r.tv)):0,k0=r?tvK(r.tv):0;p.textContent=r?'พรมนิ้ว '+nm(r.v)+(r.on?' กับ '+nm(u)+' · '+(tvD(r.tv)&&!k0?'กำหนดเสียงเอง':TRK[k0][0]):''):'วางเคอร์เซอร์หลังโน้ตก่อน';h.appendChild(p);B(h,'▶ ฟัง',trHear);B(h,'เอาออก',()=>trPut(-1));B(h,'✕',close,null,'ปิดแผงพรมนิ้ว');
+    const a=row('แบบ');TRK.forEach((q,k)=>B(a,q[0]+'<small>'+q[1]+'</small>',()=>trPut(k,k&&k<3&&r?tvD(r.tv):0),!!(r&&r.on&&k0===k&&!(k===0&&tvD(r.tv)))));
+    if(!r)return;const c=row('พรมกับ','sbo'),G=document.createElement('div'),go=i=>{if(i===r.v)i+=i>u?1:-1;if(i>=0&&i<n&&i!==r.v)trPut(k0,i-r.v)},st=s=>{let i=u+s;if(i===r.v)i+=s;return i};c.appendChild(G);
+    B(G,'‹ ต่ำลง',()=>go(st(-1)),null,'เลื่อนเสียงที่พรมลง 1 เสียง').disabled=st(-1)<0;for(let i=0;i<n;i++){const b=B(G,nm(i),()=>go(i),r.on&&i===u,i===r.v?'โน้ตหลัก':'พรมกับเสียง '+nm(i));if(i===r.v)b.disabled=true}B(G,'สูงขึ้น ›',()=>go(st(1)),null,'เลื่อนเสียงที่พรมขึ้น 1 เสียง').disabled=st(1)>=n}
   let on=null,last={k:2,d:-1,cut:false},own=null,sig='',tm=0;
   const wi=f=>{const id=on&&T[on].id();return id?withIns(id,f):null};
   // อ่านแบบสะบัดของโน้ต → {v โน้ตหลัก, n โน้ตนำ, cut}
@@ -5435,6 +5461,7 @@ var SBP=(()=>{
     const t=T[on].get(),s=t+'|'+(own?own.join():'')+last.cut;if(!f&&s===sig)return;sig=s;const r=read(t);el.innerHTML='';
     const row=(n,c)=>{const e=document.createElement('div');e.className='sbr '+(c||'');if(n){const b=document.createElement('i');b.textContent=n;e.appendChild(b)}el.appendChild(e);return e},
       B=(p,h,fn,on2,ti)=>{const b=document.createElement('button');b.type='button';b.innerHTML=h;if(on2!=null)b.setAttribute('aria-pressed',!!on2);if(ti){b.title=ti;b.setAttribute('aria-label',ti)}b.onpointerdown=b.onmousedown=e=>e.preventDefault();b.onclick=fn;p.appendChild(b);return b};
+    if(mode==='tr'){trDraw(B,row);place();return}
     wi(()=>{const nm=i=>sbN(i+INS.lo),eq=q=>r&&r.n.length&&q.join()===r.n.join();
       const h=row('','sbh');const p=document.createElement('b');p.className='sbm';p.setAttribute('aria-live','polite');p.textContent=r?(r.n.length?r.n.map(nm).join(' ')+' → '+nm(r.v)+(r.cut?' · ตัดลม':' · ลมเดียว'):'สะบัดเข้าหา '+nm(r.v)):'วางเคอร์เซอร์หลังโน้ตก่อน';h.appendChild(p);
       B(h,'▶ ฟัง',hear);B(h,'เอาออก',()=>{own=null;put([],false)});B(h,'✕',close,null,'ปิดแผงสะบัด');
@@ -5446,7 +5473,7 @@ var SBP=(()=>{
   function place(){const pad=T[on].pad(),g=(pad.querySelector('.g-tech')||pad).getBoundingClientRect(),w=Math.min(innerWidth-12,470);el.style.width=w+'px';el.style.left=el.style.top='0px';const z=el.getBoundingClientRect(),H=z.height;
     let y=g.bottom+6;if(y+H>innerHeight-6)y=g.top-H-6;y=Math.max(6,Math.min(y,innerHeight-H-6));const x=Math.max(6,Math.min(g.left,innerWidth-w-6));el.style.left=x-z.left+'px';el.style.top=y-z.top+'px'}
   function close(){el.hidden=true;on=null;clearInterval(tm)}
-  function open(w){if(on===w){close();return}on=w;own=null;sig='';T[w].pad().parentElement.appendChild(el);el.hidden=false;const r=read(T[w].get());draw(true);if(r&&!r.n.length)put(pre(last.k,last.d),last.cut);
+  function open(w,m){m=m||'sb';if(on===w&&mode===m){close();return}on=w;mode=m;el.setAttribute('aria-label',m==='tr'?'พรมนิ้ว':'สะบัด');own=null;sig='';T[w].pad().parentElement.appendChild(el);el.hidden=false;const r=m==='tr'?null:read(T[w].get());draw(true);if(m==='tr'){const q=trRead(T[w].get());if(q&&!q.on)trPut(tvL)}if(r&&!r.n.length)put(pre(last.k,last.d),last.cut);
     clearInterval(tm);let k=T[w].get();tm=setInterval(()=>{if(!T[on]||!T[on].pad().getClientRects().length){close();return}const t=T[on].get().replace(/\{[^}]*\}|[\^]/g,'');if(t!==k){k=t;own=null}draw()},300)}
   addEventListener('keydown',e=>{if(on&&e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}},true);
   return {open,close,write,read}
@@ -5885,4 +5912,45 @@ st('','ยังไม่ได้ต่อ');
 if(ls('midi.on','')==='1'&&navigator.requestMIDIAccess&&navigator.permissions)navigator.permissions.query({name:'midi'}).then(p=>{if(p.state==='granted')con(true)}).catch(()=>{});
 window.KBD={R,on,off,idx,con}}
 </script>
+<style>/* หน้าพิมพ์โน้ต: กระดาษโน้ตที่วาดสัญลักษณ์จริง (พรม สะบัด) เหมือนหน้าสกอร์ · ช่องรหัสอยู่ใต้กระดาษ (ผู้ใช้ขอ 2026-12-24) */
+#nePv{position:relative;background:#fffdf5;color:#222;border:1px solid #c9a35a;border-radius:8px;padding:6px 10px 8px;max-height:30dvh;min-height:4.4rem;box-sizing:border-box;overflow:auto;font-size:1.45rem;line-height:1.2;cursor:text;user-select:none}#nePv[hidden]{display:none}
+#nePv .pt{display:inline-block;vertical-align:bottom;position:relative;min-width:1.15em;text-align:center;padding:0 .14em;border-radius:5px;cursor:pointer}#nePv .pl{min-height:1.5em;padding-top:.15em}#nePv .pl:has(.tg){padding-top:0}#nePv .pt:has(.gr){padding-top:.95em}#nePv .pt:has(.tg){padding-top:1.45em;margin-right:.35em}#nePv .pt:has(.g2){margin-left:.9em}
+#nePv .pt.r{color:#a99}#nePv .pt.b{min-width:.5em;color:#8a7aa8}#nePv .pt.c{font-size:.62em;color:#a3231b;background:#f6ead0;padding:.2em .5em;margin:0 .3em;vertical-align:.25em}#nePv .pt.x{color:#b33}#nePv .pt.h{font-size:.6em;color:#6b6458;margin-right:.5em;vertical-align:.25em}#nePv .pm{display:inline-block;vertical-align:bottom;max-width:100%}
+#nePv .pt.sel{background:#dfe8ff}#nePv .cur{display:inline-block;width:0;height:1.25em;border-left:2px solid #1d4fd8;margin:0 -1px;vertical-align:-.15em;animation:pvB 1.1s steps(1) infinite}@keyframes pvB{50%{opacity:.15}}
+#nePv .gr .nt,.gcell .gr .nt{padding-top:4px}#nePv .an{font-size:.5em;color:#7a6a50;vertical-align:.7em}#nePv .wt,.gcell .wt{position:absolute;right:-.1em;bottom:-.35em;font-size:.45em;font-weight:700;color:#a3231b}
+#neTop.pv #src{min-height:2.5em;height:2.5em;max-height:22dvh;margin-top:6px;font-size:.95rem;line-height:1.4}body.neFS #neTop.pv #src{min-height:2.6em;height:2.6em;font-size:1.05rem;line-height:1.4}body.neFS #nePv{font-size:1.9rem;max-height:36dvh;min-height:20dvh}
+#neTop.pv.nocode #src{position:absolute;left:8px;bottom:8px;width:calc(100% - 16px);height:2.5em;opacity:0;pointer-events:none;margin:0;z-index:-1}
+#neCode{font-size:.85rem}.gcell{position:relative}.gcell:has(.tg){min-width:56px}.gbar:has(.tg) .gcell{height:68px;padding-top:28px}.gbar:has(.gr):not(:has(.tg)) .gcell{height:54px;padding-top:14px}@media (max-width:640px){#nePv{font-size:1.25rem;max-height:26dvh}}
+@media (prefers-reduced-motion:reduce){#nePv .cur{animation:none}}</style>
+<script>{
+const MK="[,'°˚\\u030A\\u0307\\u0E4D⁰○◦\\u0E3A\\u0323]*",TK="(?:~~|\\^\\^|==|[*~^!%>&@=x;])*",NR="[ดรมฟซลทdrmfslt]"+MK+TK+"(?:\\{[^}\\n]*\\})?"+TK,NX=new RegExp("^([ดรมฟซลทdrmfslt]"+MK+")("+TK+")(?:\\{([^}\\n]*)\\})?("+TK+")$"),
+ escH=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const noteH=t=>{const m=NX.exec(t);if(!m)return escH(t);const e=parse0(m[1]+m[2]+m[4],0)[0];if(!e||e.i==null)return escH(t);let an='',w='';
+  if(m[3]){const b=m[3];w=accGet(b);if(INS.kind==='khlui'||/ส/.test(b)){const z=sbAnn(b);if(z)e.sb=z}e.tv=tvAnn(b,e.i);an=accStrip(b.replace(SBX,'').replace(TVX,''))}
+  return chipHTML(e)+(w?'<span class="wt">'+(w==='+'?'▲':w==='-'?'▽':w)+'</span>':'')+(an?'<span class="an">'+escH(an)+'</span>':'')};
+const GX=new RegExp(NR,'g');
+window.tokHTML=t=>{if(INS.kind==='drum')return escH(t);return t[0]==='('?'('+t.replace(/^\(|\)$/g,'').replace(GX,x=>'\u0001'+x+'\u0001').split('\u0001').map(x=>NX.test(x)?noteH(x):escH(x)).join('')+')':noteH(t)};
+const top=document.getElementById('neTop'),pv=document.createElement('div');pv.id='nePv';pv.setAttribute('role','group');pv.setAttribute('aria-label','โน้ตที่เขียน แตะโน้ตเพื่อวางเคอร์เซอร์');src.before(pv);
+const RD=()=>INS.kind==='drum'?/\[[^\]\n]*\]|[\u0E00-\u0E7F0-9]+ ?:|\([^()\n]*\)|\n|\||[^\s|()[\]]+|\S/g:new RegExp("\\[[^\\]\\n]*\\]|(?:มือ)?(?:ขวา|ซ้าย)[ ]?:?|[\\u0E00-\\u0E7F0-9]+[ ]?:|\\([^()|\\n]*\\)|"+NR+"|\\n|\\S",'g');
+let key='',els=[],raf=0;
+const draw=()=>{raf=0;const on=!GRID.on;pv.hidden=!on;top.classList.toggle('pv',on);if(!on||!pv.getClientRects().length){key='';return}
+  const v=src.value,k=INS.id+'|'+v;if(k!==key){key=k;els=[];pv.innerHTML='';let ln=null,mg=null;const gp=()=>{mg=document.createElement('span');mg.className='pm';ln.appendChild(mg)},nl=()=>{ln=document.createElement('div');ln.className='pl';pv.appendChild(ln);gp()};nl();
+    for(const m of v.matchAll(RD())){const t=m[0],a=m.index;if(t==='\n'){els.push({a,b:a+1,nl:1,ln});nl();continue}
+      const e=document.createElement('span');let c='pt';if(t==='|')c+=' b';else if(t[0]==='[')c+=' c';else if(t.length>1&&(t.endsWith(':')||/ขวา|ซ้าย/.test(t)))c+=' h';else if(/^[-_0]$/.test(t))c+=' r';else if(INS.kind!=='drum'&&t[0]!=='('&&!NX.test(t))c+=' x';e.className=c;
+      if(t[0]==='[')e.textContent=t.slice(1,-1);else if(c.endsWith(' h'))e.textContent=t;else if(/^[-_0|]$/.test(t))e.textContent=t==='0'?'-':t;else e.innerHTML=tokHTML(t);
+      e.onpointerdown=x=>x.preventDefault();e.onclick=x=>{x.stopPropagation();go(a+t.length);if(isNoteTok(t))tokPlay(t)};mg.appendChild(e);els.push({a,b:a+t.length,e,ln});if(t==='|')gp()}}
+  cur()};
+const cur=()=>{pv.querySelectorAll('.cur').forEach(x=>x.remove());const f=document.activeElement===src,p=pos0(),s=f?src.selectionStart:p,z=f?src.selectionEnd:p;els.forEach(o=>o.e&&o.e.classList.toggle('sel',z>s&&o.a<z&&o.b>s));
+  const c=document.createElement('span');c.className='cur';let i=-1;els.forEach((o,j)=>{if(o.b<=p)i=j});const o=els[i];
+  if(!o)pv.querySelector('.pm').prepend(c);else if(o.nl){const n=o.ln.nextSibling;(n||o.ln).querySelector('.pm').prepend(c)}else o.e.after(c);
+  const r=c.getBoundingClientRect(),q=pv.getBoundingClientRect();if(r.bottom>q.bottom-4)pv.scrollTop+=r.bottom-q.bottom+10;else if(r.top<q.top+24)pv.scrollTop-=q.top+30-r.top};
+const soon=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+const go=p=>{caret=p;if(document.activeElement!==src&&!matchMedia('(pointer:coarse)').matches)src.focus({preventScroll:true});try{src.setSelectionRange(p,p)}catch(e){}caret=p;soon()};
+pv.onclick=()=>go(src.value.replace(/\s+$/,'').length);
+{const _d=drawStrip;drawStrip=function(){_d.apply(this,arguments);soon()}}
+{const _g=GRID.show;GRID.show=function(o){_g.call(this,o);soon()}}
+['keyup','click','input','focus','blur','select'].forEach(n=>src.addEventListener(n,soon));document.addEventListener('selectionchange',()=>{if(document.activeElement===src){caret=src.selectionStart;soon()}});
+document.getElementById('mNote').addEventListener('click',()=>setTimeout(soon,0));ins.addEventListener('change',()=>setTimeout(soon,0));new ResizeObserver(soon).observe(top);
+const b=document.createElement('button');b.type='button';b.id='neCode';const st=h=>{top.classList.toggle('nocode',h);b.textContent=h?'รหัส ▾':'รหัส ▴';b.title=h?'แสดงช่องรหัสโน้ต':'ซ่อนช่องรหัสโน้ต';b.setAttribute('aria-expanded',!h)};let h=true;try{h=localStorage.getItem('ne.nocode')!=='0'}catch(e){}st(h);
+b.onclick=()=>{h=!h;st(h);try{localStorage.setItem('ne.nocode',h?'1':'0')}catch(e){}};document.getElementById('nePlay').before(b);b.style.marginLeft='auto';document.getElementById('nePlay').style.marginLeft='0';soon()}</script>
 </body></html>
