@@ -44,6 +44,8 @@ public class MainActivity extends Activity {
     WebView web;
     ValueCallback<Uri[]> fileCallback;
     boolean gone;
+    static String why = ""; // เหตุที่หน้าแอปปิดไปเอง ส่งให้หน้าเว็บจดไว้
+    long lastBack;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -85,6 +87,7 @@ public class MainActivity extends Activity {
             @Override
             public boolean onRenderProcessGone(WebView view, android.webkit.RenderProcessGoneDetail detail) {
                 gone = true;
+                why = detail != null && detail.didCrash() ? "?gone=crash" : "?gone=mem";
                 setContentView(new View(MainActivity.this));
                 view.destroy();
 
@@ -146,7 +149,8 @@ public class MainActivity extends Activity {
         });
 
         // โหลดหน้าใหม่เสมอ: หน้าเว็บจำเครื่องดนตรีและโน้ตล่าสุดไว้ใน localStorage แล้ว
-        web.loadUrl(START);
+        web.loadUrl(START + why);
+        why = "";
         hideBars();
     }
 
@@ -194,7 +198,15 @@ public class MainActivity extends Activity {
             + "if(b.classList.contains('neFS')){document.getElementById('neFS').click();return 1}"
             + "if(b.classList.contains('stage')){document.getElementById('sgExit').click();return 1}"
             + "return 0})()",
-            v -> { if (!"1".equals(v)) { if (web.canGoBack()) web.goBack(); else finish(); } });
+            v -> { if (!"1".equals(v)) { if (web.canGoBack()) web.goBack(); else leave(); } });
+    }
+
+    // ปัดขอบจอโดนคำสั่งย้อนกลับครั้งเดียวแอปต้องไม่ปิด: กดซ้ำภายใน 2.5 วินาทีจึงออก
+    void leave() {
+        long n = System.currentTimeMillis();
+        if (n - lastBack < 2500) { finish(); return; }
+        lastBack = n;
+        Toast.makeText(this, "กดย้อนกลับอีกครั้งเพื่อออกจากแอป", Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -230,6 +242,63 @@ public class MainActivity extends Activity {
             try { return write(name, android.util.Base64.decode(b64, android.util.Base64.DEFAULT)); } catch (Exception e) { return false; }
         }
 
+        // ไฟล์ใหญ่ (เสียง WAV / MP3) ส่งมาทีละส่วน ไม่ให้หน่วยความจำเต็ม
+        private OutputStream big;
+        private String bigName;
+
+        @JavascriptInterface
+        public boolean fileOpen(String name) {
+            fileClose();
+            bigName = safe(name);
+            try {
+                if (Build.VERSION.SDK_INT >= 29) {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.MediaColumns.DISPLAY_NAME, bigName);
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, type(bigName));
+                    v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                    big = uri == null ? null : getContentResolver().openOutputStream(uri);
+                } else {
+                    File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                    dir.mkdirs();
+                    big = new FileOutputStream(new File(dir, bigName));
+                }
+            } catch (Exception e) { big = null; }
+            if (big == null) tell(false, bigName);
+            return big != null;
+        }
+
+        @JavascriptInterface
+        public boolean fileAdd(String b64) {
+            if (big == null) return false;
+            try { big.write(android.util.Base64.decode(b64, android.util.Base64.DEFAULT)); return true; }
+            catch (Exception e) { fileClose(); tell(false, bigName); return false; }
+        }
+
+        @JavascriptInterface
+        public boolean fileEnd() {
+            boolean ok = big != null && fileClose();
+            tell(ok, bigName);
+            return ok;
+        }
+
+        private boolean fileClose() {
+            try { if (big != null) big.close(); return true; } catch (Exception e) { return false; } finally { big = null; }
+        }
+
+        private String safe(String name) {
+            return name == null || name.isEmpty() ? "mtteacher-songs.json" : name.replaceAll("[\\\\/:*?\"<>|]", "_");
+        }
+
+        private String type(String n) {
+            return n.endsWith(".mp3") ? "audio/mpeg" : n.endsWith(".wav") ? "audio/x-wav" : n.endsWith(".docx") ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : n.endsWith(".html") ? "text/html" : "application/json";
+        }
+
+        private void tell(final boolean done, final String name) {
+            runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                done ? "บันทึกไฟล์ไว้ในโฟลเดอร์ Download: " + name : "บันทึกไฟล์ไม่สำเร็จ", Toast.LENGTH_LONG).show());
+        }
+
         private boolean write(String name, byte[] bytes) {
             String safe = name == null || name.isEmpty() ? "mtteacher-songs.json" : name.replaceAll("[\\\\/:*?\"<>|]", "_");
             boolean ok = false;
@@ -237,7 +306,7 @@ public class MainActivity extends Activity {
                 if (Build.VERSION.SDK_INT >= 29) {
                     ContentValues v = new ContentValues();
                     v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
-                    v.put(MediaStore.MediaColumns.MIME_TYPE, safe.endsWith(".docx") ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : safe.endsWith(".html") ? "text/html" : "application/json");
+                    v.put(MediaStore.MediaColumns.MIME_TYPE, type(safe));
                     v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
                     Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
                     if (uri != null) {
