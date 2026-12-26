@@ -192,6 +192,38 @@ body.stage #stageBar:hover,body.stage #stageBar:focus-within{opacity:1}
 .auxq{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.auxq button{margin:0;min-height:34px;padding:3px 12px;border-radius:8px;border:1px solid rgba(212,175,104,.55);background:linear-gradient(#1f5b46,#123a2e);color:var(--chalkY);font-weight:600}
 @media (max-width:640px){.rack{padding:7px 5px}.nk{min-width:52px}.nv{min-width:52px;font-size:11px;padding:4px 3px}.nb{width:42px;height:42px}.nk.big .nb{width:88px;height:88px}.nk.big .nv{font-size:14px;inset:15px}.rk{gap:2px}.nl{font-size:9.5px;max-width:62px}.cmpcv{height:170px}.rack .fxhd>*{order:0!important}}
 #mixCard #fxPanel{scroll-margin-top:62px}
+/* ===== มิกเซอร์บนมือถือ (ผู้ใช้ขอ 2026-12-26): 1 เครื่อง = 1 แถว ปุ่มเลื่อนแนวนอน ปัดขึ้นลงเลื่อนหน้าได้ทุกจุด ===== */
+.mxst,.mxmore,.mxall{display:none}
+body.mxm #mixGrid{flex-direction:column;overflow:visible;gap:7px;padding:0}
+body.mxm #mixCard .strip{flex:0 0 auto;width:100%;box-sizing:border-box;position:relative;right:auto;margin:0;display:grid;grid-template-columns:44px minmax(0,1fr) 42px 38px 38px 44px;gap:7px 5px;align-items:center;padding:7px 8px}
+body.mxm .strip.master{order:-1;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+body.mxm #mixGrid .strip .nm{grid-column:1/3;grid-row:1;text-align:left;font-size:15px;padding:8px 9px}
+body.mxm #mixGrid .strip .sm{grid-column:4/6;grid-row:1;justify-content:flex-end;gap:5px}
+body.mxm .mxwrap .sm button{width:38px;height:38px;font-size:15px}
+body.mxm .strip .mxst{display:block;grid-row:2;width:44px;height:44px;min-width:0;min-height:0;margin:0;padding:0;font:700 24px/1 system-ui,sans-serif;border-radius:9px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body.mxm .strip .mxst.a{grid-column:1}body.mxm .strip .mxst.b{grid-column:6}
+body.mxm #mixCard .strip .fz{grid-column:2/6;grid-row:2;height:44px;gap:5px;min-width:0}
+body.mxm .strip .fz .fader{flex:1;min-width:0;width:auto;height:44px;touch-action:pan-y;cursor:ew-resize}
+body.mxm .strip .fader::before{left:12px;right:12px;top:50%;bottom:auto;width:auto;height:8px;margin:-4px 0 0;background:linear-gradient(90deg,#3fc06d,#5ef08a) 0/calc(var(--v,0)*100%) 100% no-repeat #050505}
+body.mxm .strip .fader .tick{display:none}
+body.mxm .strip .fader .cap{top:50%!important;left:calc((100% - 34px)*var(--v,0));width:34px;height:36px;margin:-18px 0 0;background:linear-gradient(90deg,#f2f2f2 0,#bdbdbd 18%,#e6e6e6 30%,#8f8f8f 46%,#333 48%,#333 52%,#8f8f8f 54%,#e0e0e0 72%,#a5a5a5 100%)}
+body.mxm .strip .vrd{grid-column:3;grid-row:1;font-size:14px;padding:11px 0}body.mxm .strip .vrd b{display:none}
+body.mxm .strip .mxmore{display:block;grid-column:6;grid-row:1;width:44px;height:38px;min-width:0;min-height:0;margin:0;padding:0;font-size:1.05rem;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(212,175,104,.6);color:var(--champ);touch-action:manipulation}body.mxm .mxpc,body:not(.mxm) .mxph{display:none}
+body.mxm #mixGrid .strip:not(.open)>:is(.fxb,.sds,.knob,.prd){display:none}
+body.mxm .strip.open .fxb{grid-column:1/-1;grid-row:4;height:auto;min-height:44px}
+body.mxm .strip.open .sds{grid-column:1/4;grid-row:5/7;height:auto;gap:8px}body.mxm .strip.open .sds.ret{display:block;align-self:center}
+body.mxm .strip .sd .nb,body.mxm .strip .knob{width:54px;height:54px}body.mxm .strip .sd .nb::before{inset:4px}body.mxm .strip .sd .nd{inset:8px}body.mxm .strip .sd span{font-size:12px}
+body.mxm .strip.open .knob{grid-column:4/7;grid-row:5;justify-self:center}body.mxm .strip.open .prd{grid-column:4/7;grid-row:6;font-size:12px}
+body.mxm #mixCard :is(.knob,.nb,.rd.drag){touch-action:pan-y}
+body.mxm #mixGrid:not(.all) .strip.nu{display:none!important}
+body.mxm .mxall{display:block;width:100%;min-height:44px;margin:8px 0 0}
+body.mxm #mixStk{flex-direction:column;overflow:visible}body.mxm .sgrp>div{flex-direction:column}
+body.mxm #mixStk .strip{grid-template-columns:60px 40px minmax(0,1fr) 40px 38px;padding:5px 6px;gap:5px}body.mxm #mixStk .strip .nm{grid-column:1;grid-row:1;font-size:14px;padding:11px 2px}
+body.mxm #mixStk .strip .mxst{grid-row:1;width:40px}body.mxm #mixStk .strip .mxst.a{grid-column:2}body.mxm #mixStk .strip .mxst.b{grid-column:4}body.mxm #mixCard #mixStk .strip .fz{grid-column:3;grid-row:1}body.mxm #mixStk .strip .vrd{grid-column:5;grid-row:1;font-size:13px}
+body.mxm .mxwrap.sp-ins{display:flex;flex-direction:column}body.mxm .sp-ins>.fxpre{order:5;margin-top:10px}body.mxm .auxq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}body.mxm .auxq button{min-height:42px;padding:3px 4px;font-size:.88rem}body.mxm .auxq .lx{display:none}
+body.mxm .feel label{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;gap:2px 8px}body.mxm .feel input[type=range]{grid-column:1/-1;grid-row:2;width:100%;height:36px;margin:0}body.mxm .feel output{text-align:right}
+body.mxm #mixGrid>#fxPanel{margin:0}
+body.mxm #mixCard .eqband .fader{touch-action:pan-y}body.mxm #mixCard .eqband .fader .cap{touch-action:none}
 .strip.sel{outline:2px solid #5ef08a;outline-offset:-1px}
 #fxPanel{border-color:#5a7f6b;scroll-margin-top:10px}#fxPanel[hidden]{display:none}.fxpre{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.fxpre b{color:var(--champ);font-size:.95rem}.fxpre :is(select,button,input){margin:0;min-height:34px;padding:3px 10px;font-size:.92rem;border-radius:8px}.fxpre select{min-width:0;flex:0 1 230px}.fxpre form{display:flex;gap:6px;flex:0 1 260px;margin:0}.fxpre form[hidden]{display:none}.fxpre input{flex:1;min-width:0;border:1px solid #d9d4c3;background:var(--paper);color:var(--ink);font-family:inherit}.fxpre button:disabled{opacity:.4}.fxhd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fxhd b{color:var(--chalkY)}.fxhd .sp{flex:1}#fxPanel :is(button,select){margin:0;min-height:34px;padding:3px 10px;font-size:.92rem;border-radius:8px}#fxPanel .fxpw{min-width:0;min-height:0;padding:0;border:1px solid #0b0b0b;border-radius:6px;background:linear-gradient(#cfd3d0,#8f9692);color:#28302c;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}#fxPanel .fxpw[aria-pressed=true]{background:linear-gradient(#5fe08a,#1f9a4b);color:#fff;box-shadow:0 0 8px rgba(94,240,138,.4)}.fxpw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.fxsec .fxpw.big{width:40px;height:34px}
 .fxsec{margin-top:8px;padding:8px;border:1px solid #121413;border-radius:10px;background:linear-gradient(#4a5653,#2e3735)}.fxsec.off :is(.fxknobs,.eqband,#eqCv){opacity:.55}#eqCv{display:block;width:100%;height:170px;margin:8px 0;border-radius:7px;border:1px solid #000;background:#050706;touch-action:none;cursor:grab}
@@ -707,7 +739,7 @@ body:has(#scoreCard:not([hidden]):not(.scm) .scpad:not([hidden])) #fpMini,body:n
 <div class="cf t"><svg viewBox="-20 -20 40 40"><use href="#flower"/></svg></div>
 <div class="cf bt"><svg viewBox="-20 -20 40 40"><use href="#flower"/></svg></div>
 </div>
-<main>
+<main><script>if((window.AndroidApp||/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&!/Windows|CrOS|Macintosh/.test(navigator.userAgent)))&&Math.min(screen.width,screen.height)<600)document.body.classList.add('phn')</script>
 <header class="brand">
 <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21.5" class="lg1"/><circle cx="24" cy="24" r="17.5" class="lg2"/><path d="M12 33l13-14M36 33L23 19" class="lg3"/><circle cx="27.5" cy="16.5" r="4.2" class="lg4"/><circle cx="20.5" cy="16.5" r="4.2" class="lg4"/><path d="M10 37.5h28" class="lg2"/></svg></div>
 <div class="btxt"><h1><span>บรรเลงเพลงไทย</span></h1><div class="bsub">by WIPAVADEE AUAI</div></div>
@@ -742,7 +774,7 @@ body:has(#scoreCard:not([hidden]):not(.scm) .scpad:not([hidden])) #fpMini,body:n
 <details id="jkDev"><summary>ข้อมูลการบรรเลงจากโน้ต (Note Parser)</summary><div class="row"><span id="jkEvN" class="mut"></span><button id="jkEvOut">ส่งออก JSON</button></div><div class="jkscroll"><table id="jkEv" class="jktab"></table></div></details>
 </div>
 <div class="kara" id="kara"><div class="klab" id="karaLab" hidden><div>ขวา</div><div>ซ้าย</div></div><div class="kview" id="kview" title="คลิกเพื่อเล่นจากจุดนั้น · ลากคลุมเพื่อเล่นวนเฉพาะช่วง"><div id="karaTrack"></div></div></div>
-<div class="kbar"><button id="kPrev" aria-label="หน้าก่อน">◀</button><button id="kNext" aria-label="หน้าถัดไป">▶</button><span class="kfont" role="group" aria-label="ขนาดตัวโน้ต"><button id="kSm" title="ตัวโน้ตเล็กลง">A−</button><button id="kLg" title="ตัวโน้ตใหญ่ขึ้น">A+</button></span><button id="kLoopClear" hidden>✕ ยกเลิกการวนช่วง</button><button id="karaTog" class="infotog" aria-expanded="true" aria-controls="kara">▾ โน้ต</button><button id="infoTog" class="infotog" aria-expanded="false" aria-controls="infoBox">▸ คำอธิบาย</button></div>
+<div class="kbar"><button id="kPrev" aria-label="หน้าก่อน">◀</button><button id="kNext" aria-label="หน้าถัดไป">▶</button><span class="kfont" role="group" aria-label="ขนาดตัวโน้ต"><button id="kSm" title="ตัวโน้ตเล็กลง">A−</button><button id="kLg" title="ตัวโน้ตใหญ่ขึ้น">A+</button></span><button type="button" id="kNt" hidden aria-pressed="false">หน้าทับ</button><button id="kLoopClear" hidden>✕ ยกเลิกการวนช่วง</button><button id="karaTog" class="infotog" aria-expanded="true" aria-controls="kara">▾ โน้ต</button><button id="infoTog" class="infotog" aria-expanded="false" aria-controls="infoBox">▸ คำอธิบาย</button></div>
 <div id="infoBox" hidden><div class="mut" id="kHint">คลิกโน้ตเพื่อเล่นจากจุดนั้น · ลากคลุมหลายโน้ตเพื่อเล่นวนเฉพาะช่วง</div>
 <div class="prpos" id="prPos" hidden></div>
 <div class="prtip" id="prTip" hidden></div>
@@ -797,7 +829,7 @@ Space หรือ - = เว้นจังหวะ · Enter = แถวถั
 <b>แก้ห้อง:</b> Ctrl+C X V = คัดลอก ตัด วาง · Ctrl+Shift+V = วางแบบแทรกห้องใหม่ · Insert = แทรกห้องว่าง · Ctrl+Delete = ลบห้องออกทุกแถว · ลากคลุมแล้วกด Delete = ล้างโน้ต · Shift+Delete = ลบห้องเฉพาะเครื่องนั้น (ห้องถัดไปเลื่อนมาแทน)<br>
 โน้ตเร็ว: กด <b>(</b> พิมพ์หลายตัว แล้วกด <b>)</b> = หลายตัวใน 1 จังหวะ มีเส้นโค้งให้ · หรือเลือกห้องละ 8 หรือ 16 ตัว<br>
 มือขวา–ซ้าย: ฆ้องมี 2 แถวเสมอ เครื่องอื่นกด “แยกมือ” ในหมวด 🎻 เครื่องดนตรี · ฉิ่ง ฉับ แสดงเป็นคำเหนือห้อง<br>
-เครื่องจังหวะ: ฉิ่ง ฉับ / ติง โจ๊ะ ทั่ง จ๊ะ / เท่ง ติง พริง … (ตะโพน 12 เสียง) / ตุม ต้อม (กลองทัด) / ฉับ แช่ / กรับ · ตีพร้อมกันใส่ + เช่น ติง+จ๊ะ · ฉิ่งและหน้าทับเติมให้ทั้งเพลงได้จากรายการเครื่องดนตรี<br>
+เครื่องจังหวะ: ฉิ่ง ฉับ / ติง โจ๊ะ ทั่ง จ๊ะ / ตะโพน ท = เท่ง · ถ = ถะ · ตํ = ติง · ตฺ = ตุ๊บ · พ = เพริ่ง (เสียงอื่นเขียนชื่อเต็ม) / กลองทัด ตํ = ตุ้ม · ตฺ = ต่อม / ฉับ แช่ / กรับ · ตีพร้อมกันใส่ + เช่น ติง+จ๊ะ · ฉิ่งและหน้าทับเติมให้ทั้งเพลงได้จากรายการเครื่องดนตรี<br>
 กรอบแดง = มีโน้ตเกินช่วงเสียงของเครื่องนั้น · กรอบเหลือง = จำนวนตัวไม่ใช่ 4 8 12 หรือ 16
 </div></div>
 <div id="scMsg" aria-live="polite"></div>
@@ -834,7 +866,7 @@ Space หรือ - = เว้นจังหวะ · Enter = แถวถั
 <div class="mut" style="margin-top:4px;line-height:1.7">
 1 บรรทัด = 1 เครื่องดนตรี ขึ้นต้นด้วยชื่อเครื่องแล้วตามด้วย : เช่น <b>โทน:</b> <b>รำมะนา:</b> <b>กลองแขก:</b> <b>ฉาบ:</b> · แยก 2 ใบ เขียน <b>กลองแขกตัวผู้:</b> และ <b>กลองแขกตัวเมีย:</b><br>
 1 คำ = 1 จังหวะ (เท่ากับ 1 ตัวโน้ตของเพลง) · <b>-</b> = เว้น · <b>|</b> = คั่นห้อง · ตีสองครั้งในจังหวะเดียวเขียนติดกันด้วย + เช่น <b>ติง+จ๊ะ</b><br>
-เสียงที่ใช้ได้ · <b>โทน / รำมะนา:</b> ติง โจ๊ะ ทั่ง (หรือ ทั่ม) จ๊ะ (เสียงจริง) · <b>กลองแขก:</b> ติง โจ๊ะ ทั่ง จ๊ะ (เสียงจริง) · <b>ตะโพน:</b> มือขวา เท่ง เทิด ถะ ป๊ะ · มือซ้าย ติง ตืด ตุ๊บ · สองมือ พริง เพริ่ง เพริด ผรึด ปลั้ง (แยก 2 บรรทัด เขียน <b>ตะโพนมือซ้าย:</b> และ <b>ตะโพนมือขวา:</b>) · <b>กลองทัด:</b> ตุม (ตัวผู้ มือขวา) ต้อม (ตัวเมีย มือซ้าย) (เสียงสังเคราะห์) · <b>ฉาบ:</b> แช่ ฉับ (เสียงจริง) · <b>กรับ:</b> กรับ (เสียงสังเคราะห์)<br>
+เสียงที่ใช้ได้ · <b>โทน / รำมะนา:</b> ติง โจ๊ะ ทั่ง (หรือ ทั่ม) จ๊ะ (เสียงจริง) · <b>กลองแขก:</b> ติง โจ๊ะ ทั่ง จ๊ะ (เสียงจริง) · <b>ตะโพน:</b> มือขวา เท่ง (ท) เทิด ถะ (ถ) ป๊ะ · มือซ้าย ติง (ตํ) ตืด ตุ๊บ (ตฺ) · สองมือ พริง เพริ่ง (พ) เพริด ผรึด ปลั้ง (แยก 2 บรรทัด เขียน <b>ตะโพนมือซ้าย:</b> และ <b>ตะโพนมือขวา:</b>) · <b>กลองทัด:</b> ตุ้ม เขียน ตํ (ตัวผู้ มือขวา) ต่อม เขียน ตฺ (ตัวเมีย มือซ้าย) (เสียงสังเคราะห์) · <b>ฉาบ:</b> แช่ ฉับ (เสียงจริง) · <b>กรับ:</b> กรับ (เสียงสังเคราะห์)<br>
 ปกติกรับตีตรงเสียงฉับของฉิ่งให้เอง ถ้าต้องการให้ตีจังหวะอื่น เขียนบรรทัด <b>กรับ:</b> เพิ่มในหน้าทับ · ฉิ่งตั้งค่าที่เมนูฉิ่ง<br>
 หน้าทับวนซ้ำไปตลอดเพลง เริ่มนับพร้อมโน้ตตัวแรก · สร้างหน้าทับของตัวเองได้ด้วยปุ่ม ➕ เขียนหน้าทับใหม่
 </div></details>
@@ -854,7 +886,7 @@ Space หรือ - = เว้นจังหวะ · Enter = แถวถั
 <div class="mxwrap"><div class="mxh">เครื่องดนตรี</div><div class="mxrow" id="mixGrid"></div></div>
 <div class="mxwrap" id="fxPanel" hidden></div>
 <div class="mxwrap"><div class="mxh">เสียงตีกลองแต่ละแบบ <span class="mut" style="font-weight:400">(แตะชื่อเสียงเพื่อฟัง)</span></div><div class="mxrow" id="mixStk"></div></div>
-<div class="mxfoot"><button id="mixReset">คืนค่าเริ่มต้น</button><span class="mut">ลากปุ่มเลื่อนขึ้นลง = ดังเบา · หมุนปุ่มกลม (ลากซ้ายขวา) = เสียงไปซ้ายหรือขวา · แตะสองครั้ง = คืนค่ากลาง · S = ฟังเฉพาะช่องนี้ · M = ปิดเสียง · แตะกราฟ EQ COMP ในช่อง = ปรับ EQ และ Compressor ของเครื่องนั้น · ปุ่ม REV DLY (Aux Send) = ส่งเสียงเครื่องนั้นเข้า Reverb และ Delay กลางมากน้อยแค่ไหน · ช่อง Reverb และ Delay = ความดังรวมของเอฟเฟคทั้งวง</span></div>
+<div class="mxfoot"><button id="mixReset">คืนค่าเริ่มต้น</button><span class="mut mxph">ลากปุ่มเลื่อนซ้ายขวา หรือแตะ − + = เบา ดัง (กดค้างได้) · ปัดขึ้นลงตรงไหนก็ได้ = เลื่อนหน้า · S = ฟังเฉพาะช่องนี้ · M = ปิดเสียง · ▾ = เสียงซ้ายขวา Reverb Delay EQ และ Compressor ของเครื่องนั้น · แตะปุ่มเลื่อนสองครั้ง = คืนค่ากลาง</span><span class="mut mxpc">ลากปุ่มเลื่อนขึ้นลง = ดังเบา · หมุนปุ่มกลม (ลากซ้ายขวา) = เสียงไปซ้ายหรือขวา · แตะสองครั้ง = คืนค่ากลาง · S = ฟังเฉพาะช่องนี้ · M = ปิดเสียง · แตะกราฟ EQ COMP ในช่อง = ปรับ EQ และ Compressor ของเครื่องนั้น · ปุ่ม REV DLY (Aux Send) = ส่งเสียงเครื่องนั้นเข้า Reverb และ Delay กลางมากน้อยแค่ไหน · ช่อง Reverb และ Delay = ความดังรวมของเอฟเฟคทั้งวง</span></div>
 </div>
 <div class="card" id="saveCard" hidden><b>เปิดเพลงที่บันทึกไว้</b> <span class="mut" id="stState"></span>
 <div class="row"><input id="sname" placeholder="ชื่อเพลง" style="font:inherit;padding:6px 10px;border:1px solid #d9d4c3;border-radius:8px;background:var(--paper);color:var(--ink)"><label hidden>หมวด <select id="scat"><option value="ranat">ระนาดเอก</option><option value="thum">ระนาดทุ้ม</option><option value="gong">ฆ้องวงเล็ก</option><option value="gyai">ฆ้องวงใหญ่</option><option value="khim">ขิม</option><option value="jakhe">จะเข้</option><option value="khlui">ขลุ่ยเพียงออ</option><option value="tr">โทนรำมะนา</option><option value="khaek">กลองแขก</option><option value="taphon">ตะโพน</option><option value="that">กลองทัด</option><option value="ching">ฉิ่ง</option><option value="chap">ฉาบ</option><option value="krap">กรับ</option></select></label><button class="go" id="ssave">💾 บันทึก</button></div>
@@ -909,10 +941,21 @@ const INSDEF={
   chap:{name:'ฉาบ',n:2,kind:'drum',f0:200,ch:'chap',lo:{pp:0,ks:0},def:'ks',fix:1,unit:'เสียง'},
   krap:{name:'กรับ',n:1,kind:'drum',f0:200,ch:'krap',lo:{pp:0,ks:0},def:'ks',fix:1,unit:'เสียง'}};
 const DSTK=['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],isDrum=id=>!!(INSDEF[id]&&INSDEF[id].kind==='drum'),isSkin=id=>id==='tr'||id==='khaek';
-const STK={ching:['ฉิ่ง','ฉับ'],chap:['ฉับ','แช่'],krap:['กรับ'],that:['ตุม','ต้อม'],taphon:['เท่ง','เทิด','ถะ','ป๊ะ','ติง','ตืด','ตุ๊บ','พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง']},stk=id=>STK[id]||DSTK,STKX='ติง|โจ๊ะ|จ๊ะ|ทั่[มง]|ฉิ่ง|ฉับ|แช่|กรับ|ตุม|ต้อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง';  // ปี่พาทย์ รฺ / เครื่องสาย มฺ
+const STK={ching:['ฉิ่ง','ฉับ'],chap:['ฉับ','แช่'],krap:['กรับ'],that:['ตุ้ม','ต่อม'],taphon:['เท่ง','เทิด','ถะ','ป๊ะ','ติง','ตืด','ตุ๊บ','พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง']},stk=id=>STK[id]||DSTK,STKX='เพริง|เทิ่ง|ตุม|ต้อม|ติง|โจ๊ะ|จ๊ะ|ทั่[มง]|ฉิ่ง|ฉับ|แช่|กรับ|ตุ้ม|ต่อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง';  // ปี่พาทย์ รฺ / เครื่องสาย มฺ
 const TUN_NAME={pp:'ทางปี่พาทย์',ks:'ทางเครื่องสาย'};
 function tunOf(id){id=baseOf(id);if(INSDEF[id].fix)return 'ks';if(window.BAND&&BAND.tn)return BAND.tn;try{const v=localStorage.getItem('tun.'+id);if(v==='pp'||v==='ks')return v}catch(e){}return INSDEF[id].def}
 // ชื่อโน้ตจากเลขเสียง a (ด กลาง = 3): จุดใต้ ฺ ต่ำลง / นิคหิต ํ สูงขึ้น ทีละคู่แปด
+/* สัญลักษณ์บันทึกโน้ต (เอกสารของผู้ใช้ 2026-12-26): ตะโพน ท ถ ตํ ตฺ พ (5 เสียงพื้นฐาน เสียงอื่นยังเขียนชื่อเต็ม) · กลองทัด ตํ ตฺ
+   ข้างในแอปยังใช้ชื่อเต็ม: dIn = สัญลักษณ์และชื่อเดิม → ชื่อเต็ม · dOut = ชื่อเต็ม → สัญลักษณ์ · ข้อความใน [ ] { } ไม่แตะ */
+const DSY={taphon:{'เท่ง':'ท','ถะ':'ถ','ติง':'ตํ','ตุ๊บ':'ตฺ','เพริ่ง':'พ'},that:{'ตุ้ม':'ตํ','ต่อม':'ตฺ'}},
+  DSA={taphon:{'เพริง':'เพริ่ง','เทิ่ง':'เท่ง','ต':'ติง'},that:{'ตุม':'ตุ้ม','ต้อม':'ต่อม','ต':'ตุ้ม'}},
+  DSG='(?:ต[\\u0E4D\\u0E3A°.,]?|[ทถพ])(?![\\u0E01-\\u0E14\\u0E18-\\u0E1D\\u0E1F-\\u0E2E\\u0E30-\\u0E39\\u0E40-\\u0E4C])',DSI={};
+for(const id in DSY){DSI[id]={...DSA[id]};for(const w in DSY[id])DSI[id][DSY[id][w]]=w}
+const dWord=(id,t)=>{const m=DSI[id];if(!m)return t;return m[t]||m[t.replace('°','ํ').replace(/[.,]/,'ฺ')]||t},
+  dRe=new RegExp('\\[[^\\]\\n]*\\]|\\{[^}\\n]*\\}|'+STKX+'|'+DSG,'g'),
+  dIn=(id,s)=>DSY[id]?String(s||'').replace(dRe,t=>dWord(id,t)):String(s||''),
+  dOut=(id,s)=>DSY[id]?dIn(id,s).replace(dRe,t=>DSY[id][t]||t):String(s||''),
+  dLab=(id,w)=>DSY[id]&&DSY[id][w]?DSY[id][w]+' '+w:w;
 function labelOf(a){if(INS&&INS.kind==='drum')return stk(INS.id)[a]||'-';const k=a-3,d=((k%7)+7)%7,o=Math.floor(k/7);return 'ดรมฟซลท'[d]+(o<0?'ฺ'.repeat(-o):'ํ'.repeat(o))}
 // ===== เครื่องเดียวกันหลายเครื่องในวง (ผู้ใช้ขอ 2026-12-23): ranat2 ranat3 … ใช้ภาพ เสียง และการตั้งเสียงของเครื่องต้นแบบ (INS.base) แต่มีโน้ต แถวสกอร์ และช่องภาพของตัวเอง (INS.id) =====
 function baseOf(id){return String(id||'').replace(/\d+$/,'')}
@@ -1294,21 +1337,23 @@ const JKCL=['#FF8A65','#4DE3C0','#FFD54A'];// สีโน้ตตอนรว�
 // ----- ภาพ -----
 // มือถือแนวนอน: ภาพเตี้ยลงเพื่อให้แป้นกดและพื้นที่ดีดใหญ่พอสำหรับนิ้ว
 const jkLow=()=>document.body.classList.contains('stage')&&innerWidth>innerHeight&&innerHeight<=500;
+const jkTall=()=>document.body.classList.contains('phn')&&innerHeight>innerWidth&&JKO.pad!==0&&!document.body.classList.contains('bandview');
 function buildJakhe(){
   setIns('jakhe',{restL:7,restR:7});const root=svg,main=root===document.getElementById('svg'),W=[];
   const S={root,main,auto:null,ptr:new Map(),latch:[0,0,0],vib:[null,null,null],cells:[[],[],[]],lit:null,raf:0,ev:null,mute:0};
-  const band=!main||document.body.classList.contains('bandview'),z=!band&&(JKO.zoom==null?innerWidth<900:!!JKO.zoom),low=main&&!band&&jkLow(),V=z?(low?[392,97,704,117.5]:[392,78,704,200]):[0,0,1235,351];const nopad=band||(main&&JKO.pad===0);S.low=low;S.band=band;S.V=V;S.Y0=160;S.sc=1228/V[2];S.H=low?205:349;root.setAttribute('viewBox',nopad?'0 160 1228 '+S.H:'0 0 1228 '+(163+S.H));
+  const band=!main||document.body.classList.contains('bandview'),z=!band&&(JKO.zoom==null?innerWidth<900:!!JKO.zoom),low=main&&!band&&jkLow(),V=z?(low?[392,97,704,117.5]:[392,78,704,200]):[0,0,1235,351];const nopad=band||(main&&JKO.pad===0);S.low=low;S.band=band;S.V=V;const tp=S.tp=main&&!nopad&&jkTall();S.Y0=tp?634:160;S.sc=1228/V[2];S.H=low?205:349;root.setAttribute('viewBox',nopad?'0 160 1228 '+S.H:'0 0 1228 '+(S.Y0+3+S.H));
   const tx=(x,y,t,fs,a,p)=>{const e=el('text',Object.assign({x,y,'text-anchor':'middle','font-size':fs,'font-family':'Sarabun, sans-serif','font-weight':600,fill:'#F5F0E4','pointer-events':'none'},a||{}),p||root);e.textContent=t;return e};
   el('defs',{}).innerHTML='<radialGradient id="jkG"><stop offset="0" stop-color="#FFF3C4" stop-opacity=".95"/><stop offset=".35" stop-color="#FFD35A" stop-opacity=".8"/><stop offset="1" stop-color="#FFB400" stop-opacity="0"/></radialGradient><linearGradient id="jkP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2716"/><stop offset="1" stop-color="#2b150b"/></linearGradient><linearGradient id="jkPb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a49"/><stop offset="1" stop-color="#0d352b"/></linearGradient>';
   // แผงกดนม (มือซ้าย) และแผงดีด (มือขวา) เรียงสายบนลงล่างเหมือนในภาพ
-  S.cx=n=>96+n*67.4;S.ry=k=>24+(2-k)*44;
-  tx(46,16,'กดนม',16,{fill:'#D4AF68'});for(let n=0;n<12;n++)tx(S.cx(n)+32,16,n?'นม '+n:'เปล่า',15,{fill:'#D4AF68'});tx(1070,16,'พื้นที่ดีด · แตะ ปัด หรือกดค้างเพื่อรัว',15,{fill:'#D4AF68'});
+  S.cx=tp?n=>52+n*98:n=>96+n*67.4;S.ry=tp?k=>36+(2-k)*94:k=>24+(2-k)*44;const cw=tp?94:64,ch=tp?88:40;
+  if(tp){for(let n=0;n<12;n++)tx(S.cx(n)+47,27,n||'เปล่า',n?28:26,{fill:'#D4AF68'})}else{
+  tx(46,16,'กดนม',16,{fill:'#D4AF68'});for(let n=0;n<12;n++)tx(S.cx(n)+32,16,n?'นม '+n:'เปล่า',15,{fill:'#D4AF68'});tx(1070,16,'พื้นที่ดีด · แตะ ปัด หรือกดค้างเพื่อรัว',15,{fill:'#D4AF68'})}
   const gn=S.gn=el('g',{});
-  for(let k=2;k>=0;k--){const y=S.ry(k);tx(4,y+27,(3-k)+' '+JKS[k][0].slice(3),20,{'text-anchor':'start'});
-    for(let n=0;n<12;n++){const i=JKS[k][1]+n;S.cells[k][n]=el('rect',{x:S.cx(n),y,width:64,height:40,rx:8,fill:'url(#jkP)',stroke:'#D4AF68','stroke-opacity':n?.35:.75,'stroke-width':1.5});
-      if(i<N){const o=root.lastChild;noteLabel(S.cx(n)+32,y+28,25,i);while(root.lastChild!==o)gn.appendChild(root.lastChild)}
+  for(let k=2;k>=0;k--){const y=S.ry(k);if(tp){tx(24,y+56,3-k,36,{fill:JKCL[k]});tx(24,y+304+56,3-k,36,{fill:JKCL[k]})}else tx(4,y+27,(3-k)+' '+JKS[k][0].slice(3),20,{'text-anchor':'start'});
+    for(let n=0;n<12;n++){const i=JKS[k][1]+n;S.cells[k][n]=el('rect',{x:S.cx(n),y,width:cw,height:ch,rx:8,fill:'url(#jkP)',stroke:'#D4AF68','stroke-opacity':n?.35:.75,'stroke-width':1.5});
+      if(i<N){const o=root.lastChild;noteLabel(S.cx(n)+cw/2,y+(tp?60:28),tp?48:25,i);while(root.lastChild!==o)gn.appendChild(root.lastChild)}
       const dp=jkDef(i);if(dp[0]===k)W[i]=[JKS[k][0]+(n?' กดนมที่ '+n:' สายเปล่า')]}
-    [['ดีดเข้า  /',912,112],['ดีดออก  V',1028,112],['รัว',1144,84]].forEach(([t,x,w],j)=>{const r=el('rect',{x,y,width:w,height:40,rx:8,fill:'url(#jkPb)',stroke:'#2DE2B5','stroke-opacity':.5,'stroke-width':1.5});(S.pb=S.pb||[[],[],[]])[k][j]=r;tx(x+w/2,y+26,t,18)});}
+    [['ดีดเข้า  /',912,112],['ดีดออก  V',1028,112],['รัว',1144,84]].forEach(([t,x,w],j)=>{const y=S.ry(k)+(tp?304:0);if(tp){x=52+j*392;w=386}const r=el('rect',{x,y,width:w,height:ch,rx:8,fill:'url(#jkPb)',stroke:'#2DE2B5','stroke-opacity':.5,'stroke-width':1.5});(S.pb=S.pb||[[],[],[]])[k][j]=r;tx(x+w/2,y+(tp?57:26),t,tp?38:18)});}
   for(let i=0;i<N;i++){const [k,n]=jkPos(i);bars[i]=S.cells[k][n]}
   // ฉากจะเข้
   if(nopad)[...root.children].forEach(e=>e.tagName!=='defs'&&e.setAttribute('display','none'));
@@ -1330,10 +1375,10 @@ function buildJakhe(){
   S.dirs=x=>{if(!S.ds)return;S.ds.textContent='';if(!x||!x.bs)return;const a=Math.max(0,Math.min(x.bi-5,x.bs.length-8));x.bs.slice(a,a+8).forEach((d,j)=>{const t=document.createElementNS('http://www.w3.org/2000/svg','tspan');t.textContent=(j?' ':'')+(d==='in'?'/':'V');t.setAttribute('fill',j+a===x.bi?'#FFD35A':'#F5F0E4');t.setAttribute('fill-opacity',j+a===x.bi?1:.55);S.ds.appendChild(t)})};
   S.flash=(k,dir)=>{const b=S.pb[k][dir==='in'?0:1];b.setAttribute('stroke','#fff');b.setAttribute('stroke-width',3);clearTimeout(b._t);b._t=setTimeout(()=>{b.setAttribute('stroke','#2DE2B5');b.setAttribute('stroke-width',1.5)},130)};
   root.appendChild(gn);
-  const hitR=el('rect',{x:0,y:0,width:1228,height:512,fill:'#000','fill-opacity':0});hitR.style.cursor='pointer';
+  const hitR=el('rect',{x:0,y:0,width:1228,height:S.Y0+352,fill:'#000','fill-opacity':0});hitR.style.cursor='pointer';
   // รวมวง: จุดสีพร้อมชื่อโน้ตตรงตำแหน่งที่ดีด แยกสีตามสาย
   if(band){S.mk=el('g',{display:'none','pointer-events':'none'},sv);S.mc=el('circle',{r:21,stroke:'#fff','stroke-width':3},S.mk);S.mt=tx(0,9,'',26,{fill:'#071F1B','font-weight':700},S.mk)}
-  INS.where=W;INS.jk=S;PT=i=>({x:S.cx(jkPos(i)[1])+32,y:S.ry(jkPos(i)[0])});
+  INS.where=W;INS.jk=S;PT=i=>({x:S.cx(jkPos(i)[1])+cw/2,y:S.ry(jkPos(i)[0])});
   const shown=()=>{S.gn.setAttribute('display',JKO.name&&!nopad?'':'none');S.fm.setAttribute('display',JKO.fret&&!band?'':'none')};S.shown=shown;shown();
   const cell=(k,n,c)=>{const r=S.cells[k][n];if(!r)return;r.setAttribute('fill',c||'url(#jkP)');r.setAttribute('stroke',c?'#fff':'#D4AF68')};
   // แสงบนแผงตามโน้ตที่กำลังเล่น
@@ -1364,7 +1409,9 @@ function buildJakhe(){
     if(z)for(let q=1;q<=z.m;q++)S.tm.push(setTimeout(()=>{if(!S.auto)return;S.auto.sl=1;S.auto.n=n+z.s*q;if(S.vib[k])S.vib[k].x=JKX[S.auto.n];S.paint()},(z.t0+z.dt*(q-1))*1000))};
   // ----- multi-touch: แยกการกดสาย (ไม่มีเสียง) ออกจากการดีด (เกิดเสียง) -----
   const at=e=>{const m=root.getScreenCTM();if(!m)return null;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
-    if(p.y<156){const row=2-Math.max(0,Math.min(2,Math.floor((p.y-22)/44)));
+    if(tp&&p.y<628){const q=p.y>=336,row=2-Math.max(0,Math.min(2,Math.floor((p.y-(q?337:33))/94)));
+      if(q)return {t:'pluck',k:row,dir:p.x<441?'in':p.x<833?'out':'roll'};return {t:'press',k:row,n:Math.max(0,Math.min(11,Math.floor((p.x-50)/98)))}}
+    if(!tp&&p.y<156){const row=2-Math.max(0,Math.min(2,Math.floor((p.y-22)/44)));
       if(p.x>=906)return {t:'pluck',k:row,dir:p.x<1026?'in':p.x<1142?'out':'roll'};
       return {t:'press',k:row,n:Math.max(0,Math.min(11,Math.floor((p.x-96)/67.4)))}}
     const x=V[0]+p.x/S.sc,y=V[1]+(p.y-S.Y0)/S.sc+(V[3]-S.H/S.sc)/2;let k=0,b=1e9;for(let q=0;q<3;q++){const d=Math.abs(y-jkY(q,x));if(d<b){b=d;k=q}}
@@ -1677,10 +1724,10 @@ function buildKhaek(){
   PT=i=>({x:W[i][2]?551:207,y:W[i][1].y+W[i][1].h/2});
 }
 document.getElementById('gyNoMal').addEventListener('change',()=>document.querySelectorAll('.kkh').forEach(g=>g.style.display=malOff()?'none':''));
-// กลองทัด (ผู้ใช้ขอ 2026-12-26): ภาพและไม้ตีตัดจากภาพของผู้ใช้ ไม่ได้วาดใหม่ · มองจากด้านคนตี ตัวผู้อยู่ขวา (ตุม เสียงสูง) ตัวเมียอยู่ซ้าย (ต้อม เสียงต่ำ)
+// กลองทัด (ผู้ใช้ขอ 2026-12-26): ภาพและไม้ตีตัดจากภาพของผู้ใช้ ไม่ได้วาดใหม่ · มองจากด้านคนตี ตัวผู้อยู่ขวา (ตุ้ม เสียงสูง) ตัวเมียอยู่ซ้าย (ต่อม เสียงต่ำ)
 // ไม้หมุนรอบมือ: ยกขึ้นก่อนเสียงดัง แล้วฟาดลงถึงหน้ากลองตรงเสียงพอดี (INS.pre รับเวลาที่เหลือก่อนเสียงดัง)
 function buildThat(){
-  setIns('that',{restL:0,restR:0});const B=[],HD=[],off=malOff(),W=[{s:'ตุม',n:'ตัวผู้',e:[845,368,205,159,9],t:[838,366],hx:995,a:-1,tx:822},{s:'ต้อม',n:'ตัวเมีย',e:[277,350,209,146,4],t:[272,350],hx:115,a:1,tx:284}];
+  setIns('that',{restL:0,restR:0});const B=[],HD=[],off=malOff(),W=[{s:'ตุ้ม',n:'ตัวผู้',e:[845,368,205,159,9],t:[838,366],hx:995,a:-1,tx:822},{s:'ต่อม',n:'ตัวเมีย',e:[277,350,209,146,4],t:[272,350],hx:115,a:1,tx:284}];
   el('image',{href:THP.G.u,x:THP.G.x,y:THP.G.y,width:THP.G.w,height:THP.G.h,'pointer-events':'none'});
   W.forEach((w,i)=>{const [cx,cy,rx,ry,r]=w.e,tap=e=>{e.style.cursor='pointer';e.onclick=()=>dzTap('that',i);el('title',{},e).textContent=w.s+': '+DHOW.that[i]},col=i?DCOL[3]:DCOL[0];
     tap(el('ellipse',{cx,cy:cy+130,rx:rx+38,ry:280,fill:'#fff','fill-opacity':0}));
@@ -1975,7 +2022,7 @@ const MIX_DEF={master:100,ranat:94,thum:100,gong:100,gyai:53,khim:100,jakhe:100,
 // ซ้ายขวา เอฟเฟกต์ และเครื่องกลางเริ่มต้น จากค่าชุดเดียวกัน · ใช้เมื่อเครื่องนี้ยังไม่เคยปรับ และเมื่อกดคืนค่า
 const MIX_PAN0={khlui:-54,khim:49,thon:-55,ramana:55,gyai:47},MIX_FX0={ranat:{snd:{r:15}},thon:{eq:{on:true,b:[{},{},{f:401,g:-4,q:2.48},{},{f:2058,g:-.5},{},{}]},snd:{r:19}}},MIX_AUX0={r:{t:1,pre:10,size:30,dhf:6500}},mixInit=()=>JSON.parse(JSON.stringify({vol:MIX_DEF,mute:{},solo:{},pan:MIX_PAN0,fx:MIX_FX0,aux:MIX_AUX0,v:2}));
 // เสียงตีของกลองแต่ละแบบ (ช่องย่อย เช่น 'thon.ติง') ปรับดังเบาแยกกันได้ แล้วไหลเข้าช่องของกลองนั้น
-const MIX_STK=['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],MIX_DRUMS=['thon','ramana','khaekM','khaekF'],mixStk=d=>d==='khaekM'?['ติง','โจ๊ะ']:d==='khaekF'?['ทั่ง','จ๊ะ']:MIX_STK,mixInst=d=>d==='khaekM'||d==='khaekF'?'khaek':d,mixOf=(inst,s)=>inst==='that'?(s==='ต้อม'?'thatF':'thatM'):inst==='khaek'?(s==='ทั่ง'||s==='จ๊ะ'?'khaekF':'khaekM'):inst;
+const MIX_STK=['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],MIX_DRUMS=['thon','ramana','khaekM','khaekF'],mixStk=d=>d==='khaekM'?['ติง','โจ๊ะ']:d==='khaekF'?['ทั่ง','จ๊ะ']:MIX_STK,mixInst=d=>d==='khaekM'||d==='khaekF'?'khaek':d,mixOf=(inst,s)=>inst==='that'?(s==='ต่อม'?'thatF':'thatM'):inst==='khaek'?(s==='ทั่ง'||s==='จ๊ะ'?'khaekF':'khaekM'):inst;
 // กลองแขกแยกเป็นช่องตัวผู้กับตัวเมีย (ผู้ใช้ขอ 2026-12-26): ค่าเดิมของช่องกลองแขกยกไปให้ทั้งสองช่อง
 const mixKk=s=>['vol','mute','solo','pan','fx'].forEach(k=>{const o=s[k];if(!o)return;for(const n of Object.keys(o)){const w=n.split('.');if(w[0]!=='khaek')continue;(w[1]?[mixOf('khaek',w[1])+'.'+w[1]]:['khaekM','khaekF']).forEach(t=>{if(!(t in o))o[t]=typeof o[n]==='object'?JSON.parse(JSON.stringify(o[n])):o[n]});delete o[n]}});
 const AUX_CH=[['auxR','Reverb'],['auxD','Delay']];
@@ -2544,11 +2591,12 @@ function planD(e,k,d,mode,A,arr){
     P.forEach(x=>x.tk=e.tech);const Q=planD({...e,tech:e.more[0],more:e.more.slice(1)},k,d-d1,mode,A,arr);Q.forEach(x=>{x.t+=d1;if(!x.tk)x.tk=e.more[0]});return P.concat(Q)}
   if(d>=1||/^\^/.test(e.tech||'')||(/^[&;@x>]$/.test(e.tech||'')&&INS.kind==='khlui'))return plan(e,k,d,mode,A,arr);const P=plan(e,k,1,mode,A,arr);P.forEach(x=>x.t*=d);return P}
 const DRX=new RegExp('\\(([^()|\\n]*)\\)|(?:'+STKX+')(?:\\+(?:'+STKX+'))*|-|_|0|\\|','g');
+const DRXS=new RegExp(DRX.source.replace('(?:'+STKX+')(?:\\+(?:'+STKX+'))*','(?:'+STKX+'|'+DSG+')(?:\\+(?:'+STKX+'|'+DSG+'))*'),'g');
 function parseD(txt,off){
-  const out=[];for(const m of txt.matchAll(DRX)){const pos=off+m.index,w=m[0];
+  const out=[];for(const m of txt.matchAll(DSY[INS.id]?DRXS:DRX)){const pos=off+m.index,w=m[0];
     if(m[1]!=null){const g=parseD(m[1],pos+1);if(g.length)out.push({grp:g,pos})}
     else if(w==='|')out.push({bar:1,l:'|',pos});else if(w==='_')out.push({hold:1,l:'_',pos});else if(w==='-'||w==='0')out.push({rest:1,l:'-',pos});
-    else{const a=[...new Set(w.split('+').map(x=>stk(INS.id).indexOf(x==='ทั่ม'?'ทั่ง':x)))].filter(i=>i>=0);if(!a.length)out.push({i:0,also:[],o:0,ch:w,tech:'',l:w,bad:true,pos});else out.push({i:a[0],also:a.slice(1),o:0,ch:a.map(i=>stk(INS.id)[i]).join('+'),tech:'',l:w,bad:false,pos})}}
+    else{const a=[...new Set(w.split('+').map(x=>stk(INS.id).indexOf(x==='ทั่ม'?'ทั่ง':dWord(INS.id,x))))].filter(i=>i>=0);if(!a.length)out.push({i:0,also:[],o:0,ch:w,tech:'',l:w,bad:true,pos});else out.push({i:a[0],also:a.slice(1),o:0,ch:a.map(i=>stk(INS.id)[i]).join('+'),tech:'',l:w,bad:false,pos})}}
   return out;
 }
 /* หลายเทคนิคในโน้ตตัวเดียว (ผู้ใช้ขอ 2026-12-23) เช่น ซ^^& = สะบัดลงแล้วพรมนิ้ว · สะบัดเป็นโน้ตนำเสมอ ที่เหลือเล่นต่อกันตามลำดับ (สูงสุด 3)
@@ -2771,7 +2819,7 @@ function buildModel(txt){// txt = โน้ตของเครื่องอ�
 }
 function letterHTML(e){
   const b=n=>'<b></b>'.repeat(Math.abs(n));
-  return `<span class="nt">${e.ch}${e.o>0?'<span class="up">'+b(e.o)+'</span>':''}${e.o<0?'<span class="dn">'+b(e.o)+'</span>':''}</span>`;
+  return `<span class="nt">${INS.kind==='drum'?dOut(INS.id,e.ch):e.ch}${e.o>0?'<span class="up">'+b(e.o)+'</span>':''}${e.o<0?'<span class="dn">'+b(e.o)+'</span>':''}</span>`;
 }
 // โน้ตนำของสะบัด: ตัวเล็ก 2 ตัวเหนือโน้ตหลัก มีเส้นโยงลงมาหาโน้ตหลัก
 function graceHTML(e){
@@ -2857,7 +2905,7 @@ function measures(row){
   return out;
 }
 function drawStrip(){if(typeof HIST!=="undefined")histRec();
-  model=buildModel();cells=[];curGb=-1;strip.innerHTML='';
+  model=buildModel(window.NTK?NTK.main():null);cells=[];curGb=-1;strip.innerHTML='';
   if(model.kind==='single'){
     beatsOf(model.systems[0].rows[0].toks).forEach(g=>{
       if(g[0].bar){const c=document.createElement('span');c.className='chip';c.textContent='|';c.style.cssText='border:none;color:var(--mut);min-width:0;padding:2px 1px';strip.appendChild(c)}
@@ -3021,7 +3069,7 @@ function setEnd(o){const g=endDef();for(const k in END0)ENDG[k]=o&&o[k]!=null?o[
 function endSaveDef(){try{localStorage.setItem('end.v1',JSON.stringify(ENDG))}catch(e){}}
 /* วางแผนตอนจบ: L = จังหวะของโน้ตตัวสุดท้าย (ทุกเครื่องที่เล่น) · ทั้งวงใช้เวลาเดียวกันจึงเปลี่ยนความเร็วและจบพร้อมกัน */
 function endPlan(model,seq,dur,tA,total,om,k0){
-  if(loopSel||document.getElementById('loop').checked||!total)return null;
+  if(loopSel||loopOn()||!total)return null;
   const EM=(om.marks||[]).filter(m=>m.t==='endStyle').pop(),E=EM?Object.assign({},ENDG,EM.bars?{bars:EM.bars}:{}):ENDG,s=EM?EM.s:E.s;if(s==='asis')return null;
   const has=new Set(),scan=m=>m&&m.systems.forEach(sy=>sy.rows.forEach(r=>r.toks.forEach(x=>{if(!x.bar&&!x.rest&&!x.hold&&!x.bad&&x.gb!=null)has.add(x.gb)})));
   scan(model);if(window.BAND&&BAND.play)BAND.parts4play().forEach(([id,t])=>{try{scan(withIns(id,()=>buildModel(t)))}catch(e){}});
@@ -3062,7 +3110,7 @@ function setTempo(c){const v=TMP[c];if(!v||!tAuto.checked)return;baseBpm=null;bp
 var baseBpm;
 function autoBpm(v){if(baseBpm==null)baseBpm=+bpm.value;bpm.value=v;bv.value=v}
 function backBpm(){if(baseBpm!=null){bpm.value=baseBpm;bv.value=baseBpm;baseBpm=null}}
-chapType.onchange=()=>{drawChap();setTempo(+chapType.value);liveRe()};drawChap();setTempo(+chapType.value);
+chapType.onchange=()=>{drawChap();setTempo(+chapType.value);liveRe();if(typeof NT!=="undefined")NT.kp.soon()};drawChap();setTempo(+chapType.value);
 // เสียงฉิ่ง/ฉับ จำลองจากฉิ่งทองเหลืองหล่อหนา ทรงฝาขนมครก 2 ฝา ตั้งเสียงราว เรสูง (ร°)
 const FCH=392*Math.pow(2,11/7);
 function chapSyn(open){
@@ -3234,13 +3282,14 @@ function start(from,fromK,cont){if(RCD.on)return;
   const me=PASS;backBpm();run=true;if(!cont)endRestore();
   if(loopSel&&(from<loopSel.a||from>loopSel.b)){loopSel=null;showSel()}
   if(window.SCO&&BAND.play)SCO.prep();
-  const scP=window.SCO&&BAND.play&&BAND.sc?SCO:null,scCh=scP&&scP.has('ching'),scDr=scP&&scP.has('drum'),chP=(INS.id==='ching'&&model.total>0)||BAND.parts4play().some(x=>x[0]==='ching'),mm=scP&&scP.muted(INS.id),scOnly=scP&&scP.only();// สกอร์: แถวจังหวะที่เขียนเอง และแถวที่ปิดเสียง
+  const scP=window.SCO&&BAND.play&&BAND.sc?SCO:null,scCh=scP&&scP.has('ching'),scDr=scP&&scP.has('drum'),chP=(INS.id==='ching'&&model.total>0)||BAND.parts4play().some(x=>x[0]==='ching'),mm=scP&&(scP.only()&&NT.kp.on()?!!BAND.sc.mut[INS.id]:scP.muted(INS.id)),scOnly=scP&&scP.only()&&!NT.kp.on();// สกอร์: แถวจังหวะที่เขียนเอง และแถวที่ปิดเสียง
   if(NT.on()&&!scDr)NT.syncChap();// เล่นหน้าทับพร้อมเพลง: ฉิ่งตีตามชั้นในชื่อหน้าทับ
   const beat=60000/+bpm.value/(window.PR?PR.speed:1),gong=model.kind==='gong',hands=model.kind==='hands',mode=gong?'alt':'oct',C=CH[chapType.value],on=chapOn.checked;
   // ลำดับการบรรเลง: วนเฉพาะช่วงที่เลือก หรือตามคำสั่งในโน้ต (ไม่มีคำสั่ง = เล่นตามลำดับที่เขียน)
   let om=model;const ordr=m=>(m.marks||[]).some(x=>!['unknown','dyn','ntOn','ntOff'].includes(x.t));
   const duo=gong||hands?duoOf(model):null;
   {let dm=model;const has=m=>(m.marks||[]).some(x=>x.t==='dyn');if(!has(dm)&&window.BAND)for(const [id,t] of BAND.parts4play()){const m=withIns(id,()=>buildModel(t));if(has(m)){dm=m;break}}HUM.D=humDyn(dm)}
+  if(NT.kp.on()&&NT.kp.fix()&&!NT.kp.solo()){const m=buildModel(src.value);if(ordr(m))om=m}
   if(!ordr(om)&&window.BAND)for(const [id,t] of BAND.parts4play()){const m=withIns(id,()=>buildModel(t));if(ordr(m)){om=m;break}}
   if(om!==model)om.total=Math.max(om.total,model.total);
   let seq=loopSel?Array.from({length:loopSel.b-loopSel.a+1},(_,i)=>loopSel.a+i):buildOrder(om).seq;if(!model.total&&!seq.length)seq=[...Array(C.n).keys()];if(scOnly)seq=[...Array(Math.max(4,scP.len())).keys()];
@@ -3268,7 +3317,7 @@ function start(from,fromK,cont){if(RCD.on)return;
   // หน้าทับขึ้น/หยุด/เล่นต่อ: ห้องที่ตั้งในเมนูหน้าทับ + คำสั่ง [หน้าทับขึ้น] [หน้าทับหยุด] [หน้าทับต่อ] · ntN = จังหวะที่เท่าไรนับจากหน้าทับขึ้นครั้งล่าสุด
   let ntG=null,ntN=null;if(NT.on()&&!scDr){const f=m=>(m.marks||[]).filter(x=>x.t==='ntOn'||x.t==='ntOff');let gm=f(om);if(!gm.length&&om!==model)gm=f(model);if(!gm.length&&window.BAND)for(const [id,t] of BAND.parts4play()){const x=f(withIns(id,()=>buildModel(t)));if(x.length){gm=x;break}}
     const c0=!(gm.length&&gm[0].t==='ntOn');/* ขึ้นแล้วตีต่อ: ย้อนต้นหรือวนซ้ำ ไม่ต้องเงียบรอห้องที่ขึ้นอีก */let lt=!!cont&&seq.some(g=>Math.floor(g/4)+1>=NT.gateUp());ntG=seq.map(g=>{let c=c0;for(const x of gm)if(x.gb<=g)c=x.t==='ntOn';const b=Math.floor(g/4)+1;lt=lt||b>=NT.gateUp();return c&&NT.gateBar(b,lt)});let n=0;ntN=ntG.map((v,k)=>{n=v&&k&&ntG[k-1]?n+1:0;return n})}
-  RFG++;ROWW=loopSel||document.getElementById('loop').checked?seq.slice():null;
+  RFG++;ROWW=loopSel||loopOn()?seq.slice():null;
   const fullK=k0;seq=seq.slice(k0);chq=chq.slice(k0);dur=dur.slice(k0);const total=seq.length;
   // ลูกเกริ่น: ตีนำในจังหวะก่อนหน้าทับขึ้น · ขึ้นตั้งแต่จังหวะแรกที่เล่น = เกริ่นก่อน แล้วทำนองจึงเริ่ม
   let ntE=[],ntPre=0;if(ntG){const g0=ntG.slice(0,k0);ntG=ntG.slice(k0);ntN=ntN.slice(k0);const w=NT.introW();
@@ -3282,7 +3331,7 @@ function start(from,fromK,cont){if(RCD.on)return;
   const tk=[(cont?0:350)+ntPre];for(let k=0;k<total;k++)tk.push(tk[k]+dur[k]);if(ENDX&&ENDX.extra)tk[total]+=ENDX.extra;
   if(ENDX&&ENDX.choke){const X=ENDX;TS(()=>endChoke(X.choke),tk[X.L]+X.hold*dur[X.L])}
   const timeOf=k=>tk[Math.min(k,total)],infoAt={};
-  ntE.forEach(k=>{const IL=NT.introLen();if(k===0){const bt=dur[0];for(let i=0;i<IL;i++)NT.introBeat(i,timeOf(0)-ntPre+i*bt,bt)}else for(let j=Math.max(0,k-IL);j<k;j++)if(!ntG[j])NT.introBeat(IL-(k-j),timeOf(j),dur[j])});
+  ntE.forEach(k=>{const IL=NT.introLen();if(k===0){const bt=dur[0];for(let i=0;i<IL;i++)NT.kp.pre(()=>NT.introBeat(i,timeOf(0)-ntPre+i*bt,bt))}else for(let j=Math.max(0,k-IL);j<k;j++)if(!ntG[j])NT.introBeat(IL-(k-j),timeOf(j),dur[j])});
   tempoAt=tempoAt.slice(k0);if(cont){const v=tempoAt[0],b0=+bpm.value;T(()=>{if(v==null||v===b0)backBpm();else autoBpm(v)},0);if(base!=null)autoBpm(shown)}
   else if(tempoAt.length&&tempoAt[0]!==+bpm.value)autoBpm(tempoAt[0]);
   tempoAt.forEach((v,k)=>{if(k&&v!==tempoAt[k-1])T(()=>autoBpm(v),timeOf(k))});
@@ -3364,13 +3413,15 @@ function start(from,fromK,cont){if(RCD.on)return;
     },timeOf(k));
   }
   // วนซ้ำ: ก่อนจบรอบเล็กน้อย เตรียมรอบถัดไปต่อท้ายให้ตรงจังหวะพอดี หางเสียงของโน้ตสุดท้ายดังซ้อนเข้ารอบใหม่
-  if(total)T(()=>{if(run&&PASS===me&&(loopSel||document.getElementById('loop').checked))start(loopSel?loopSel.a:0,null,me.c+timeOf(total)/1000)},timeOf(total)-450);
+  if(total)T(()=>{if(run&&PASS===me&&(loopSel||loopOn()))start(loopSel?loopSel.a:0,null,me.c+timeOf(total)/1000)},timeOf(total)-450);
   T(()=>{
     if(PASS!==me)return;if(loopSel){start(loopSel.a);return}
     kSeek(model.total);playPos=null;
-    if(document.getElementById('loop').checked)start(0);else{stop();backBpm();paused=null;info.textContent='จบแล้ว'}
+    if(loopOn())start(0);else{stop();backBpm();paused=null;info.textContent='จบแล้ว'}
   },timeOf(total)+300);
 }
+// วนซ้ำ: ติ๊กไว้ หรือกำลังเล่นเดี่ยวตามหน้าทับ (ผู้ใช้ขอ 2026-12-26 ให้เหมือนโหมดหน้าทับ)
+function loopOn(){return document.getElementById('loop').checked||(!RCD.cap&&!!window.NTK&&NTK.on()&&NTK.solo())}
 // เล่น = เล่นต่อจากจุดที่หยุดไว้ (ถ้ามี) · หยุด = หยุดชั่วคราว · เริ่มใหม่ = กลับต้นเพลง
 play.onclick=()=>{if(paused)start(paused.gb,paused.k);else start(loopSel?loopSel.a:0)};
 document.getElementById('stop').onclick=()=>{stop();info.textContent=paused?'หยุดชั่วคราว · กด “เล่น” เพื่อเล่นต่อจากจุดเดิม':'หยุดแล้ว'};
@@ -3414,6 +3465,7 @@ document.getElementById('trNext').onclick=()=>stepSong(1);
    const set=open=>{box.hidden=!open;tg.setAttribute('aria-expanded',open);tg.textContent=open?'▾ คำอธิบาย':'▸ คำอธิบาย';tg.title=open?'ซ่อนคำอธิบาย':'แสดงคำอธิบาย';tg.setAttribute('aria-label',tg.title);try{localStorage.setItem('infoBox.open2',open?'1':'0')}catch(_){}};
    let o=false;try{o=localStorage.getItem('infoBox.open2')==='1'}catch(_){}set(o);
    tg.onclick=()=>set(box.hidden);}
+  document.getElementById('kNt').onclick=()=>NT.kp.tog();
   document.getElementById('kPrev').onclick=()=>kPage(kOff-kv.clientWidth*.85);
   document.getElementById('kNext').onclick=()=>kPage(kOff+kv.clientWidth*.85);
   window.addEventListener('resize',()=>{if(kprev>=0)karaTo(kprev)});
@@ -3468,12 +3520,13 @@ function insTok(str){const p=pos0(),b=src.value.slice(0,p),g=inGrp(),a=src.value
 function delTok(){const p=pos0(),b=src.value.slice(0,p).replace(/\s*\S+\s*$/,''),a=src.value.slice(p).replace(/^[ \t]+/,''),nb=b?b+' ':'';setText(nb+a,nb.length)}
 const NOTE_END=/[ดรมฟซลทdrmfslt][,'°˚\u030A\u0307\u0E4D⁰○◦\u0E3A\u0323]*$/;
 // เครื่องหมายเน้น/เบาของโน้ตแต่ละตัว เขียนต่อท้ายโน้ต: ซ{เน้น} ซ{เบา} ทั่ง{เน้น} · กดซ้ำ = เอาออก
+const accN=()=>DSY[INS.id]?ACCN.replace('(?:(?:'+STKX+')(?:\\+(?:'+STKX+'))*','(?:(?:'+STKX+'|'+DSG+')(?:\\+(?:'+STKX+'|'+DSG+'))*'):ACCN;
 const ACCN="(?:(?:"+STKX+")(?:\\+(?:"+STKX+"))*|[ดรมฟซลทdrmfslt][,'°˚\\u030A\\u0307\\u0E4D⁰○◦\\u0E3A\\u0323]*)";
-function accTok(s,w,set){const R=()=>new RegExp('('+ACCN+')(\\{[^}\\n]*\\})?','g'),a=[...String(s).matchAll(R())];if(!a.length)return null;const all=!w||(!set&&a.every(m=>accGet(m[2])===accGet(w)));
+function accTok(s,w,set){const R=()=>new RegExp('('+accN()+')(\\{[^}\\n]*\\})?','g'),a=[...String(s).matchAll(R())];if(!a.length)return null;const all=!w||(!set&&a.every(m=>accGet(m[2])===accGet(w)));
   return String(s).replace(R(),(m,n,b)=>{const r=[accStrip((b||'').slice(1,-1)),all?'':w].filter(Boolean).join(',');return n+(r?'{'+r+'}':'')})}
 function addAcc(w,set){
   if(GRID.on){const s=GRID.last||GRID.sel,v=s&&GRID.cell(s),r=v&&isNoteTok(v)?accTok(v,w,set):null;if(r==null){info.textContent='แตะช่องที่มีโน้ตก่อน แล้วจึงกดเน้นหรือเบา';return}GRID.lines[s.l].bars[s.b][s.c]=r;GRID.commit();return}
-  const p=pos0(),v=src.value,left=v.slice(0,p).replace(/[\s|]+$/,''),gap=v.slice(left.length,p),m=left.match(new RegExp('('+ACCN+')(\\{[^}\\n]*\\})?((?:~~|\\^\\^|==|[*~^!%>&@=x;])*)$'));
+  const p=pos0(),v=src.value,left=v.slice(0,p).replace(/[\s|]+$/,''),gap=v.slice(left.length,p),m=left.match(new RegExp('('+accN()+')(\\{[^}\\n]*\\})?((?:~~|\\^\\^|==|[*~^!%>&@=x;])*)$'));
   if(!m){info.textContent='วางเคอร์เซอร์หลังโน้ตที่ต้องการเน้นหรือเบาก่อน';return}
   const nl=left.slice(0,m.index)+accTok(m[1]+(m[2]||''),w,set)+(m[3]||'');setText(nl+gap+v.slice(p),nl.length+(gap.includes('|')?gap.length:0))}
 function addTech(c){
@@ -3490,7 +3543,7 @@ function addTech(c){
 // แป้นของกลอง แทนแป้นโน้ต ด ร ม…
 oc.classList.add('mel');[...pad.children].forEach(b=>{if(SOL.includes(b.textContent))b.classList.add('mel')});
 {const at=[...pad.children].find(b=>b.textContent==='-'),D=(t,ti,f,k)=>{const b=document.createElement('button');b.textContent=t;b.className='dr wide k-'+(k||'skin');b.title=ti;b.onmousedown=e=>e.preventDefault();b.onclick=f;pad.insertBefore(b,at)};
- DSTK.forEach((s,i)=>D(s,'เขียน '+s,()=>{writeTok(s);ac();tone(i)}));for(const k in STK)STK[k].forEach((s,i)=>D(s,'เขียน '+s,()=>{writeTok(s);ac();tone(i)},k));D('+ พร้อมกัน','กดแล้วกดเสียงถัดไป = ตีพร้อมกับเสียงก่อนหน้า',()=>{DPLUS=true;info.textContent='กดเสียงถัดไป จะตีพร้อมกับเสียงก่อนหน้า'})}
+ DSTK.forEach((s,i)=>D(s,'เขียน '+s,()=>{writeTok(s);ac();tone(i)}));for(const k in STK)STK[k].forEach((s,i)=>D(dLab(k,s),'เขียน '+s,()=>{writeTok(s);ac();tone(i)},k));D('+ พร้อมกัน','กดแล้วกดเสียงถัดไป = ตีพร้อมกับเสียงก่อนหน้า',()=>{DPLUS=true;info.textContent='กดเสียงถัดไป จะตีพร้อมกับเสียงก่อนหน้า'})}
 [...pad.children].forEach(b=>{const L={'-':'− เว้น/ต่อเสียง','_':'_ ลากเสียง','|':'| ห้อง'}[b.textContent];if(L){b.textContent=L;b.classList.add('wide')}});
 const TECH={
  khim:[['กรอ','~'],['เก็บ','*'],['สะบัดขึ้น','^'],['สะบัดลง','^^'],['สะเดาะ','!'],['รัว','%'],['ขยี้','&'],['กวาด','>'],['คู่แปด','=']],
@@ -3522,7 +3575,7 @@ function renderGuide(){
 const PRESETS={
  get drum(){const id=INS.id;if(id==='ching'||id==='krap')return [[3,'สามชั้น'],[2,'สองชั้น'],[1,'ชั้นเดียว']].map(([c,n])=>[INSDEF[id].name+' '+n,chingText(id,c)]);
   if(id==='chap'){const sn={};return NT.pats().map(p=>['ฉาบ: '+p[1],drumText(id,p[2])]).filter(p=>p[1]&&!sn[p[1]]&&(sn[p[1]]=1))}
-  const own=p=>NT.rowsOf(p[2]).some(r=>(r.inst==='khaek')===(INS.id==='khaek')&&r.inst!=='chap');return NT.pats().sort((a,b)=>own(b)-own(a)).map(p=>[p[1],drumText(INS.id,p[2])]).filter(p=>p[1])},
+  const own=p=>NT.rowsOf(p[2]).some(r=>(r.inst==='khaek')===(INS.id==='khaek')&&r.inst!=='chap');return NT.pats(INS.id==='khaek').sort((a,b)=>own(b)-own(a)).map(p=>[p[1],drumText(INS.id,p[2])]).filter(p=>p[1])},
  khim:[['บันไดเสียง ขึ้น-ลง','| ด ร ม ฟ | ซ ล ท ดํ | ท ล ซ ฟ | ม ร ด - |'],['ไล่ครบทุกเสียง ต่ำไปสูง','@ALL@'],['ซ ม สลับ','| ซ ม ซ ม | ร ด ร ม | ซ ล ซ ม | ร ด - - |'],['ทดลองเทคนิค','| ซ~ - - - | ด^ ร! ม& ฟ= | ซ* ล% ท^^ ดํ> | ซ - - - |']],
  jakhe:[['บันไดเสียง ขึ้น-ลง','| ด ร ม ฟ | ซ ล ท ดํ | ท ล ซ ฟ | ม ร ด - |'],['ไล่ครบทุกเสียง ต่ำไปสูง','@ALL@'],['ซ ม สลับ','| ซ ม ซ ม | ร ด ร ม | ซ ล ซ ม | ร ด - - |'],['ทดลองเทคนิค','| ซ~ - - - | ม^ ร! ม& ฟ= | ซ* ล= ท^^ ดํ= | ซ - - - |'],['ทางดีด 1–4 โน้ตในห้อง','| - - - ซ | - ล - ซ | - ม ร ม | ซ ล ซ ม | ร! - ม^ ซ | ด - - - |'],['มือซ้าย: รูด ครั่น ตบสาย','| ม> - - ซ | - ลx - - | ซ ล@ ซ ม@ | ร - - - |']],
  khlui:[['บันไดเสียง ขึ้น-ลง','| ด ร ม ฟ | ซ ล ท ดํ | ท ล ซ ฟ | ม ร ด - |'],['ไล่ครบทุกเสียง ต่ำไปสูง','@ALL@'],['ซ ม สลับ','| ซ ม ซ ม | ร ด ร ม | ซ ล ซ ม | ร ด - - |'],['ลากเสียงยาว','| ด - - - | ม - - - | ซ - - - | ดํ - - - |'],['ทดลองเทคนิค','| ซ - - - | ม^ - ฟ^^ - | ซ& - ล! - | ดํ - - - |']],
@@ -3611,7 +3664,7 @@ document.getElementById('tun').onchange=e=>{
   try{localStorage.setItem('tun.'+INS.base,e.target.value)}catch(_){}
   stop();buildIns(INS.id);drawStrip();insInfo();
 };
-pre.onchange=()=>{if(pre.value!==''){src.value=presetText(+pre.value);caret=null;drawStrip()}};
+pre.onchange=()=>{if(pre.value!==''){src.value=presetText(+pre.value);caret=null;if(isDrum(INS.id))NT.kp.own();drawStrip()}};
 renderPresets();renderHint();renderTech();renderGuide();insInfo();
 
 
@@ -3919,8 +3972,8 @@ const NT=(()=>{
     ['special','หน้าทับพิเศษ','โทน: - ติง - จ๊ะ | - โจ๊ะ - ติง | - จ๊ะ - จ๊ะ | - โจ๊ะ - ติง\nรำมะนา: - - - ทั่ง | - โจ๊ะ - ทั่ง | - - - ทั่ง | - โจ๊ะ - ทั่ง\nกลองแขก: - ติง - - | - ติง - - | - ติง - - | - จ๊ะ - ทั่ง\nฉาบ: - - - ฉับ | - - - แช่ | - - - ฉับ | - - - แช่'],
     ['tapon1','ตะโพน ฝึกทีละมือ 2 บรรทัด','ตะโพนมือซ้าย: - - - ติง | - - - ติง | - ติง - ตุ๊บ | - ตืด - ตุ๊บ\nตะโพนมือขวา: - เท่ง - - | - ป๊ะ - - | เท่ง - ถะ - | เทิด - ป๊ะ -'],
     ['tapon2','ตะโพน ฝึกเสียงสองมือ','ตะโพนมือซ้าย: - - - - | - ติง - - | - - - - | - ตุ๊บ - -\nตะโพนมือขวา: - - - พริง | - - - เพริ่ง | - ป๊ะ - เพริด | - - - ปลั้ง'],
-    ['that1','กลองทัด ฝึกสลับมือ','กลองทัด: - - - ต้อม | - - - ตุม | - ต้อม - ตุม | - ต้อม - ตุม'],
-    ['that2','กลองทัด ฝึกจากช้าไปถี่','กลองทัด: - - - ต้อม | - - - ต้อม | - ต้อม - ต้อม | ต้อม ต้อม ต้อม ต้อม | - - - ตุม | - - - ตุม | - ตุม - ตุม | ตุม ตุม ตุม ต้อม'],
+    ['that1','กลองทัด ฝึกสลับมือ','กลองทัด: - - - ต่อม | - - - ตุ้ม | - ต่อม - ตุ้ม | - ต่อม - ตุ้ม'],
+    ['that2','กลองทัด ฝึกจากช้าไปถี่','กลองทัด: - - - ต่อม | - - - ต่อม | - ต่อม - ต่อม | ต่อม ต่อม ต่อม ต่อม | - - - ตุ้ม | - - - ตุ้ม | - ตุ้ม - ตุ้ม | ตุ้ม ตุ้ม ตุ้ม ต่อม'],
     ['custom','หน้าทับเขียนเอง (ช่องว่าง)',blank(16)]];
   // หน้าทับจากผู้ใช้ (2026-12-07) แยกตามชนิดและอัตรา ชั้น · เก็บข้อความตามที่ผู้ใช้เขียน แล้วแปลงตอนเปิดแอป
   // กติกาแปลง: ทุกคำเสียง (ทั่ม ติง โจ๊ะ จ๊ะ) และทุกขีด - นับเป็น 1 จังหวะ ไม่ว่าจะเขียนติดกันหรือเว้นวรรค
@@ -3965,14 +4018,25 @@ const NT=(()=>{
     ['fr2','หน้าทับฝรั่ง 2 ชั้น',ntConv('- ติงติงติง -ติง-ทั่ม -ติง -ทั่ม -ติง -ทั่ม'),'ฝรั่ง'],
     ['fr1','หน้าทับฝรั่ง ชั้นเดียว',ntConv('- โจ๊ะจ๊ะ ติงติง-ทั่ม'),'ฝรั่ง']
   );
+  LIST.splice(LIST.length-1,0,['kd2','หน้าทับแขกตัวเดียว','กลองแขก: - - จ๊ะ - | - จ๊ะ - ทั่ง | - ทั่ง - ทั่ง | - จ๊ะ - ทั่ง','แขกตัวเดียว']);
+  /* โน้ตกลองแขกของครู (เอกสาร 2026-12-26) อยู่ในหน้าทับชื่อเดียวกับโทนรำมะนา: KK[รหัส] = โน้ตที่ใช้เมื่อเลือกกลองแขก
+     หน้าทับที่ไม่มีใน KK กลองแขกใช้โน้ตโทนรำมะนา · ที่แก้เองเก็บแยกใน st.txt['pk2@kk']
+     สองไม้ 2 ชั้น/ชั้นเดียว: ในเอกสาร ติง ห้องสุดท้ายคือจังหวะแรกของรอบถัดไป จึงอยู่จังหวะแรกของรอบ (รอบละ 4 และ 2 ห้องตรงกับฉิ่ง) */
+  const KK=(()=>{const A='- ทั่ง - ติง',J='- โจ๊ะ - จ๊ะ',T='- ติง - ทั่ง',O='- - - -',D='- ติง - ติง',M='- ทั่ง ติง ทั่ง',Q='ติง ทั่ง - ติง',d='- - ติง ติง',t='- - ทั่ง ทั่ง',k=(...a)=>'กลองแขก: '+a.join(' | '),u=['- - ติง โจ๊ะ',D,'- โจ๊ะ ติง โจ๊ะ','- ติง - -'];return {
+    pk3:k(A,J,J,J,O,J,J,J,D,M,Q,J,T,D,A,T),pk2:k(A,J,J,J,T,D,A,T),pk1:k('- - ติง ทั่ง','- ติง - -',Q,M),
+    pkl:'กลองแขกตัวผู้: '+[...u,...u].join(' | ')+'\n'+'กลองแขกตัวเมีย: '+[O,'- จ๊ะ - ทั่ง','- - - ทั่ง','- จ๊ะ - -','- จ๊ะ - จ๊ะ','- ทั่ง - ทั่ง','- - - ทั่ง','- จ๊ะ - -'].join(' | '),
+    sm3:k(A,J,J,J,D,M,D,M),sm2:k('ติง - โจ๊ะ จ๊ะ','ติง ติง - ติง','- - โจ๊ะ จ๊ะ','ติง ติง - ทั่ง'),sm1:k('ติง - โจ๊ะ จ๊ะ','ติง ติง - ทั่ง'),
+    sd3:k(A,J,J,J,O,J,J,J,d,t,t,d,d,t,T,Q),sd2:k(A,J,J,J,T,Q,T,Q),sd1:k(J,J,T,Q),
+    km3:k(O,J,J,O,J,J,J,T,O,J,J,T,J,T,T,J),km2:k(O,J,J,T,J,T,T,J),km1:k(J,T,T,J),
+    mn2:k(O,'- ติง - โจ๊ะ',A,A),la2:k('- ติง - โจ๊ะ',D,'- - - ทั่ง',T)}})();
   function blank(n){const line=Array.from({length:n},(_,i)=>(i&&i%4===0?'| ':'')+'-').join(' ');return ['โทน','รำมะนา','กลองแขก','ฉาบ'].map(k=>k+': '+line).join('\n')}
   const INST={'โทน':'thon','รำมะนา':'ramana','โทนรำมะนา':'thon','กลองแขก':'khaek','กลองแขกตัวผู้':'khaek','กลองแขกตัวเมีย':'khaek','ตัวผู้':'khaek','ตัวเมีย':'khaek','ตะโพน':'taphon','ตะโพนมือซ้าย':'taphon','ตะโพนมือขวา':'taphon','กลองทัด':'that','กลองทัดตัวผู้':'that','กลองทัดตัวเมีย':'that','ฉาบ':'chap','กรับ':'krap'},INAME={thon:'โทน',ramana:'รำมะนา',khaek:'กลองแขก',taphon:'ตะโพน',that:'กลองทัด',chap:'ฉาบ',krap:'กรับ'};
   // เสียงที่เลือกได้ต่อเครื่อง (คลิกช่องในตารางจะวนตามลำดับนี้) และชื่อเรียกเดิมที่ยังรองรับ
-  const OPTS={thon:['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],ramana:['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],khaek:['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],taphon:['เท่ง','เทิด','ถะ','ป๊ะ','ติง','ตืด','ตุ๊บ','พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง'],that:['ตุม','ต้อม'],chap:['ฉับ','แช่'],krap:['กรับ']};
+  const OPTS={thon:['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],ramana:['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],khaek:['ติง','โจ๊ะ','ทั่ง','จ๊ะ'],taphon:['เท่ง','เทิด','ถะ','ป๊ะ','ติง','ตืด','ตุ๊บ','พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง'],that:['ตุ้ม','ต่อม'],chap:['ฉับ','แช่'],krap:['กรับ']};
   // ตะโพนเขียนแยกมือ: บรรทัดมือซ้ายมี 3 เสียง มือขวา 4 เสียง · เสียงสองมือ 5 เสียงเขียนในบรรทัดไหนก็ได้ (ดังครั้งเดียว ขยับทั้งสองมือ)
   const TPL=['ติง','ตืด','ตุ๊บ'],TPB=['พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง'],optOf=r=>{if(r.inst!=='taphon')return OPTS[r.inst];const l=r.label.replace(/\s+/g,'');return /ซ้าย/.test(l)?[...TPL,...TPB]:/ขวา/.test(l)?['เท่ง','เทิด','ถะ','ป๊ะ',...TPB]:OPTS.taphon};
   // ทั่ม กับ ทั่ง คือเสียงเดียวกัน (โทน รำมะนา กลองแขก) ผู้ใช้กำหนด
-  const ALIAS={'ทิง':'ติง','ติ':'ติง','ทั่ม':'ทั่ง','ทั้ม':'ทั่ง','ตุ๊ม':'ตุม','ตูม':'ตุม','เทิ่ง':'เท่ง','ตุ้บ':'ตุ๊บ','ตุบ':'ตุ๊บ','ปะ':'ป๊ะ','ปั๊ะ':'ป๊ะ','พรึง':'พริง'};
+  const ALIAS={'ทิง':'ติง','ติ':'ติง','ทั่ม':'ทั่ง','ทั้ม':'ทั่ง','ตุ๊ม':'ตุ้ม','ตูม':'ตุ้ม','เทิ่ง':'เท่ง','ตุ้บ':'ตุ๊บ','ตุบ':'ตุ๊บ','ปะ':'ป๊ะ','ปั๊ะ':'ป๊ะ','พรึง':'พริง'};
   const LS='natab.v1';let st={sel:'lao',on:false,txt:{},mine:[]};
   try{Object.assign(st,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
   st.mine=st.mine||[];st.off=st.off||{};st.txt=st.txt||{};
@@ -3985,8 +4049,10 @@ const NT=(()=>{
     return Promise.resolve(ok)};
   const $=id=>document.getElementById(id),sel=$('ntSel'),srcEl=$('ntSrc'),grid=$('ntGrid'),msg=$('ntMsg');
   const mineOf=k=>st.mine.find(x=>x.k===k);
-  const def=k=>(LIST.find(x=>x[0]===k)||LIST[0])[2];
-  const text=()=>mineOf(st.sel)?mineOf(st.sel).t:(st.txt[st.sel]!=null?st.txt[st.sel]:def(st.sel));
+  let kkI=false,ck='';const kkM=()=>st.drum==='kk'||((st.drum||'all')==='all'&&kkI),
+    vk=(k,kk)=>kk&&KK[k]&&!(st.txt[k]!=null&&parse(st.txt[k]).some(r=>r.inst==='khaek'))?k+'@kk':k,ek=k=>vk(k,kkM()),isK=k=>LIST.some(x=>x[0]===k.replace('@kk',''));
+  const def=k=>/@kk$/.test(k)?KK[k.slice(0,-3)]:(LIST.find(x=>x[0]===k)||LIST[0])[2];
+  const text=()=>mineOf(st.sel)?mineOf(st.sel).t:(st.txt[ek(st.sel)]!=null?st.txt[ek(st.sel)]:def(ek(st.sel)));
   // แปลงโน้ต: แต่ละบรรทัด "ชื่อเครื่อง: คำ คำ | คำ ..." → [{inst, label, beats:[[เสียง,...],...]}]
   function parse(t){
     const rows=[];
@@ -3994,31 +4060,31 @@ const NT=(()=>{
       const m=line.match(/^\s*([^:：]+)[:：](.*)$/);if(!m)return;
       const inst=INST[m[1].replace(/\s+/g,'')];if(!inst)return;
       const beats=[];
-      m[2].trim().split(/\s+/).forEach(w=>{if(!w||w==='|')return;w.split('|').forEach(p=>{if(p){const a=p.split('+').filter(Boolean).map(s=>ALIAS[s]||s);beats.push(a.every(s=>s==='-')?[]:a)}})});
+      dIn(inst,m[2]).trim().split(/\s+/).forEach(w=>{if(!w||w==='|')return;w.split('|').forEach(p=>{if(p){const a=p.split('+').filter(Boolean).map(s=>ALIAS[s]||s);beats.push(a.every(s=>s==='-')?[]:a)}})});
       rows.push({inst,label:m[1].trim(),beats});
     });
     return rows;
   }
   // สร้างข้อความโน้ตกลับจากตาราง (คั่นห้องทุก 4 จังหวะ)
-  function toText(){return rows.map(r=>r.label+': '+r.beats.map((h,i)=>(i&&i%4===0?'| ':'')+(h.length?h.join('+'):'-')).join(' ')).join('\n')}
+  function toText(){return rows.map(r=>r.label+': '+r.beats.map((h,i)=>(i&&i%4===0?'| ':'')+(h.length?dOut(r.inst,h.join('+')):'-')).join(' ')).join('\n')}
   let nuReady=false,nuM=-1;let rows=[],L=0;const ed={on:false,r:0,b:0,U:[],R:[]};
   function render(t){
     rows=parse(t==null?text():t);L=Math.max(0,...rows.map(r=>r.beats.length));
     drawGrid();
-    msg.textContent=L?('รอบละ '+L+' จังหวะ'):'ยังไม่มีโน้ตหน้าทับ';if(typeof drumNote==='function')try{drumNote()}catch(e){}
+    msg.textContent=L?('รอบละ '+L+' จังหวะ'):'ยังไม่มีโน้ตหน้าทับ';if(typeof drumNote==='function')try{drumNote()}catch(e){}if(nuReady)kp.soon();
   }
   // ----- ตารางเขียนหน้าทับ (ผู้ใช้ขอ 2026-12-25): แตะช่องแล้วกดเสียง · 1 บรรทัด = 1 ใบกลอง แยก/รวมบรรทัดได้ -----
   // ข้อความยังเป็นรูปแบบเดิม (ชื่อเครื่อง: คำ คำ | …) · ในช่องที่ตี 2 ครั้ง ใช้ - แทนครึ่งที่ว่างได้ เช่น -+จ๊ะ
-  const SC={'ติง':'s-ting','โจ๊ะ':'s-cho','ทั่ง':'s-tang','จ๊ะ':'s-ja','ตุม':'s-ja','ต้อม':'s-ting','เท่ง':'s-tang','เทิด':'s-tang','ถะ':'s-tang','ป๊ะ':'s-tang','ตืด':'s-ting','ตุ๊บ':'s-ting','พริง':'s-cho','เพริ่ง':'s-cho','เพริด':'s-cho','ผรึด':'s-cho','ปลั้ง':'s-cho'},SPLIT={'ตะโพน':['ตะโพนมือซ้าย','ตะโพนมือขวา'],'โทนรำมะนา':['รำมะนา','โทน'],'โทน':['รำมะนา','โทน'],'รำมะนา':['รำมะนา','โทน'],'กลองแขก':['กลองแขกตัวผู้','กลองแขกตัวเมีย']},UPS0=['ติง','โจ๊ะ'],
+  const SC={'ติง':'s-ting','โจ๊ะ':'s-cho','ทั่ง':'s-tang','จ๊ะ':'s-ja','ตุ้ม':'s-ja','ต่อม':'s-ting','เท่ง':'s-tang','เทิด':'s-tang','ถะ':'s-tang','ป๊ะ':'s-tang','ตืด':'s-ting','ตุ๊บ':'s-ting','พริง':'s-cho','เพริ่ง':'s-cho','เพริด':'s-cho','ผรึด':'s-cho','ปลั้ง':'s-cho'},SPLIT={'ตะโพน':['ตะโพนมือซ้าย','ตะโพนมือขวา'],'โทนรำมะนา':['รำมะนา','โทน'],'โทน':['รำมะนา','โทน'],'รำมะนา':['รำมะนา','โทน'],'กลองแขก':['กลองแขกตัวผู้','กลองแขกตัวเมีย']},UPS0=['ติง','โจ๊ะ'],
     KIND=['โทนรำมะนา','โทน','รำมะนา','กลองแขก','กลองแขกตัวผู้','กลองแขกตัวเมีย','ตะโพนมือซ้าย','ตะโพนมือขวา','ตะโพน','กลองทัด','ฉาบ','กรับ'],lb=l=>l.replace(/\s+/g,''),shown=l=>lb(l).replace(/^ตะโพนมือ/,'ตะโพน มือ').replace(/^กลองแขกตัว/,'กลองแขก ตัว').replace(/^ตัว/,'กลองแขก ตัว');
-  const cellIn=h=>h.length>1?h.map(s=>'<span class="'+(SC[s]||'')+'">'+s+'</span>').join(''):h.length?h[0]:'–';
+  const cellIn=(h,id)=>h.length>1?h.map(s=>'<span class="'+(SC[s]||'')+'">'+dOut(id,s)+'</span>').join(''):h.length?dOut(id,h[0]):'–';
   function edNorm(){ed.r=Math.max(0,Math.min(rows.length-1,ed.r));ed.b=Math.max(0,Math.min(L-1,ed.b))}
   function drawGrid(){
     edNorm();const W=grid.clientWidth||900,ph=innerWidth<=640,lw=ph?58:96,per=Math.max(1,[8,4,2,1].find(n=>(W-lw-16)/(n*4)>=(ph?26:36))||1),bn=Math.ceil(L/4),C=CH[curChan()||chapType.value]||CH[2];ed.per=per;
     let h='';for(let s=0;s<bn;s+=per){const z=Math.min(bn,s+per),n=(z-s)*4;h+='<div class="nts" style="grid-template-columns:'+lw+'px repeat('+per*4+',minmax(0,1fr))"><span></span>';
       for(let q=s*4;q<s*4+n;q++){const c=q%C.n;h+='<span class="nh'+(c===C.f?' f':c===C.b?' c':'')+'">'+(c===C.f?'ฉิ่ง':c===C.b?'ฉับ':q%4===0?q/4+1:'')+'</span>'}
       rows.forEach((r,ri)=>{const off=st.off[r.inst]||!playInst(r.inst)?' off':'';h+='<span class="nl'+off+(ed.on&&ri===ed.r?' cur':'')+'" data-inst="'+r.inst+'" style="grid-column:1">'+shown(r.label)+'</span>';
-        for(let b=s*4;b<s*4+n;b++){const c=b<L?r.beats[b%Math.max(1,r.beats.length)]||[]:[];h+='<span class="nc'+(ri?'':' t')+(b%4===0?' b0':b%4===3?' b3':'')+(b===s*4+n-1?' z':'')+(c.length?'':' r')+(c.length>1?' d':'')+(c.length===1&&SC[c[0]]?' '+SC[c[0]]:'')+off+(ed.on&&ri===ed.r&&b===ed.b?' sel':'')+'" data-inst="'+r.inst+'" data-r="'+ri+'" data-b="'+b+'">'+cellIn(c)+'</span>'}});
+        for(let b=s*4;b<s*4+n;b++){const c=b<L?r.beats[b%Math.max(1,r.beats.length)]||[]:[];h+='<span class="nc'+(ri?'':' t')+(b%4===0?' b0':b%4===3?' b3':'')+(b===s*4+n-1?' z':'')+(c.length?'':' r')+(c.length>1?' d':'')+(c.length===1&&SC[c[0]]?' '+SC[c[0]]:'')+off+(ed.on&&ri===ed.r&&b===ed.b?' sel':'')+'" data-inst="'+r.inst+'" data-r="'+ri+'" data-b="'+b+'">'+cellIn(c,r.inst)+'</span>'}});
       h+='</div>'}
     grid.innerHTML=h;rackDraw();
     const l=LIST.find(x=>x[0]===st.sel),m=mineOf(st.sel);$('nteName').textContent=m?m.n:l?l[1]:'';$('nteOn').textContent=ed.on?'✓ เสร็จ':'✎ แก้ไขหน้าทับนี้';$('ntePal').hidden=$('nteMore').hidden=!ed.on;if(ed.on)drawPal()}
@@ -4049,14 +4115,14 @@ const NT=(()=>{
     const line=c=>{x=document.createElement('div');x.className='pr '+(c||'');P.append(x)},sep=()=>{const s=document.createElement('span');s.className='sep';x.append(s)},
       B=(t,f,ti,c,dis)=>{const b=document.createElement('button');b.type='button';b.innerHTML=t;if(ti){b.title=ti;b.setAttribute('aria-label',ti)}if(c)b.className=c;b.disabled=!!dis;b.onmousedown=e=>e.preventDefault();b.onclick=()=>{f();if(ed.on&&matchMedia('(pointer:fine)').matches)grid.focus({preventScroll:true})};x.append(b);return b};
     line('snd');const w=document.createElement('span');w.className='who';w.textContent=r?shown(r.label):'';x.append(w);
-    const oB=(s,i)=>B(s+'<small>'+(TPB.includes(s)?'สองมือ':i<4?i+1:'')+'</small>',()=>put(s),r.inst==='taphon'?s+': '+DHOW.taphon[OPTS.taphon.indexOf(s)]:s+' (แป้น '+(i+1)+')',SC[s]||'x'),oo=r?optOf(r):[];oo.forEach((s,i)=>{if(!TPB.includes(s))oB(s,i)});B('–<small>5</small>',()=>put('-'),'เว้นจังหวะ (แป้น 5 หรือ -)','x');
+    const oB=(s,i)=>B(dOut(r.inst,s)+'<small>'+(DSY[r.inst]&&DSY[r.inst][s]?s:TPB.includes(s)?'สองมือ':i<4?i+1:'')+'</small>',()=>put(s),r.inst==='taphon'?s+': '+DHOW.taphon[OPTS.taphon.indexOf(s)]:s+' (แป้น '+(i+1)+')',SC[s]||'x'),oo=r?optOf(r):[];oo.forEach((s,i)=>{if(!TPB.includes(s))oB(s,i)});B('–<small>5</small>',()=>put('-'),'เว้นจังหวะ (แป้น 5 หรือ -)','x');
     B('×2<small>'+(ed.pc?'ครั้งที่ 2…':'ตี 2 ครั้ง')+'</small>',()=>{ed.plus=!ed.plus;ed.pc=null;say(ed.plus?'กดเสียงครั้งที่ 1 แล้วกดครั้งที่ 2':'');drawPal()},'ตี 2 ครั้งในจังหวะเดียว (แป้น +)','x').setAttribute('aria-pressed',!!ed.plus);
     if(oo.some(s=>TPB.includes(s))){line('snd');const w2=document.createElement('span');w2.className='who';w2.textContent='สองมือ';x.append(w2);oo.forEach((s,i)=>{if(TPB.includes(s))oB(s,9)})}
     line();B('▶ ฟัง',()=>$('ntTry').click(),'ฟัง 2 รอบ พร้อมฉิ่ง (Space)','go');B('⏹',()=>stop(),'หยุด');sep();B('←',()=>step(-1),'ถอย 1 จังหวะ');B('→',()=>step(1),'ไป 1 จังหวะ');B('⌫',back,'ลบเสียงล่าสุด (Backspace)');B('↶',undo,'ย้อนกลับ (Ctrl+Z)','',!ed.U.length);B('↷',redo,'ไปข้างหน้า (Ctrl+Shift+Z)','',!ed.R.length);
     P=$('nteMore');line();const p=pair();if(p){B(p.a.length>1?'รวมเป็นบรรทัดเดียว':'แยกเป็น 2 บรรทัด',split,p.a.length>1?'รวม 2 ใบเป็นบรรทัดเดียว':'แยกเป็น 2 ใบ เพื่อเขียนให้ตีไม่เหมือนกัน','')}
     const s=document.createElement('select');s.setAttribute('aria-label','เพิ่มบรรทัด');s.innerHTML='<option value="">➕ เพิ่มบรรทัด…</option>'+KIND.filter(k=>!rows.some(r=>lb(r.label)===k)).map(k=>'<option value="'+k+'">'+shown(k)+'</option>').join('');s.onchange=()=>{const k=s.value;if(k)commit(()=>{rows.push({inst:INST[k],label:k,beats:Array.from({length:L},()=>[])});ed.r=rows.length-1;ed.b=0},'เพิ่มบรรทัด '+shown(k)+' แล้ว')};x.append(s);B('ล้างบรรทัด',BARS.clr,'ล้างเสียงทั้งบรรทัดนี้');B('ลบบรรทัด',BARS.rowx,'ลบบรรทัดนี้ออก');
     line();B('+ ห้อง',BARS.add,'เพิ่มห้องว่างต่อจากห้องนี้');B('ลบห้อง',BARS.del,'ลบห้องนี้ทุกบรรทัด');B('คัดลอกห้อง',BARS.copy,'คัดลอกห้องนี้ทุกบรรทัด');B('วางห้อง',BARS.paste,'วางทับห้องนี้','',!ed.clip);B('เพิ่มรอบที่ 2',BARS.dbl,'ต่อท้ายด้วยรอบเดียวกันอีกรอบ แล้วแก้ให้ต่างกันได้');sep();
-    B('💾 บันทึก',()=>$('ntSave').click(),'บันทึกหน้าทับนี้','go');B('บันทึกเป็นหน้าทับใหม่',()=>openNew(true),'เก็บเป็นหน้าทับของตัวเอง ไม่ทับของเดิม');if(!mineOf(st.sel))B('คืนค่าเดิม',async()=>{if(await ask('คืนหน้าทับนี้เป็นของเดิม?\nที่แก้ไว้จะหายไป','คืนค่าเดิม'))$('ntReset').onclick()},'กลับเป็นหน้าทับเดิมของแอป','',st.txt[st.sel]==null&&!ed.dirty);else B('🗑 ลบหน้าทับนี้',async()=>{if(await ask('ลบ “'+mineOf(st.sel).n+'” ?','ลบ')){delArm=Date.now();$('ntDel').onclick()}},'ลบหน้าทับที่เขียนเอง')}
+    B('💾 บันทึก',()=>$('ntSave').click(),'บันทึกหน้าทับนี้','go');B('บันทึกเป็นหน้าทับใหม่',()=>openNew(true),'เก็บเป็นหน้าทับของตัวเอง ไม่ทับของเดิม');if(!mineOf(st.sel))B('คืนค่าเดิม',async()=>{if(await ask('คืนหน้าทับนี้เป็นของเดิม?\nที่แก้ไว้จะหายไป','คืนค่าเดิม'))$('ntReset').onclick()},'กลับเป็นหน้าทับเดิมของแอป','',st.txt[ck]==null&&!ed.dirty);else B('🗑 ลบหน้าทับนี้',async()=>{if(await ask('ลบ “'+mineOf(st.sel).n+'” ?','ลบ')){delArm=Date.now();$('ntDel').onclick()}},'ลบหน้าทับที่เขียนเอง')}
   function openNew(copy){$('nteForm').hidden=false;if(ed.on)edOn(false);$('nteKind').value=copy?'copy':'new';$('nteLenL').hidden=$('nteIns').hidden=!!copy;const m=mineOf(st.sel),l=LIST.find(x=>x[0]===st.sel);$('ntName').value=copy?((m?m.n:l?l[1]:'หน้าทับ')+' (ของฉัน)'):'';$('nteForm').scrollIntoView({block:'nearest'});$('ntName').focus()}
   function edOn(v){ed.on=v;ed.pc=null;ed.plus=false;drawGrid();if(v){say('แตะช่อง แล้วกดเสียง');grid.focus({preventScroll:true})}else say(ed.dirty?'ยังไม่ได้บันทึก':'')}
   $('nteOn').onclick=()=>edOn(!ed.on);$('nteNewB').onclick=()=>{$('nteForm').hidden?openNew(false):$('nteForm').hidden=true};$('nteNo').onclick=()=>{$('nteForm').hidden=true};$('nteKind').onchange=()=>{$('nteLenL').hidden=$('nteIns').hidden=$('nteKind').value==='copy'};
@@ -4065,16 +4131,18 @@ const NT=(()=>{
   const NKIT=[['tr','โทน รำมะนา',['โทนรำมะนา'],['รำมะนา','โทน']],['kk','กลองแขก',['กลองแขก'],['กลองแขกตัวผู้','กลองแขกตัวเมีย']],['tp','ตะโพน',['ตะโพน'],['ตะโพนมือซ้าย','ตะโพนมือขวา']],['that','กลองทัด',['กลองทัด']],['chap','ฉาบ',['ฉาบ']],['krap','กรับ',['กรับ']]],
     kOf=i=>i==='thon'||i==='ramana'?'tr':i==='khaek'?'kk':i==='taphon'?'tp':i,kIn=k=>k==='tr'?['thon','ramana']:[{kk:'khaek',tp:'taphon'}[k]||k],kRows=k=>rows.filter(r=>kOf(r.inst)===k),kN=k=>NKIT.find(x=>x[0]===k)[1];
   let addOpen=false,addPre=true;
-  const kOff=(k,v)=>{kIn(k).forEach(i=>{st.off[i]=v;const c=$('ntI_'+i);if(c)c.checked=!v});save();if(typeof percSync==='function')setTimeout(percSync,40)};
+  const kOff=(k,v)=>{kIn(k).forEach(i=>{st.off[i]=v;const c=$('ntI_'+i);if(c)c.checked=!v});save();kp.soon();if(typeof percSync==='function')setTimeout(percSync,40)};
   // จังหวะตั้งต้น: โทนรำมะนากับกลองแขกใช้ชื่อเสียงเดียวกัน จึงลอกจากกันได้ · ฉาบ กรับ ตีตรงเสียงฉับ · เครื่องอื่นเริ่มว่าง
   const srcK=k=>k==='tr'&&kRows('kk').length?'kk':k==='kk'&&kRows('tr').length?'tr':'';
-  function preBeats(k,part){const s=srcK(k),C=CH[curChan()||chapType.value]||CH[2];return Array.from({length:L},(_,b)=>{
-    if(k==='chap'||k==='krap')return b%C.n===C.b?[k==='chap'?'ฉับ':'กรับ']:[];if(!s)return [];
-    const a=kRows(s).map(r=>r.beats[b%Math.max(1,r.beats.length)]||[]).map(h=>part==null?h:h.map(x=>x!=='-'&&UPS0.includes(x)===(part===0)?x:'-')).filter(h=>h.some(x=>x!=='-'));
+  function preBeats(k,part){if((k==='kk'||k==='tr')&&KK[st.sel]&&!mineOf(st.sel)){const v=k==='kk'?st.sel+'@kk':st.sel,R=parse(st.txt[v]!=null?st.txt[v]:def(v)).filter(r=>kOf(r.inst)===k);if(R.length)return preMix(R,part)}
+    const s=srcK(k),C=CH[curChan()||chapType.value]||CH[2];return Array.from({length:L},(_,b)=>{
+    if(k==='chap'||k==='krap')return b%C.n===C.b?[k==='chap'?'ฉับ':'กรับ']:[];if(k==='tp'||k==='that'){const R=parse(LIST.find(x=>x[0]===(k==='tp'?'tapon1':'that1'))[2]),a=(part==null?R:[R[part]]).map(r=>r.beats[b%r.beats.length]).find(h=>h.length);return a?[...a]:[]}if(!s)return [];
+    return preMix(kRows(s),part)[b]})}
+  function preMix(R,part){return Array.from({length:L},(_,b)=>{const a=R.map(r=>r.beats[b%Math.max(1,r.beats.length)]||[]).map(h=>part==null?h:h.map(x=>x!=='-'&&UPS0.includes(x)===(part===0)?x:'-')).filter(h=>h.some(x=>x!=='-'));
     if(a.length<2)return a.length?[...a[0]]:[];const n=Math.max(...a.map(h=>h.length));return Array.from({length:n},(_,j)=>{const x=a.map(h=>h.length===n?h[j]:j?'-':h[0]).find(v=>v&&v!=='-');return x||'-'})})}
   function kAdd(k,two){const d=NKIT.find(x=>x[0]===k),names=two&&d[3]?d[3]:d[2];if(!L)L=16;const bt=names.map((_,j)=>addPre?preBeats(k,names.length>1?j:null):Array.from({length:L},()=>[])),any=bt.some(a=>a.some(h=>h.length));
     commit(()=>{const at=rows.length;names.forEach((n,j)=>rows.push({inst:INST[n],label:n,beats:bt[j]}));ed.r=at;ed.b=0},null);kOff(k,false);if(rows.some(r=>!playInst(r.inst))){st.drum='all';$('ntDrum').value='all';save();drumNote()}
-    ed.on=true;drawGrid();say('เพิ่ม'+d[1]+'แล้ว · '+(any?'ใส่จังหวะตั้งต้นให้แล้ว แก้ได้เลย':'แตะช่อง แล้วกดเสียง'))}
+    ed.on=true;drawGrid();say('เพิ่ม'+d[1]+'แล้ว · '+(any?(k==='tp'||k==='that'?'ใส่แบบฝึกในแอปให้ก่อน ยังไม่ใช่หน้าทับจริง แก้ได้เลย':'ใส่จังหวะตั้งต้นให้แล้ว แก้ได้เลย'):'แตะช่อง แล้วกดเสียง'))}
   function kDel(k){const a=kRows(k);if(!a.length)return;if(a.length===rows.length)return say('ต้องเหลืออย่างน้อย 1 เครื่อง · เพิ่มเครื่องอื่นก่อน');commit(()=>{rows=rows.filter(r=>!a.includes(r))},null);ed.on=true;drawGrid();say('เอา'+kN(k)+'ออกแล้ว · กด ↶ เพื่อเอากลับ')}
   function rackDraw(){const X=$('ntRack'),A=$('ntAdd'),fk=document.activeElement&&X.contains(document.activeElement)?document.activeElement.dataset.f:'';X.innerHTML='<b>เครื่องในหน้าทับนี้</b>';
     const chip=(k,n,on,ti,f,sub)=>{const c=document.createElement('span');c.className='ntk'+(on?'':' off');const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=on;i.dataset.f=k;l.title=ti;i.onchange=()=>f(i.checked);l.append(i,n);if(sub){const s=document.createElement('small');s.textContent=sub;l.append(s)}c.append(l);X.append(c);return (t,ti,g)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=ti;b.setAttribute('aria-label',ti);b.onclick=g;c.append(b)}};
@@ -4085,7 +4153,7 @@ const NT=(()=>{
     const free=NKIT.filter(x=>x[0]!=='krap'&&!kRows(x[0]).length),ab=document.createElement('button');ab.type='button';ab.className='go';ab.dataset.f='add';ab.style.margin='0';ab.textContent='➕ เพิ่มเครื่อง';ab.setAttribute('aria-expanded',addOpen);ab.hidden=!free.length;ab.onclick=()=>{addOpen=!addOpen;rackDraw()};X.append(ab);
     if(ed.on&&ed.dirty){const s=document.createElement('button');s.type='button';s.style.margin='0';s.textContent='💾 บันทึก';s.title='บันทึกหน้าทับนี้';s.onclick=()=>$('ntSave').click();X.append(s)}
     A.hidden=!addOpen||!free.length;A.innerHTML='';if(!A.hidden){const g=document.createElement('div');g.className='ntts';free.forEach(([k,n,,two])=>[[0,two?'1 บรรทัด':''],...(two?[[1,{tr:'แยกรำมะนา โทน',kk:'แยกตัวผู้ ตัวเมีย',tp:'แยกมือซ้าย ขวา'}[k]]]:[])].forEach(([t,s])=>{const b=document.createElement('button');b.type='button';b.className='ntt';b.textContent=n+' ';if(s){const m=document.createElement('small');m.textContent=s;b.append(m)}b.onclick=()=>{addOpen=false;kAdd(k,t)};g.append(b)}));A.append(g);
-      const r=document.createElement('div');r.className='row';r.innerHTML='<label><input type="checkbox"> ใส่จังหวะตั้งต้นให้</label><span class="mut">โทนรำมะนากับกลองแขกลอกจากกัน · ฉาบตีตรงเสียงฉับ · เครื่องอื่นเริ่มจากช่องว่าง</span>';const c=r.querySelector('input');c.checked=addPre;c.onchange=()=>{addPre=c.checked};A.append(r)}
+      const r=document.createElement('div');r.className='row';r.innerHTML='<label><input type="checkbox"> ใส่จังหวะตั้งต้นให้</label><span class="mut">โทนรำมะนากับกลองแขกลอกจากกัน · ฉาบตีตรงเสียงฉับ · ตะโพนกับกลองทัดใส่แบบฝึกในแอปให้ก่อน</span>';const c=r.querySelector('input');c.checked=addPre;c.onchange=()=>{addPre=c.checked};A.append(r)}
     if(fk){const e=X.querySelector('[data-f="'+fk+'"]');if(e)e.focus({preventScroll:true})}}
   chapOn.addEventListener('change',()=>rackDraw());
   NKIT.forEach(([k,n,,two],j)=>{const l=document.createElement('label');l.className='ntt';l.innerHTML='<input type="checkbox" value="'+k+'"'+(j===1?' checked':'')+'> '+n+(two?'<select aria-label="จำนวนบรรทัดของ'+n+'"><option value="">1 บรรทัด</option><option value="2" selected>2 บรรทัด</option></select>':'');$('nteIns').append(l)});
@@ -4108,23 +4176,23 @@ const NT=(()=>{
     if(!KRB){const b=atob(KRAP_WAV),n=(b.length-44)/2;KRB=ctx.createBuffer(1,n,48000);const d=KRB.getChannelData(0);
       for(let i=0;i<n;i++){const v=b.charCodeAt(44+2*i)|b.charCodeAt(45+2*i)<<8;d[i]=(v>32767?v-65536:v)/32768}}
     const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=KRAP_G;s.buffer=KRB;s.connect(g).connect(OUT('krap'));s.start(aNow())}
-  const SAMPLES={},BUF={thon:{},khaek:{},taphon:{},that:{},chap:{}};let loaded=false;
-  // กลองทัด: เสียงสังเคราะห์ชั่วคราว รอไฟล์เสียงจริงจากผู้ใช้ (ใส่แทนได้ที่ BUF.that) · ตุม = ตัวผู้ เสียงสูง · ต้อม = ตัวเมีย เสียงต่ำ
+  const SAMPLES={},BUF={thon:{},khaek:{},taphon:{},that:{},chap:{}};let loaded=false,lTry=0;
+  // กลองทัด: เสียงสังเคราะห์ชั่วคราว รอไฟล์เสียงจริงจากผู้ใช้ (ใส่แทนได้ที่ BUF.that) · ตุ้ม = ตัวผู้ เสียงสูง · ต่อม = ตัวเมีย เสียงต่ำ
   // หนังกลองสั่นหลายย่านพร้อมกัน (อัตราส่วนของแผ่นหนังกลม) เสียงตกจากสูงลงเล็กน้อยหลังไม้กระทบ + เสียงไม้กระทบสั้น ๆ
-  function thatSyn(){[['ตุม',122,.34],['ต้อม',86,.46]].forEach(([s,f,T])=>{const sr=48000,n=Math.floor(sr*T*4.2),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),M=[[1,1,1],[1.59,.55,.5],[2.14,.34,.34],[2.3,.2,.3],[2.65,.17,.24],[2.92,.12,.2],[3.6,.09,.14]];let ph=0,lp=0,pk=0;
+  function thatSyn(){[['ตุ้ม',122,.34],['ต่อม',86,.46]].forEach(([s,f,T])=>{const sr=48000,n=Math.floor(sr*T*4.2),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),M=[[1,1,1],[1.59,.55,.5],[2.14,.34,.34],[2.3,.2,.3],[2.65,.17,.24],[2.92,.12,.2],[3.6,.09,.14]];let ph=0,lp=0,pk=0;
     for(let i=0;i<n;i++){const t=i/sr;ph+=2*Math.PI*f*(1+.32*Math.exp(-t/.022))/sr;let v=0;for(const [r,a,q] of M){const e=t/(T*q);if(e<7)v+=a*Math.exp(-e)*Math.sin(ph*r)}
       if(t<.06){lp+=.17*((Math.random()*2-1)-lp);v+=1.5*lp*Math.exp(-t/.007)+.3*Math.sin(2*Math.PI*f*7.3*t)*Math.exp(-t/.007)}
       v=Math.tanh(1.5*v*Math.min(1,t/.0012))*Math.min(1,(n-i)/2400);d[i]=v;pk=Math.max(pk,Math.abs(v))}
     for(let i=0;i<n;i++)d[i]*=.62/pk;BUF.that[s]=b})}
   function load(){
-    if(loaded||!ctx)return;loaded=true;thatSyn();
-    Object.entries(FILES).forEach(([set,m])=>Object.entries(m).forEach(([s,f])=>{
+    if(loaded||!ctx)return;loaded=true;if(!BUF.that['ตุ้ม'])thatSyn();
+    Object.entries(FILES).forEach(([set,m])=>Object.entries(m).forEach(([s,f])=>{if(BUF[set][s])return;
       // ใช้เสียงที่ฝังในไฟล์แอปก่อน (เปิดจากไฟล์ในเครื่องได้) ถ้าไม่มีจึงโหลดไฟล์ข้างแอป
       const get=u=>fetch(u).then(r=>r.ok?r.text():Promise.reject(r.status));
       const emb=typeof DRUM_WAV!=='undefined'&&DRUM_WAV[set]&&DRUM_WAV[set][s];
       (emb?Promise.resolve(emb):get('sounds/drum_'+f+'.b64').catch(()=>get('_drum_'+f+'.b64'))).then(b64=>{
         const bin=atob(b64.replace(/\s+/g,'')),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
-        return ctx.decodeAudioData(u.buffer)}).then(buf=>{BUF[set][s]=buf}).catch(()=>{});
+        return ctx.decodeAudioData(u.buffer)}).then(buf=>{BUF[set][s]=buf}).catch(()=>{if(lTry<3){lTry++;setTimeout(()=>{loaded=false},400)}});
     }));
   }
   function drum(f0,f1,dur,v,noise,nf,ndur){
@@ -4134,9 +4202,9 @@ const NT=(()=>{
     if(noise){const n=Math.floor(ctx.sampleRate*ndur),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
       const s=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),e=ctx.createGain();fl.type=nf>3000?'highpass':'bandpass';fl.frequency.value=nf;e.gain.value=noise;s.buffer=b;s.connect(fl).connect(e).connect(g);s.start(t)}
   }
-  // เสียงสังเคราะห์: ฉาบ, เสียงสำรองระหว่างไฟล์ยังโหลดไม่เสร็จ และชื่อเสียงเดิม (ป๊ะ ตุ๊บ ต้อม ต๊ะ)
+  // เสียงสังเคราะห์: ฉาบ, เสียงสำรองระหว่างไฟล์ยังโหลดไม่เสร็จ และชื่อเสียงเดิม (ป๊ะ ตุ๊บ ต่อม ต๊ะ)
   const SYN={'แช่':()=>drum(0,0,0,.35,.9,6000,.7),'ฉับ':()=>drum(0,0,0,.4,1,4000,.07),'ติง':()=>drum(330,290,.3,.5,.15,2500,.02),'โจ๊ะ':()=>drum(420,380,.08,.4,.6,2000,.04),'ทั่ง':()=>drum(180,140,.4,.6,.1,1500,.02),'จ๊ะ':()=>drum(0,0,0,.45,.8,2200,.04),
-    'ป๊ะ':()=>drum(260,200,.06,.45,.25,1200,.02),'ตุ๊บ':()=>drum(130,90,.1,.6,.15,800,.02),'ต้อม':()=>drum(240,190,.25,.5,.1,1500,.02),'ต๊ะ':()=>drum(0,0,0,.45,.8,2200,.04)};
+    'ป๊ะ':()=>drum(260,200,.06,.45,.25,1200,.02),'ตุ๊บ':()=>drum(130,90,.1,.6,.15,800,.02),'ต่อม':()=>drum(240,190,.25,.5,.1,1500,.02),'ต๊ะ':()=>drum(0,0,0,.45,.8,2200,.04)};
   function hit(inst,s,force){
     if(!force&&st.off[inst])return;drumFlash(inst,s);if(inst==='krap')return krapSnd();{const c=mixOf(inst,s);NT_CUR=MIX_DRUMS.includes(c)&&MIX_STK.includes(s)?c+'.'+s:c}load();
     const set=inst==='khaek'?'khaek':inst==='that'||inst==='taphon'?inst:inst==='chap'?'chap':'thon',buf=SAMPLES[inst+s]||(set&&BUF[set][s]);
@@ -4146,29 +4214,64 @@ const NT=(()=>{
     function mark(b){grid.querySelectorAll('.on').forEach(c=>c.classList.remove('on'));if(b>=0)grid.querySelectorAll('.nc[data-b="'+b+'"]').forEach(c=>c.classList.add('on'))}
   // เรียกจากการเล่นเพลง: จังหวะที่ n (นับรวมทั้งเพลง) เวลา at มิลลิวินาที ยาวจังหวะละ bt มิลลิวินาที
   // เครื่องที่มีโน้ตของเพลงเองอยู่แล้ว (เครื่องหลัก หรือร่วมวง) หน้าทับไม่ตีซ้อน
-  const mineParts=()=>{const a=BAND.parts4play().map(x=>x[0]);if(isDrum(INS.id)&&model.total>0)a.push(INS.id);if(BAND.play&&BAND.sc&&BAND.sc.rows.includes('krap'))a.push('krap');return a};
-  const autoKrap=()=>!st.off.krap&&!rows.some(r=>r.inst==='krap');// กรับตีตรงฉับ ถ้าหน้าทับไม่ได้เขียนแถวกรับไว้เอง
+  const mineParts=()=>{if(ntTrying)return [];const a=BAND.parts4play().map(x=>x[0]);if(isDrum(INS.id)&&model.total>0&&!(kpOn&&(kpPre||isSkin(INS.id))))a.push(INS.id);if(BAND.play&&BAND.sc&&BAND.sc.rows.includes('krap'))a.push('krap');return a};
+  const autoKrap=()=>!st.off.krap&&!rows.some(r=>r.inst==='krap')&&(ntTrying||INS.id==='krap'||!kpSolo());// กรับตีตรงฉับ ถ้าหน้าทับไม่ได้เขียนแถวกรับไว้เอง
   // เครื่องที่จะดังเมื่อเล่นหน้าทับนี้
   function vis(){const o=[],m=mineParts(),own=m.some(isSkin);rows.forEach(r=>{let p=st.off[r.inst]?null:playInst(r.inst);if(!p||(own&&r.inst!=='taphon'&&r.inst!=='that'&&r.inst!=='chap'&&r.inst!=='krap'))return;if(p==='thon'||p==='ramana')p='tr';if(!m.includes(p)&&!o.includes(p))o.push(p)});if(autoKrap()&&!m.includes('krap'))o.push('krap');return o}
   // ----- หน้าทับเปลี่ยนตามชั้น (ผู้ใช้ขอ 2026-12-20): st.set = {on, 3, 2, 1, l} รหัสหน้าทับของแต่ละช่วง · l = ลูกหมด -----
   const setOn=()=>!!(st.set&&st.set.on);
-  const patText=k=>{const m=mineOf(k);return m?m.t:st.txt[k]!=null?st.txt[k]:def(k)},hasPat=k=>!!mineOf(k)||LIST.some(x=>x[0]===k);
+  const patText=(k,kk=kkM())=>{const m=mineOf(k),v=vk(k,kk);return m?m.t:st.txt[v]!=null?st.txt[v]:def(v)},hasPat=k=>!!mineOf(k)||LIST.some(x=>x[0]===k);
   const slot=t=>{const s=st.set||{},k=s[t]||s[1];return hasPat(k)?k:'pk1'};
-  let PP={};const setPrep=()=>{PP={};[3,2,1,'l'].forEach(t=>{const r=k0(slot(t));PP[t]={k:slot(t),rows:r,L:Math.max(0,...r.map(x=>x.beats.length))}})},k0=k=>parse(k===st.sel?srcEl.value:patText(k));
+  let PP={};const setPrep=()=>{PP={};[3,2,1,'l'].forEach(t=>{const r=k0(slot(t));PP[t]={k:slot(t),rows:r,L:Math.max(0,...r.map(x=>x.beats.length))}})},k0=(k,kk=kkM())=>parse(k===st.sel&&vk(k,kk)===ck?srcEl.value:patText(k,kk));
   // จังหวะที่ n นับจากต้นช่วง t · เริ่มช่วงใหม่ = แสดงตารางของหน้าทับนั้นด้วย
   function beatSet(t,n,first,at,bt,chab){const p=PP[t];if(!p)return;if(first)T(()=>{if(st.sel!==p.k&&!ed.dirty){st.sel=p.k;sel.value=p.k;$('ntDel').hidden=!mineOf(p.k);$('ntReset').hidden=!!mineOf(p.k);show()}},at-1);
     const r0=rows,L0=L;rows=p.rows;L=p.L;try{beat(n,at,bt,chab)}finally{rows=r0;L=L0}}
+  /* โน้ตจากหน้าทับขึ้นแถบคาราโอเกะ (ผู้ใช้ขอ 2026-12-26): เครื่องหลักเป็นเครื่องจังหวะ = ตีและแสดงตามหน้าทับที่เลือก ยาวเท่าเพลง (ตามชั้น ท่อนขึ้น ห้องที่ขึ้นหยุด)
+     ถ้าเขียนโน้ตของเครื่องนั้นเอง หรือเครื่องนั้นอยู่ในสกอร์ = ใช้โน้ตที่เขียน · สลับได้ที่ปุ่ม #kNt · KPM[id] = {t ข้อความ, v เลือกเอง} */
+  let kpOn=false,kpPre=false,kpT=null,kpTm=0;const KPM={},KPA={},kb=id=>(INSDEF[id]||{}).base||id;
+  const kpUse=(R,id)=>{const rs=R.filter(r=>r.beats.length),pk=f=>rs.filter(r=>f(r.inst)),tr=pk(i=>i==='thon'||i==='ramana'),kk=pk(i=>i==='khaek');id=kb(id);return !isSkin(id)?pk(i=>i===id):id==='tr'?(tr.length?tr:kk):(kk.length?kk:tr)};
+  const kpPlay=(R,id)=>R.filter(r=>{const p=st.off[r.inst]?null:playInst(r.inst);return p&&r.beats.length&&(p==='thon'||p==='ramana'?'tr':p)===id});
+  const kpCell=(R,n,id)=>{const a=R.map(r=>r.beats[((n%r.beats.length)+r.beats.length)%r.beats.length]).filter(h=>h.length);if(!a.length)return '-';const g=(x,y)=>y?g(y,x%y):x,m=a.reduce((x,h)=>x*h.length/g(x,h.length),1),k=stk(id),
+    o=Array.from({length:m},(_,j)=>{const s=[];a.forEach(h=>{const w=m/h.length;if(j%w===0&&k.includes(h[j/w])&&!s.includes(h[j/w]))s.push(h[j/w])});return s.join('+')||'-'});return o.every(x=>x==='-')?'-':m>1?'('+o.join(' ')+')':o[0]};
+  const introR=()=>st.intro.k==='pat'?parse(st.intro.pt||''):st.intro.k==='own'?parse(st.intro.t||''):tail(st.intro.k==='t1'?4:8),kLen=R=>Math.max(0,...R.map(r=>r.beats.length));
+  const kpAlone=()=>kpFix()&&!BAND.play&&!RCD.cap,kpSolo=()=>kpOn&&(kpAlone()||!BAND.maxLen()),kpUp=()=>Math.ceil((st.intro.w?kLen(introR()):0)/4)+1;
+  function kpText(id,main){
+    const ordr=m=>(m.marks||[]).some(x=>!['unknown','dyn'].includes(x.t)),ms=[];if(!main)ms.push(model);else if(kpFix()&&BAND.play)ms.push(buildModel(src.value));BAND.parts4play().forEach(([p,t])=>ms.push(withIns(p,()=>buildModel(t))));
+    let len=main&&kpAlone()?0:Math.max(0,BAND.maxLen(),...ms.map(m=>m.total));const om=ms.find(ordr),mk=t=>(om?om.marks:[]).filter(x=>t.includes(x.t)),cm=mk(['chan']),lm=mk(['lukmod']),gm=mk(['ntOn','ntOff']),
+      sO=setOn(),solo=!len,ct0=(!sO&&curChan())||+chapType.value,B=kb(id),auto=B==='ching'||(B==='krap'&&autoKrap()),I=st.intro.w?introR():[],IN=kLen(I),up=solo?Math.ceil(IN/4)+1:(st.gate.up||1),
+      P={},kq=main&&isSkin(B)?B==='khaek':kkM(),pat=s=>P[s]||(P[s]=(R=>({R:main?kpUse(R,id):kpPlay(R,B),L:kLen(R)}))(sO?k0(slot(s),kq):main&&isSkin(B)&&!mineOf(st.sel)&&vk(st.sel,kq)!==ck?k0(st.sel,kq):rows));
+    if(!auto&&(!L||!(sO?[3,2,1,'l']:[ct0]).some(s=>pat(s).R.length)))return '';
+    if(solo)len=(auto?0:(up-1)*4)+Math.max(auto?16:4,auto?0:pat(ct0).L);len=Math.min(4096,Math.ceil(len/4)*4);
+    const last=(a,g)=>{let m=null;for(const x of a)if(x.gb<=g)m=x;return m},c0=!(gm.length&&gm[0].t==='ntOn'),O=[],G=[];let pm=null,ps=null,n=0,q=0,nn=0,lt=false;
+    for(let g=0;g<len;g++){const m=last(cm,g),a=last(lm,g),l=!!a&&(!m||a.gb>=m.gb),ct=m?m.n:ct0,rs=!g||m!==pm||cm.some(x=>x.gb===g),s=sO&&l?'l':ct;pm=m;q=rs?0:q+1;n=rs||s!==ps?0:n+1;ps=s;
+      if(auto){const C=CH[s==='l'?1:ct],z=(s==='l'?n:q)%C.n;O.push(z===C.b?(B==='krap'?'กรับ':'ฉับ'):z===C.f&&B==='ching'?'ฉิ่ง':'-');continue}
+      const b=Math.floor(g/4)+1;lt=lt||b>=up;const w=last(gm,g),on=(w?w.t==='ntOn':c0)&&(solo?b>=up:gateBar(b,lt));G.push(on);nn=on&&g&&G[g-1]?nn+1:0;O.push(on?kpCell(pat(s).R,sO?Math.min(n,nn):nn,B):'-')}
+    if(IN&&!auto){const IU=main?kpUse(I,id):kpPlay(I,B);for(let g=1;g<len;g++){if(!G[g]||G[g-1])continue;if(st.intro.w==='start'&&G.slice(0,g).some(Boolean))break;for(let j=Math.max(0,g-IN);j<g;j++)if(!G[j]&&IU.length)O[j]=kpCell(IU,IN-(g-j),B);if(st.intro.w==='start')break}}
+    if(O.every(x=>x==='-'))return '';const T=[];for(let i=0;i<O.length;i+=16){const c=O.slice(i,i+16),z=[];for(let j=0;j<c.length;j+=4)z.push(c.slice(j,j+4).join(' '));T.push('| '+z.join(' | ')+' |')}return T.join('\n')}
+  // โน้ตในช่องเป็นตัวอย่างที่แอปใส่ให้ (ยังไม่ได้เขียนเอง)
+  const kpAuto=t=>{const k=INS.id+'\n'+t;return KPA[k]||(KPA[k]=!new RegExp(STKX).test(dIn(INS.id,t))||PRESETS.drum.some(p=>dIn(INS.id,p[1])===dIn(INS.id,t)))},kpFix=()=>!!(BAND.sc&&BAND.sc.rows.includes(INS.id)),
+    /* เครื่องอยู่ในสกอร์: ปกติใช้โน้ตในสกอร์ · เลือกใช้หน้าทับแทนได้ เก็บไว้กับเพลงที่ BAND.sc.kp (ผู้ใช้ขอ 2026-12-26) */
+    kpWant=()=>{const m=KPM[INS.id];return isDrum(INS.id)&&(kpFix()?!!(BAND.sc.kp&&BAND.sc.kp[INS.id]):m&&dIn(INS.id,m.t)===dIn(INS.id,src.value)?m.v:kpAuto(src.value))},kpSc=v=>{const s=BAND.sc;s.kp=s.kp||{};if(v)s.kp[INS.id]=1;else delete s.kp[INS.id];BAND.save()};
+  const kkSync=()=>{if(!ed.dirty&&!mineOf(st.sel)&&ek(st.sel)!==ck){show();drumNote()}};
+  const kp={main(){kkI=isDrum(INS.id)&&kb(INS.id)==='khaek';kkSync();let t=null;kpOn=false;try{if(kpWant())t=kpText(INS.id,true)||null}catch(e){console.error(e)}kpOn=t!=null;kpT=t;kp.btn();return t},on:()=>kpOn,
+    text:id=>kpText(id,false),has:id=>id==='ching'?$('chapOn').checked:$('ntOn').checked&&L>0&&vis().includes(kb(id)),pre(f){kpPre=true;try{f()}finally{kpPre=false}},
+    fix:kpFix,solo:()=>kpSolo(),own(){if(kpFix())kpSc(false);KPM[INS.id]={t:src.value,v:false}},
+    btn(){const b=document.getElementById('kNt');if(!b)return;b.hidden=!isDrum(INS.id);b.setAttribute('aria-pressed',kpOn);b.title=kpFix()?(kpOn?'กำลังแสดงและตีตามหน้าทับที่เลือก · แตะเพื่อกลับไปใช้โน้ตในสกอร์':'กำลังใช้โน้ตในสกอร์ · แตะเพื่อใช้โน้ตจากหน้าทับแทน'):kpOn?'กำลังแสดงและตีตามหน้าทับที่เลือก · แตะเพื่อใช้โน้ตที่เขียนไว้ในช่องพิมพ์โน้ต':'แตะเพื่อแสดงและตีตามหน้าทับที่เลือก'},
+    tog(){const v=!kpOn,fx=kpFix();let no=false;if(v)try{no=!kpText(INS.id,true)}catch(e){no=true}
+      if(!no){if(fx)kpSc(v);else KPM[INS.id]={t:src.value,v};if(run)liveRe();else drawStrip();if(fx&&window.appToast)appToast(v?'ใช้โน้ตจากหน้าทับ '+snap().n+' · โน้ตในสกอร์ยังอยู่ครบ':'กลับมาใช้โน้ตในสกอร์')}if(no&&window.appToast)appToast('หน้าทับที่เลือกไม่มีโน้ตของ'+INSDEF[INS.id].name+' · เพิ่มเครื่องได้ที่เมนูหน้าทับ')},
+    // หน้าทับเปลี่ยน (เขียน เลือก เปิดปิด) = แถบโน้ตเปลี่ยนตาม
+    soon(){clearTimeout(kpTm);kpTm=setTimeout(()=>{if(ntTrying||RCD.on)return;try{if(isDrum(INS.id)&&(kpWant()||kpOn)){const t=kpWant()?kpText(INS.id,true)||null:null;if(t!==kpT){if(run)liveRe();else drawStrip()}}if(window.sgKaraRe)sgKaraRe()}catch(e){console.error(e)}},90)}};
   function beat(n,at,bt,chab,nm){
     if(!L)return;const b=n%L;
     if(!nm)T(()=>mark(b),at);const mp=mineParts(),own=mp.some(isSkin);if(chab&&autoKrap()&&!mp.includes('krap')){const w=humBeat('krap',3,0,bt,HUM.gb,HUM.q);TS(()=>humRun(w,()=>hit('krap','กรับ')),at)}
-    rows.forEach(r=>{const pi=playInst(r.inst);if(!pi||(isSkin(pi)||pi==='thon'||pi==='ramana'?own:mp.includes(pi)))return;const h=r.beats.length?r.beats[b%r.beats.length]:[];h.forEach((s,i)=>{if(s==='-')return;const w=humBeat(pi,b,i/h.length,bt/h.length,HUM.gb,HUM.q,'',s);TS(()=>humRun(w,()=>hit(pi,s)),at+i*bt/h.length+(w?w.dt:0))})});
+    const km=kpOn&&!kpPre&&!ntTrying&&isSkin(INS.id)?kpUse(rows,INS.id):[];rows.forEach(r=>{const pi=playInst(r.inst);if(!pi||km.includes(r)||(isSkin(pi)||pi==='thon'||pi==='ramana'?own:mp.includes(pi)))return;const h=r.beats.length?r.beats[b%r.beats.length]:[];h.forEach((s,i)=>{if(s==='-')return;const w=humBeat(pi,b,i/h.length,bt/h.length,HUM.gb,HUM.q,'',s);TS(()=>humRun(w,()=>hit(pi,s)),at+i*bt/h.length+(w?w.dt:0))})});
   }
   function fill(){
     sel.innerHTML='';
     // จัดกลุ่มตามชนิดหน้าทับ (ปรบไก่ สดายง ...) แล้วตามด้วยตัวอย่างเดิม
     const grp={},order=[];
     LIST.forEach(([k,n,,g])=>{g=g?'หน้าทับ'+g:'ตัวอย่างเดิม และเขียนเอง';if(!grp[g]){grp[g]=document.createElement('optgroup');grp[g].label=g;order.push(g)}
-      const o=document.createElement('option');o.value=k;o.textContent=n+(st.txt[k]!=null&&k!=='custom'?' (แก้ไขแล้ว)':'');grp[g].appendChild(o)});
+      const o=document.createElement('option');o.value=k;o.textContent=n+(st.txt[ek(k)]!=null&&k!=='custom'?' (แก้ไขแล้ว)':'');grp[g].appendChild(o)});
     order.sort((a,b)=>(a==='ตัวอย่างเดิม และเขียนเอง')-(b==='ตัวอย่างเดิม และเขียนเอง')).forEach(g=>sel.appendChild(grp[g]));
     if(st.mine.length){const g2=document.createElement('optgroup');g2.label='หน้าทับที่เขียนเอง';st.mine.forEach(m=>{const o=document.createElement('option');o.value=m.k;o.textContent='✍️ '+m.n;g2.appendChild(o)});sel.appendChild(g2)}
     if(!LIST.some(x=>x[0]===st.sel)&&!mineOf(st.sel))st.sel='lao';
@@ -4180,11 +4283,11 @@ const NT=(()=>{
     $('ntSetAll').innerHTML='<option value="">เลือกชุด…</option>'+fam.map(x=>'<option value="'+x[0].slice(0,2)+'">'+x[3]+'</option>').join('');$('ntSetAll').value=s.on&&cur?cur[0].slice(0,2):'';
     $('ntSetN').textContent=s.on&&s.l===s[1]?' · ชุดนี้ยังไม่มีหน้าทับลูกหมดโดยเฉพาะ จึงใช้หน้าทับชั้นเดียวแทน เขียนเองได้ที่ด้านล่างแล้วเลือกในช่องลูกหมด':'';
   }
-  const setChg=()=>{if(st.set.on){$('ntOn').checked=st.on=true}save();fill();if(window.SCO)SCO.refill()};
+  const setChg=()=>{if(st.set.on){$('ntOn').checked=st.on=true}save();fill();kp.soon();if(window.SCO)SCO.refill()};
   $('ntSetOn').onchange=e=>{st.set.on=e.target.checked;setChg()};
   $('ntSetAll').onchange=e=>{const p=e.target.value;if(!p)return;[3,2,1].forEach(i=>st.set[i]=p+i);st.set.l=LIST.some(x=>x[0]===p+'l')?p+'l':p+1;st.set.on=true;setChg()};
   $('ntSlots').querySelectorAll('select').forEach(e=>e.onchange=()=>{st.set[e.dataset.s]=e.value;setChg()});
-  function show(){srcEl.value=text();ed.U=[];ed.R=[];ed.dirty=false;ed.r=ed.b=0;ed.pc=null;render();if(nuReady)nuUI()}
+  function show(){ck=ek(st.sel);srcEl.value=text().split('\n').map(l=>{const m=l.match(/^(\s*([^:：]+)[:：])(.*)$/),i=m&&INST[m[2].replace(/\s+/g,'')];return i?m[1]+dOut(i,m[3]):l}).join('\n');ed.U=[];ed.R=[];ed.dirty=false;ed.r=ed.b=0;ed.pc=null;render();if(nuReady)nuUI()}
   fill();show();$('ntOn').checked=!!st.on;
   // เปิด/ปิดเครื่องดนตรีในหน้าทับทีละชิ้น
   Object.keys(INAME).forEach(k=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='ntI_'+k;c.checked=!st.off[k];
@@ -4201,10 +4304,11 @@ const NT=(()=>{
   function drumNote(){
     const d=st.drum||'all',hasTR=rows.some(r=>r.inst==="thon"||r.inst==="ramana"),hasKK=rows.some(r=>r.inst==='khaek');
     $('ntDrumNote').textContent=d==='tr'&&!hasTR&&hasKK?'หน้าทับนี้เขียนสำหรับกลองแขก · เล่นด้วยเสียงโทนรำมะนาแทน'
-      :d==='kk'&&!hasKK&&hasTR?'หน้าทับนี้เขียนสำหรับโทนรำมะนา · เล่นด้วยเสียงกลองแขกแทน':'';
+      :d==='kk'&&!hasKK&&hasTR?'หน้าทับนี้ยังไม่มีโน้ตกลองแขก · ใช้โน้ตโทนรำมะนา ตีด้วยเสียงกลองแขก':/@kk$/.test(ck)?'ใช้โน้ตกลองแขก':'';
   }
   $('ntDrum').value=st.drum||'all';
-  $('ntDrum').onchange=()=>{st.drum=$('ntDrum').value;save();drumNote();drawGrid()};
+  $('ntDrum').onchange=async()=>{const v=$('ntDrum').value;if(ed.dirty&&KK[st.sel]){$('ntDrum').value=st.drum||'all';if(await ask('หน้าทับที่แก้อยู่ยังไม่ได้บันทึก\nบันทึกก่อนเปลี่ยนเครื่องไหม? (ยกเลิก = ไม่บันทึก)','บันทึก'))await $('ntSave').onclick();ed.dirty=false;$('ntDrum').value=v}
+    st.drum=v;save();fill();show();drumNote();drawGrid();kp.soon();if(window.SCO)SCO.refill()};
   // ปุ่มฟังเสียงแต่ละเสียง
   [['thon','โทน/รำมะนา'],['khaek','กลองแขก'],['taphon','ตะโพน'],['that','กลองทัด'],['chap','ฉาบ'],['krap','กรับ']].forEach(([k,n])=>{const s=document.createElement('span');s.className='mut';s.style.marginLeft='6px';s.textContent=n+':';$('ntAud').appendChild(s);
     OPTS[k].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{ac();hit(k,x,true)};$('ntAud').appendChild(b)})});
@@ -4212,7 +4316,7 @@ const NT=(()=>{
   function chanOf(n){return /ลูกหมด|ชั้นเดียว/.test(n)?1:/(2|สอง)\s*ชั้น/.test(n)?2:/(3|สาม)\s*ชั้น/.test(n)?3:0}
   sel.onchange=async()=>{const to=sel.value;if(ed.dirty&&to!==st.sel){sel.value=st.sel;if(await ask('หน้าทับที่แก้อยู่ยังไม่ได้บันทึก\nบันทึกก่อนเปลี่ยนไหม? (ยกเลิก = ไม่บันทึก)','บันทึก'))await $('ntSave').onclick();sel.value=to}st.sel=to;nuAuto();save();fill();show();gateUI();const l=LIST.find(x=>x[0]===st.sel)||mineOf(st.sel),c=l&&!setOn()?chanOf(l[1]||l.n||''):0;if(c){chapType.value=c;drawChap();setTempo(c);msg.textContent+=' · ฉิ่งตี'+chapType.selectedOptions[0].textContent}};
   srcEl.oninput=()=>{ed.dirty=true;render(srcEl.value);msg.textContent+=' · ยังไม่ได้บันทึก'};
-  $('ntSave').onclick=async()=>{const m=mineOf(st.sel);if(m)m.t=srcEl.value;else st.txt[st.sel]=srcEl.value;ed.dirty=false;
+  $('ntSave').onclick=async()=>{const m=mineOf(st.sel);if(m)m.t=srcEl.value;else st.txt[ck]=srcEl.value;ed.dirty=false;
     fill();if(window.SCO)SCO.refill();render(srcEl.value);msg.textContent='กำลังบันทึก…';const ok=await save();
     msg.textContent=ok?('บันทึกแล้ว'+(dbCol?' (ในบัญชี claude.ai)':' (ในเบราว์เซอร์เครื่องนี้)')+' · รอบละ '+L+' จังหวะ')
       :'บันทึกไม่สำเร็จ: เบราว์เซอร์นี้ไม่อนุญาตให้เก็บข้อมูล · ให้บันทึกเพลง (เมนู 💾 บันทึก) หน้าทับจะถูกเก็บไปกับเพลงด้วย';say(ok?'บันทึกแล้ว':'บันทึกไม่สำเร็จ')};
@@ -4228,17 +4332,17 @@ const NT=(()=>{
     }catch(e){}
   }
   // หน้าทับไปกับเพลง: เก็บชื่อ โน้ต และสถานะเปิด/ปิด ตอนบันทึกเพลง แล้วคืนค่าตอนเปิดเพลง
-  function snap(){const m=mineOf(st.sel),l=LIST.find(x=>x[0]===st.sel);return {n:m?m.n:(l?l[1]:''),k:m?'':st.sel,t:srcEl.value,on:!!$('ntOn').checked,d:st.drum||'all',g:{up:st.gate.up||1,stops:st.gate.stops.map(x=>x.slice())},i:{...st.intro},set:setOn()?setSnap():undefined}}
+  function snap(){const m=mineOf(st.sel),l=LIST.find(x=>x[0]===st.sel);return {n:m?m.n:(l?l[1]:''),k:m?'':st.sel,v:!m&&/@kk$/.test(ck)?1:undefined,t:srcEl.value,on:!!$('ntOn').checked,d:st.drum||'all',g:{up:st.gate.up||1,stops:st.gate.stops.map(x=>x.slice())},i:{...st.intro},set:setOn()?setSnap():undefined}}
   // เก็บโน้ตของหน้าทับที่เขียนเองหรือแก้ไขไว้กับเพลงด้วย เปิดบนเครื่องอื่นจะได้ครบ
-  function setSnap(){const o={...st.set},tx={};[3,2,1,'l'].forEach(t=>{const k=slot(t),m=mineOf(k);if(m)tx[k]=[m.n,m.t];else if(st.txt[k]!=null)tx[k]=['',st.txt[k]]});return {...o,tx}}
-  function setApply(o){if(!o){if(st.set)st.set.on=false;return}for(const k in o.tx||{}){const [n,t]=o.tx[k];if(LIST.some(x=>x[0]===k))st.txt[k]=t;else{const m=mineOf(k);if(m)m.t=t;else st.mine.push({k,n,t})}}st.set={...o};delete st.set.tx}
+  function setSnap(){const o={...st.set},tx={},kx={};[3,2,1,'l'].forEach(t=>{const k=slot(t),m=mineOf(k);if(m)tx[k]=[m.n,m.t];else{if(st.txt[k]!=null)tx[k]=['',st.txt[k]];if(st.txt[k+'@kk']!=null)kx[k]=st.txt[k+'@kk']}});return {...o,tx,kx}}
+  function setApply(o){if(!o){if(st.set)st.set.on=false;return}for(const k in o.tx||{}){const [n,t]=o.tx[k];if(LIST.some(x=>x[0]===k))st.txt[k]=t;else{const m=mineOf(k);if(m)m.t=t;else st.mine.push({k,n,t})}}for(const k in o.kx||{})if(KK[k])st.txt[k+'@kk']=o.kx[k];st.set={...o};delete st.set.tx;delete st.set.kx}
   function apply(o){
     if(!o||typeof o.t!=='string')return;
-    if(o.k&&LIST.some(x=>x[0]===o.k)){st.sel=o.k;if(o.t!==def(o.k))st.txt[o.k]=o.t;else delete st.txt[o.k]}
+    if(o.k&&LIST.some(x=>x[0]===o.k)){st.sel=o.k;const nz=(a,b)=>JSON.stringify(parse(a).map(r=>[r.inst,r.beats]))===JSON.stringify(parse(b).map(r=>[r.inst,r.beats])),w=KK[o.k]&&(o.v||(o.d==='kk'&&!nz(o.t,def(o.k))))?o.k+'@kk':o.k;if(!nz(o.t,def(w)))st.txt[w]=o.t;else delete st.txt[w]}
     else{let m=st.mine.find(x=>x.n===o.n);if(!m){m={k:'u'+Date.now(),n:o.n||'หน้าทับจากเพลง',t:o.t};st.mine.push(m)}else m.t=o.t;st.sel=m.k}
     gateApply(o);st.on=!!o.on;$('ntOn').checked=st.on;if(o.d){st.drum=o.d;$('ntDrum').value=o.d}setApply(o.set);save();fill();show();
   }
-  $('ntReset').onclick=()=>{delete st.txt[st.sel];save();fill();show();msg.textContent='คืนค่าตัวอย่างแล้ว'};
+  $('ntReset').onclick=()=>{delete st.txt[ck];save();fill();show();msg.textContent='คืนค่าตัวอย่างแล้ว'};
   let delArm=0;
   $('ntDel').onclick=()=>{const m=mineOf(st.sel);if(!m)return;
     if(Date.now()-delArm>3000){delArm=Date.now();$('ntDel').textContent='กดอีกครั้งเพื่อลบ "'+m.n+'"';setTimeout(()=>$('ntDel').textContent='🗑 ลบหน้าทับนี้',3000);return}
@@ -4253,17 +4357,25 @@ const NT=(()=>{
   // อัตราฉิ่งตามชื่อหน้าทับที่เลือก (ชั้นเดียว/สองชั้น/สามชั้น) · 0 = ชื่อไม่บอกชั้น ใช้ค่าในเมนูฉิ่ง
   function curChan(){const l=LIST.find(x=>x[0]===st.sel)||mineOf(st.sel);return l?chanOf(l[1]||l.n||''):0}
   function syncChap(){if(setOn()&&!ntTrying)return 0;const c=curChan();if(c&&+chapType.value!==c){chapType.value=c;drawChap();setTempo(c)}return c}
-  $('ntOn').onchange=()=>{st.on=$('ntOn').checked;save();if(st.on)syncChap()};
+  $('ntOn').onchange=()=>{st.on=$('ntOn').checked;save();if(st.on)syncChap();kp.soon()};
   $('ntTry').onclick=()=>{ac();load();stop();render(srcEl.value);if(!L){msg.textContent='ยังไม่มีโน้ตหน้าทับ';return}
     // ลองฟัง: หน้าทับ 2 รอบ พร้อมฉิ่งตามชั้นของหน้าทับ
-    ntTrying=true;syncChap();percSync();const C=CH[chapType.value],ch=chapOn.checked;
-    const bt=60000/+bpm.value;for(let n=0;n<L*2;n++){const q=n%C.n;beat(n,200+n*bt,bt,q===C.b);if(ch&&(q===C.f||q===C.b))TS(()=>chapSnd(q===C.f),200+n*bt)}
-    T(()=>{mark(-1);ntTrying=false;percSync();msg.textContent='ฟังครบ 2 รอบแล้ว'},200+L*2*bt);msg.textContent='กำลังเล่น 2 รอบ พร้อมฉิ่ง'+chapType.selectedOptions[0].textContent+'…'};
+    /* มือถือ: รอระบบเสียงตื่นและเสียงจริงของเครื่องในหน้าทับพร้อมก่อน แล้วจึงเริ่ม (ไม่เกิน 4 วินาที) */
+    const tk=SNDW.tok,t0=Date.now(),need=()=>ctx.state!=='running'||rows.some(r=>{const B=BUF[r.inst==='ramana'?'thon':r.inst];return B&&!st.off[r.inst]&&r.beats.some(h=>h.some(s=>FILES[r.inst==='ramana'?'thon':r.inst]&&FILES[r.inst==='ramana'?'thon':r.inst][s]&&!B[s]))});
+    const chk=()=>{if(tk!==SNDW.tok)return;if(need()&&Date.now()-t0<4000){if(ctx.state!=='running')ctx.resume().catch(()=>{});load();setTimeout(chk,60);return}tryGo()};if(need())msg.textContent='กำลังเตรียมเสียง…';chk()};
+  // ทำไมบางเครื่องเงียบ: ยังไม่มีโน้ต ปิดไว้ หรือปิดเสียงในมิกเซอร์
+  function whyMute(){const o=[],sol=Object.values(MIX.solo).some(Boolean),q=c=>MIX.mute[c]||MIX.vol[c]===0||(sol&&!MIX.solo[c]),CHN={tr:['thon','ramana'],kk:['khaekM','khaekF'],tp:['taphon'],that:['thatM','thatF'],chap:['chap'],krap:['krap']};
+    if(MIX.mute.master||MIX.vol.master===0)return 'เสียงรวมในเมนูปรับเสียงปิดอยู่';
+    NKIT.forEach(([k,n])=>{const a=kRows(k);if(!a.length)return;if(a.every(r=>r.beats.every(h=>!h.length)))o.push(n+' ยังไม่มีโน้ต แตะช่องแล้วใส่เสียงก่อน');else if(a.every(r=>st.off[r.inst]||!playInst(r.inst)))o.push(n+' ปิดเสียงไว้ แตะชื่อเครื่องเพื่อเปิด');else if(CHN[k].every(q))o.push(n+' ปิดเสียงไว้ในเมนูปรับเสียง')});return o.join(' · ')}
+  function tryGo(){
+    ntTrying=true;syncChap();percSync();const why=whyMute(),kPl=kpOn&&!setOn()&&(kpSolo()||((st.gate.up||1)===1&&!st.gate.stops.length)),kO=kPl&&kpSolo()?(kpUp()-1)*4:0;const C=CH[chapType.value],ch=chapOn.checked;
+    const bt=60000/+bpm.value;for(let n=0;n<L*2;n++){const q=n%C.n;beat(n,200+n*bt,bt,q===C.b);if(ch&&(q===C.f||q===C.b))TS(()=>chapSnd(q===C.f),200+n*bt);if(kPl)T(()=>{const g=kO+n%L;if(!kcols[g])return;if(!(n%L))kSeek(g);karaTo(g);kWipe(g,bt)},200+n*bt)}
+    T(()=>{mark(-1);ntTrying=false;percSync();if(kPl){kSeek(0);karaTo(0)}kp.soon();msg.textContent=(why?'⚠ '+why:'ฟังครบ 2 รอบแล้ว')},200+L*2*bt);msg.textContent=why?'⚠ '+why:'กำลังเล่น 2 รอบ พร้อมฉิ่ง'+chapType.selectedOptions[0].textContent+'…'};
   // ----- ห้องที่เล่นหน้าทับ + ลูกเกริ่น (ผู้ใช้ขอ 2026-12-22) · เก็บไว้กับเพลงด้วย (snap g, i) -----
   st.gate=st.gate&&Array.isArray(st.gate.stops)?st.gate:{up:1,stops:[]};st.intro=st.intro||{w:'',k:'t2',t:''};
   function gateUI(){$('ntUp').value=st.gate.up||1;const box=$('ntStops');box.innerHTML='';
     st.gate.stops.forEach((p,i)=>{const s=document.createElement('span');s.className='row';s.style.cssText='margin:0;gap:4px 8px';s.innerHTML='<label>หยุดห้องที่ <input type="number" min="1" class="ntnum" data-i="'+i+'" data-j="0" value="'+(p[0]||'')+'"></label><label>เล่นต่อห้องที่ <input type="number" min="1" class="ntnum" data-i="'+i+'" data-j="1" value="'+(p[1]||'')+'" placeholder="ไม่ต่อ"></label><button type="button" class="ntx" data-i="'+i+'" aria-label="ลบช่วงหยุดนี้" title="ลบช่วงหยุดนี้">✕</button>';box.appendChild(s)});
-    $('ntInW').value=st.intro.w||'';$('ntInK').value=st.intro.k||'t2';$('ntInSrc').value=st.intro.t||'';$('ntInSrc').hidden=st.intro.k!=='own';if(nuReady)nuUI()}
+    if(nuReady)kp.soon();$('ntInW').value=st.intro.w||'';$('ntInK').value=st.intro.k||'t2';$('ntInSrc').value=st.intro.t||'';$('ntInSrc').hidden=st.intro.k!=='own';if(nuReady)nuUI()}
   function gateApply(o){st.gate=o&&o.g?{up:Math.max(1,+o.g.up||1),stops:(o.g.stops||[]).map(x=>[+x[0]||0,+x[1]||0])}:{up:1,stops:[]};if(o&&o.i)st.intro={w:o.i.w||'',k:o.i.k||'t2',t:o.i.t||''};if(o&&o.i&&o.i.k==='pat'){const k=hasPat(o.i.pk)?o.i.pk:st.sel;st.intro.pk=k;st.intro.pt=o.i.pt||'';st.up=st.up||{};if(st.intro.w&&!st.up[k]&&st.intro.pt)st.up[k]={t:st.intro.pt,on:true,x:(st.gate.up||1)-parse(st.intro.pt).reduce((a,r)=>Math.max(a,r.beats.length),0)/4}}gateUI()}
   $('ntUp').onchange=()=>{st.gate.up=Math.max(1,+$('ntUp').value||1);$('ntUp').value=st.gate.up;save();nuKeep();nuUI()};
   $('ntStops').addEventListener('change',e=>{const t=e.target;if(t.dataset.i==null)return;const p=st.gate.stops[+t.dataset.i];if(p){p[+t.dataset.j]=t.value?Math.max(1,+t.value):0;save()}});
@@ -4275,7 +4387,7 @@ const NT=(()=>{
   // ห้องที่ b (นับจาก 1) หน้าทับตีไหม
   function gateBar(b,lt){const g=st.gate;if(!lt&&b<(g.up||1))return false;for(const [a,z] of g.stops)if(a&&b>=a&&(!z||b<z))return false;return true}
   const tail=n=>rows.map(r=>({...r,beats:r.beats.slice(Math.max(0,r.beats.length-n))}));
-  function tailText(n){return tail(n).map(r=>r.label+': '+r.beats.map((h,i)=>(i&&i%4===0?'| ':'')+(h.length?h.join('+'):'-')).join(' ')).join('\n')}
+  function tailText(n){return tail(n).map(r=>r.label+': '+r.beats.map((h,i)=>(i&&i%4===0?'| ':'')+(h.length?dOut(r.inst,h.join('+')):'-')).join(' ')).join('\n')}
   let IR=[],IL=0;function introPrep(){render(srcEl.value);IR=st.intro.k==='pat'?parse(st.intro.pt||''):st.intro.k==='own'?parse(st.intro.t||''):tail(st.intro.k==='t1'?4:8);IL=Math.max(0,...IR.map(r=>r.beats.length))}
   function introBeat(n,at,bt){if(!IL)return;const r0=rows,L0=L;if(st.intro.k==='pat'){T(()=>nuMark(n),at);T(()=>{if(nuM===n)nuMark(-1)},at+bt)}rows=IR;L=IL;try{beat(n,at,bt,false,true)}finally{rows=r0;L=L0}}
   $('ntInTry').onclick=()=>{ac();load();stop();render(srcEl.value);introPrep();if(!IL){msg.textContent='ยังไม่มีโน้ตลูกเกริ่น';return}
@@ -4283,7 +4395,7 @@ const NT=(()=>{
     T(()=>{mark(-1);msg.textContent='ฟังลูกเกริ่น แล้วต่อด้วยหน้าทับ 1 รอบ ครบแล้ว'},200+(IL+L)*bt);msg.textContent='กำลังเล่นลูกเกริ่น แล้วต่อด้วยหน้าทับ 1 รอบ…'};
   gateUI();
   // สำหรับสกอร์: รายการหน้าทับทั้งหมด [รหัส, ชื่อ, โน้ต] และตัวแปลงโน้ตหน้าทับ
-  const pats=()=>[...LIST.filter(x=>x[0]!=='custom').map(x=>[x[0],x[1],st.txt[x[0]]!=null?st.txt[x[0]]:x[2]]),...st.mine.map(m=>[m.k,m.n,m.t])];
+  const pats=(kk=false)=>[...LIST.filter(x=>x[0]!=='custom').map(x=>[x[0],x[1],patText(x[0],kk)]),...st.mine.map(m=>[m.k,m.n,m.t])];
   // ----- ท่อนขึ้น (ผู้ใช้ขอ 2026-12-26): โน้ตเฉพาะตอนกลองเริ่มตี เช่น ปรบไก่ขึ้นห้อง 7–8 แล้วเข้าหน้าทับปกติห้อง 9 -----
   // เก็บกับหน้าทับ: st.up[รหัสหน้าทับ] = {t โน้ต, on, x ห้องที่เริ่มตี (น้อยกว่า 1 = ก่อนทำนอง)} · เก็บกับเพลง: st.intro {w,k:'pat',pk,pt}
   const nu={r:0,b:0,U:[],plus:false,pc:null},nuOnP=()=>!!(st.intro.w&&st.intro.k==='pat'),nuKey=()=>nuOnP()&&setOn()?st.intro.pk:st.sel,nuOn=()=>nuOnP()&&st.intro.pk===nuKey(),
@@ -4294,16 +4406,16 @@ const NT=(()=>{
   // เลือกหน้าทับที่เคยเขียนท่อนขึ้นไว้ = ใช้ให้เลย
   function nuAuto(){const u=st.up[st.sel];if(u&&u.on)nuUse(st.sel);else if(nuOnP()||st.intro.k==='pat'){st.intro.w='';st.intro.k='t2';st.gate.up=1}}
   function nuMark(b){nuM=b;$('nuGrid').querySelectorAll('.on').forEach(c=>c.classList.remove('on'));if(b>=0)$('nuGrid').querySelectorAll('.nc[data-b="'+b+'"]').forEach(c=>c.classList.add('on'))}
-  function nuUI(){nuReady=true;const on=nuOn(),k=nuKey(),m=mineOf(k),l=LIST.find(x=>x[0]===k);$('nuOn').checked=on;$('nuName').textContent=on?'ของ '+(m?m.n:l?l[1]:''):'โน้ตเฉพาะตอนกลองเริ่มตี ก่อนเข้าหน้าทับปกติ';$('nuBox').hidden=!on;$('nuOld').hidden=on;if(!on)return;
+  function nuUI(){nuReady=true;kp.soon();const on=nuOn(),k=nuKey(),m=mineOf(k),l=LIST.find(x=>x[0]===k);$('nuOn').checked=on;$('nuName').textContent=on?'ของ '+(m?m.n:l?l[1]:''):'โน้ตเฉพาะตอนกลองเริ่มตี ก่อนเข้าหน้าทับปกติ';$('nuBox').hidden=!on;$('nuOld').hidden=on;if(!on)return;
     const R=nuRows(),N=nuLen(R),n=N/4,x=(st.gate.up||1)-n,pre=x<1;$('nuWhere').value=pre?'pre':'in';$('nuXL').hidden=pre;if(!pre)$('nuX').value=x;const L0=$('nuLen');if(![...L0.options].some(o=>+o.value===N))L0.add(new Option(n+' ห้อง',N));L0.value=N;
     $('nuOut').textContent=pre?'กลองขึ้นก่อน '+n+' ห้อง แล้วทำนองกับหน้าทับปกติเข้าพร้อมกัน':'→ เข้าหน้าทับปกติห้องที่ '+(st.gate.up||1);
     nu.r=Math.min(nu.r,R.length-1);nu.b=Math.min(nu.b,N-1);
     const G=$('nuGrid'),ph=innerWidth<=640,lw=ph?58:96,W=G.clientWidth||(ph?320:800),per=[4,2,1].find(q=>q<=n&&(W-lw-16)/(q*4)>=(ph?26:36))||1;let h='';
     for(let s=0;s<n;s+=per){const c=Math.min(per,n-s)*4;h+='<div class="nts" style="grid-template-columns:'+lw+'px repeat('+per*4+',minmax(0,1fr))"><span></span>';for(let b=s*4;b<s*4+c;b++)if(b%4===0)h+='<span class="nh" style="grid-column:span 4">'+(pre?'ก่อนเข้า '+(b/4+1):'ห้อง '+(x+b/4))+'</span>';
-      R.forEach((r,ri)=>{h+='<span class="nl'+(ri===nu.r?' cur':'')+'" data-r="'+ri+'" style="grid-column:1">'+shown(r.label)+'</span>';for(let b=s*4;b<s*4+c;b++){const v=r.beats[b]||[];h+='<span class="nc'+(ri?'':' t')+(b%4===0?' b0':b%4===3?' b3':'')+(b===s*4+c-1?' z':'')+(v.length?'':' r')+(v.length>1?' d':'')+(v.length===1&&SC[v[0]]?' '+SC[v[0]]:'')+(ri===nu.r&&b===nu.b?' sel':'')+'" data-r="'+ri+'" data-b="'+b+'">'+cellIn(v)+'</span>'}});h+='</div>'}
+      R.forEach((r,ri)=>{h+='<span class="nl'+(ri===nu.r?' cur':'')+'" data-r="'+ri+'" style="grid-column:1">'+shown(r.label)+'</span>';for(let b=s*4;b<s*4+c;b++){const v=r.beats[b]||[];h+='<span class="nc'+(ri?'':' t')+(b%4===0?' b0':b%4===3?' b3':'')+(b===s*4+c-1?' z':'')+(v.length?'':' r')+(v.length>1?' d':'')+(v.length===1&&SC[v[0]]?' '+SC[v[0]]:'')+(ri===nu.r&&b===nu.b?' sel':'')+'" data-r="'+ri+'" data-b="'+b+'">'+cellIn(v,r.inst)+'</span>'}});h+='</div>'}
     G.innerHTML=h;if(nuM>=0)nuMark(nuM);
     const P=$('nuPal'),r=R[nu.r];P.innerHTML='';let ln;const line=()=>{ln=document.createElement('div');ln.className='pr';P.append(ln)},B=(t,f,ti,c,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=ti||t;b.setAttribute('aria-label',ti||t);b.className=c||'';b.disabled=!!dis;b.onmousedown=e=>e.preventDefault();b.onclick=f;ln.append(b);return b};
-    line();const w=document.createElement('span');w.className='who';w.textContent=r?shown(r.label):'';ln.append(w);if(r)optOf(r).forEach(s=>B(s,()=>nuPut(s),s,'snd '+(SC[s]||'x')));B('–',()=>nuPut('-'),'เว้นจังหวะ','snd x');B(nu.pc?'×2 …':'×2',()=>{nu.plus=!nu.plus;nu.pc=null;nuSay(nu.plus?'กดเสียงครั้งที่ 1 แล้วกดครั้งที่ 2':'');nuUI()},'ตี 2 ครั้งในจังหวะเดียว','snd x').setAttribute('aria-pressed',nu.plus);
+    line();const w=document.createElement('span');w.className='who';w.textContent=r?shown(r.label):'';ln.append(w);if(r)optOf(r).forEach(s=>B(dLab(r.inst,s),()=>nuPut(s),s,'snd '+(SC[s]||'x')));B('–',()=>nuPut('-'),'เว้นจังหวะ','snd x');B(nu.pc?'×2 …':'×2',()=>{nu.plus=!nu.plus;nu.pc=null;nuSay(nu.plus?'กดเสียงครั้งที่ 1 แล้วกดครั้งที่ 2':'');nuUI()},'ตี 2 ครั้งในจังหวะเดียว','snd x').setAttribute('aria-pressed',nu.plus);
     line();B('▶ ฟังต่อกัน',()=>$('ntInTry').click(),'ฟังท่อนขึ้น แล้วต่อด้วยหน้าทับ 1 รอบ','go');B('⏹',()=>stop(),'หยุด');B('←',()=>nuGo(-1),'ถอย 1 จังหวะ');B('→',()=>nuGo(1),'ไป 1 จังหวะ');B('↶',()=>{const u=nu.U.pop();if(u!=null){nuSet(u,true);nuSay('ย้อนกลับแล้ว')}},'ย้อนกลับ','',!nu.U.length);
     const g=r&&grpOf(r.label);if(g)B(R.filter(q=>grpOf(q.label)===g).length>1?'รวมบรรทัด':'แยก 2 บรรทัด',nuSplit,'แยกหรือรวมบรรทัดของ '+GN[g]);
     B('ใช้ท้ายหน้าทับ',()=>{nuSet(nuTail(N));nuSay('คัดลอกท้ายหน้าทับปกติมาให้แล้ว แก้ต่อได้เลย')},'คัดลอกห้องท้ายของหน้าทับปกติมาเป็นท่อนขึ้น');B('ล้าง',()=>{nuSet(nuTx(R.map(q=>({...q,beats:q.beats.map(()=>[])}))));nu.b=0;nuUI();nuSay('ล้างแล้ว · กด ↶ เพื่อเอากลับ')},'ล้างทั้งท่อนขึ้น')}
@@ -4326,7 +4438,7 @@ const NT=(()=>{
   $('nuGrid').onkeydown=e=>{const k=e.key,o=optOf(nuRows()[nu.r]);let f=null;if(k==='ArrowLeft')f=()=>nuGo(-1);else if(k==='ArrowRight')f=()=>nuGo(1);else if(k==='ArrowUp'||k==='ArrowDown')f=()=>{nu.r=Math.max(0,Math.min(nuRows().length-1,nu.r+(k==='ArrowUp'?-1:1)));nuUI()};else if(k==='Backspace'||k==='Delete'||k==='5'||k==='-')f=()=>nuPut('-');else if(/^[1-4]$/.test(k)&&o[k-1])f=()=>nuPut(o[k-1]);else if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ')f=()=>{const u=nu.U.pop();if(u!=null)nuSet(u,true)};if(f){e.preventDefault();e.stopPropagation();f()}};
   addEventListener('resize',()=>{if(nuOn())nuUI()});
   nuUI();
-  return {setOn,setPrep,beatSet,slotRows:t=>parse(patText(slot(t))),vis,insts:()=>rows.filter(r=>!st.off[r.inst]).map(r=>playInst(r.inst)),pats,rowsOf:parse,cur:()=>st.sel,on:()=>$('ntOn').checked&&L>0,beat,clear:()=>{mark(-1);nuMark(-1)},SAMPLES,BUF,load,attachDb,snap,apply,hit,syncChap,gateBar,gateUp:()=>st.gate.up||1,introPrep,introBeat,introLen:()=>IL,introW:()=>st.intro.w,gateReset:()=>{st.gate={up:1,stops:[]};if(st.intro.k==='pat')st.intro.w='';nuAuto();save();gateUI()}};
+  window.NTK=kp;return {kp,setOn,setPrep,beatSet,slotRows:(t,kk=false)=>parse(patText(slot(t),kk)),vis,insts:()=>rows.filter(r=>!st.off[r.inst]).map(r=>playInst(r.inst)),pats,rowsOf:parse,cur:()=>st.sel,on:()=>($('ntOn').checked||kpSolo())&&L>0,beat,clear:()=>{mark(-1);nuMark(-1)},SAMPLES,BUF,load,attachDb,snap,apply,hit,syncChap,gateBar:(b,lt)=>kpSolo()?b>=kpUp():gateBar(b,lt),gateUp:()=>kpSolo()?kpUp():st.gate.up||1,introPrep,introBeat,introLen:()=>IL,introW:()=>st.intro.w,gateReset:()=>{st.gate={up:1,stops:[]};if(st.intro.k==='pat')st.intro.w='';nuAuto();save();gateUI()}};
 })();
 // เมนูปรับเสียง (มิกซ์เซอร์): แถบช่องเสียงแบบโต๊ะมิกซ์ มีปุ่มเลื่อนความดัง ปุ่มหมุนซ้ายขวา (pan) S M และไฟวัดระดับเสียง
 {
@@ -4336,10 +4448,13 @@ const NT=(()=>{
   // ตัวควบคุมแบบลาก ใช้ได้ทั้งเมาส์ นิ้ว และแป้นลูกศร · แตะสองครั้ง = คืนค่าเริ่มต้น
   function ctl(el,o){
     el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-valuemin',o.min);el.setAttribute('aria-valuemax',o.max);el.setAttribute('aria-label',o.label);
-    let sx=0,sy=0,sv=null;
+    let sx=0,sy=0,sv=null,wt=false,hz=false;
     const put=v=>{v=clamp(Math.round(v),o.min,o.max);el.setAttribute('aria-valuenow',v);o.set(v);if(o.text)el.setAttribute('aria-valuetext',o.text())};
-    el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}sx=e.clientX;sy=e.clientY;sv=o.get();el.focus();e.preventDefault()});
+    el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}sx=e.clientX;sy=e.clientY;sv=o.get();const m=document.body.classList.contains('mxm');wt=m&&e.pointerType!=='mouse';hz=m&&o.axis==='y'&&!!el.closest('.strip');if(wt&&o.axis==='y'&&!hz&&!e.target.closest('.cap')){sv=null;return}/* EQ: ลากที่ตัวปุ่มเท่านั้น นอกปุ่ม = เลื่อนหน้า */el.focus({preventScroll:true});e.preventDefault()});
     el.addEventListener('pointermove',e=>{if(sv===null)return;const r=o.max-o.min;
+      if(wt){const dx=Math.abs(e.clientX-sx),dy=Math.abs(e.clientY-sy);if(dx<6&&dy<6)return;if((o.axis!=='y'||hz)&&dy>dx){sv=null;return}wt=false;sx=e.clientX;sy=e.clientY;return}
+      if(hz){put(sv+(e.clientX-sx)/Math.max(60,el.clientWidth-34)*r);return}
+      if(o.axis!=='y'&&document.body.classList.contains('mxm')){put(sv+(e.clientX-sx)/150*r);return}
       put(o.axis==='y'?sv+(sy-e.clientY)/Math.max(40,el.clientHeight-34)*r:sv+((e.clientX-sx)-(e.clientY-sy))/150*r)});
     const end=()=>{sv=null};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
     el.addEventListener('dblclick',()=>put(o.def));
@@ -4347,6 +4462,7 @@ const NT=(()=>{
       if(m){put(o.get()+m);e.preventDefault()}else if(e.key==='Home'){put(o.min);e.preventDefault()}else if(e.key==='End'){put(o.max);e.preventDefault()}});
     el.setAttribute('aria-valuenow',Math.round(o.get()));if(o.text)el.setAttribute('aria-valuetext',o.text());
   }
+  const mxOpen=new Set();
   const panTxt=p=>p===0?'C':p<0?'◂'+(-p):p+'▸';
   function strip(k,name,opt={}){
     const s=mk('div','strip'+(opt.master?' master':'')+(opt.aux?' aux':'')+(opt.mini?' mini':''));
@@ -4362,7 +4478,7 @@ const NT=(()=>{
       s.fxShow=()=>{const D=fxOf(k);sn.forEach(f=>f());[D.eq,D.cmp].forEach((x,i)=>t[i].classList.toggle('on',x.on));s.classList.toggle('sel',!FXP.el.hidden&&FXP.k===k);eqDraw(cv,D.eq,false)};
     }
     if(opt.pan){
-      const kb=mk('div','knob',s),dial=mk('div','dial',kb),pr=mk('div','rd',s);
+      const kb=mk('div','knob',s),dial=mk('div','dial',kb),pr=mk('div','rd prd',s);
       const show=()=>{const p=MIX.pan[k]||0;dial.style.transform='rotate('+(p*1.35)+'deg)';pr.innerHTML='<b>pan</b>'+panTxt(p)};
       ctl(kb,{min:-100,max:100,def:0,step:5,label:'ซ้ายขวา '+name,get:()=>MIX.pan[k]||0,set:v=>{MIX.pan[k]=v;show();mixApply(k)}});show();
     }
@@ -4376,9 +4492,13 @@ const NT=(()=>{
     const fz=mk('div','fz',s),fd=mk('div','fader',fz),cap=mk('div','cap');
     [0,25,50,75,100,MIX_MAX].forEach(t=>{const i=mk('div','tick'+(t===100?' t100':''),fd);i.style.top='calc(17px + (100% - 34px) * '+(1-t/MIX_MAX)+')'});fd.appendChild(cap);
     if(!opt.mini){const m=mk('div','meter',fz);meters[k]=mk('i','',m)}
-    const vr=mk('div','rd',s);
-    const show=()=>{const v=MIX.vol[k]??100;cap.style.top='calc(17px + (100% - 34px) * '+(1-v/MIX_MAX)+')';vr.innerHTML=(opt.mini?'':'<b>vol</b>')+v};
+    const vr=mk('div','rd vrd',s);
+    const show=()=>{const v=MIX.vol[k]??100;fd.style.setProperty('--v',v/MIX_MAX);cap.style.top='calc(17px + (100% - 34px) * '+(1-v/MIX_MAX)+')';vr.innerHTML=(opt.mini?'':'<b>vol</b>')+v};
     ctl(fd,{min:0,max:MIX_MAX,def:opt.def??100,label:'ความดัง '+name,axis:'y',get:()=>MIX.vol[k]??100,set:v=>{MIX.vol[k]=v;show();mixApply(k)}});show();
+    // มือถือ: ปุ่ม − + ทีละ 5 กดค้างได้ · ปุ่มเปิดส่วนเสริมของช่อง
+    [['a','−',-5,'เบาลง '],['b','+',5,'ดังขึ้น ']].forEach(([c,t,d,l])=>{const b=mk('button','mxst '+c,s);b.type='button';b.textContent=t;b.setAttribute('aria-label',l+name);let tm=0,held=false;const go=()=>{const v=clamp((MIX.vol[k]??100)+d,0,MIX_MAX);MIX.vol[k]=v;fd.setAttribute('aria-valuenow',v);show();mixApply(k)},end=()=>{clearTimeout(tm);clearInterval(tm)};
+      b.onpointerdown=()=>{held=false;end();tm=setTimeout(()=>{held=true;tm=setInterval(go,110)},450)};b.onpointerup=b.onpointercancel=b.onpointerleave=end;b.oncontextmenu=e=>e.preventDefault();b.onclick=()=>{if(!held)go();held=false}});
+    if(!opt.mini){const b=mk('button','mxmore',s),dr=()=>{const o=s.classList.contains('open');b.textContent=o?'▴':'▾';b.title=(o?'ย่อ ':'เปิด ')+(opt.aux?'ซ้ายขวา และแผงของ ':opt.master?'EQ และ Compressor ของ ':'ซ้ายขวา Reverb Delay EQ ของ ')+name;b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',o)};b.type='button';b.onclick=()=>{if(s.classList.toggle('open'))mxOpen.add(k);else mxOpen.delete(k);dr();if(s.fxShow)s.fxShow()};if(mxOpen.has(k))s.classList.add('open');dr()}
     return s;
   }
   // ----- แผงปรับ EQ 7 ย่าน · Compressor · Aux Send ของแต่ละช่อง และแผง Reverb / Delay เครื่องกลาง -----
@@ -4480,7 +4600,7 @@ const NT=(()=>{
       if(k==='master')k=INS.kind==='drum'?'ranat':INS.base;const at=(i,f)=>setTimeout(()=>{try{f()}catch(e){}},i);
       if(k==='ching')return [0,1,2,3].forEach(i=>at(i*420,()=>chapSnd(i%2===0)));if(k==='chap')return ['ฉับ','ฉับ','แช่'].forEach((w,i)=>at(i*420,()=>drumHit('chap',w)));if(k==='krap')return [0,1,2].forEach(i=>at(i*420,()=>drumHit('krap','กรับ')));
       if(k==='taphon')return ['เท่ง','ติง','ป๊ะ','ตุ๊บ','พริง','เพริ่ง'].forEach((s,i)=>at(i*380,()=>drumHit('taphon',s)));
-      if(k==='thatM'||k==='thatF')return [0,1,2].forEach(i=>at(i*520,()=>drumHit('that',k==='thatM'?'ตุม':'ต้อม')));
+      if(k==='thatM'||k==='thatF')return [0,1,2].forEach(i=>at(i*520,()=>drumHit('that',k==='thatM'?'ตุ้ม':'ต่อม')));
       if(MIX_DRUMS.includes(k))return (k==='thon'?['ทั่ง','จ๊ะ','ทั่ง','จ๊ะ']:k==='ramana'?['ติง','โจ๊ะ','ติง','โจ๊ะ']:[...mixStk(k),...mixStk(k)]).forEach((w,i)=>at(i*320,()=>NT.hit(mixInst(k),w,true)));
       withIns(k,()=>ac());[0,2,4,7,4].forEach((s,i)=>at(60+i*300,()=>withIns(k,()=>tone(Math.min(N-1,Math.floor(N*.35)+s),1,0,280))))}
     function render(){
@@ -4515,14 +4635,30 @@ const NT=(()=>{
     }
     const stripsShow=()=>gridEl.querySelectorAll('.strip').forEach(s=>s.fxShow&&s.fxShow());
     FXP.strips=stripsShow;FXP.show=()=>{if(!P.hidden)shows.forEach(f=>f())};
-    {const q=mk('div','auxq');[['auxR','Aux 1 · Reverb'],['auxD','Aux 2 · Delay'],['master','Compressor เสียงรวม']].forEach(([k,n])=>{const b=mk('button','',q);b.type='button';b.textContent=n;b.onclick=()=>FXP.open(k)});gridEl.before(q)}
+    {const q=mk('div','auxq');[['auxR','Aux 1 · Reverb'],['auxD','Aux 2 · Delay'],['master','Compressor เสียงรวม']].forEach(([k,n])=>{const b=mk('button','',q);b.type='button';b.innerHTML=n.replace(/^(Aux \d · )/,'<span class="lx">$1</span>').replace(/( เสียงรวม)$/,'<span class="lx">$1</span>');b.onclick=()=>FXP.open(k)});gridEl.before(q)}
+    // มือถือ: แผง FX เปิดใต้แถวของเครื่องนั้น ไม่ต้องเลื่อนไปท้ายรายการ
+    const home=document.createComment('fx');P.before(home);
+    FXP.place=()=>{const s=document.body.classList.contains('mxm')&&FXP.k&&stripOf(FXP.k);if(s){s.classList.remove('nu');s.after(P);P.style.order=s.classList.contains('master')?-1:''}else{P.style.order='';if(P.previousSibling!==home)home.after(P)}};
     FXP.open=k=>{if(!k){P.hidden=true;const o=FXP.k;FXP.k=null;stripsShow();const s=o&&stripOf(o);if(s){s.querySelector('.fxb').focus({preventScroll:true});s.scrollIntoView({block:'nearest'})}return}
-      FXP.k=k;P.hidden=false;render();stripsShow();P.scrollIntoView({block:'start',behavior:'smooth'})};
+      FXP.k=k;P.hidden=false;FXP.place();render();stripsShow();P.scrollIntoView({block:'start',behavior:'smooth'})};
     FXP.redo=()=>{if(!P.hidden)render()};
     window.fxTempo=()=>{if(!P.hidden)shows.forEach(f=>f())};
     new ResizeObserver(()=>{if(!gridEl.clientWidth)return;stripsShow();if(!P.hidden)shows.forEach(f=>f())}).observe(gridEl);
   }
+  // มือถือ: แสดงเครื่องที่ใช้ในเพลงนี้ก่อน เครื่องอื่นกดดูเพิ่มได้
+  const allB=mk('button','mxall');allB.type='button';gridEl.after(allB);
+  function mxUsed(){const u=new Set(['master','ching','auxR','auxD']),add=id=>{try{if(id==='tr')return ['thon','ramana'].forEach(x=>u.add(x));if(id==='khaek')return ['khaekM','khaekF'].forEach(x=>u.add(x));if(id==='that')return ['thatM','thatF'].forEach(x=>u.add(x));if(id==='thon'||id==='ramana')return u.add(id);withIns(id,()=>{u.add(INS.ch||INS.base);u.add(INS.base)});u.add(id)}catch(e){}};
+    add(INS.id);if(BAND.sc)BAND.sc.rows.forEach(add);BAND.parts4play().forEach(x=>add(x[0]));try{if(NT.on())NT.vis().forEach(add)}catch(e){}
+    for(const k in MIX.mute)if(MIX.mute[k])u.add(k);for(const k in MIX.solo)if(MIX.solo[k])u.add(k);if(FXP.k)u.add(FXP.k);let n=0;
+    gridEl.querySelectorAll('.strip').forEach(s=>{const h=!u.has(s.dataset.k);s.classList.toggle('nu',h);if(h)n++});allB.hidden=!n;allB.style.display=n?'':'none';const a=gridEl.classList.contains('all');allB.textContent=a?'▴ แสดงเฉพาะเครื่องในเพลงนี้':'▾ แสดงเครื่องอื่นอีก '+n+' ช่อง'}
+  allB.onclick=()=>{gridEl.classList.toggle('all');mxUsed();FXP.strips();if(!gridEl.classList.contains('all'))allB.scrollIntoView({block:'nearest'})};
+  {const M=matchMedia('(max-width:640px),(pointer:coarse) and (max-height:520px)'),C=document.getElementById('mixCard'),fe=document.getElementById('feelBox'),mrk=document.createComment('feel');fe.before(mrk);
+    /* เฉพาะมือถือ: คอม (EXE และเว็บ) ใช้มิกเซอร์แบบเดิมเสมอ แม้ย่อหน้าต่างแคบ */const phone=()=>!!window.AndroidApp||/Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)||(matchMedia('(pointer:coarse)').matches&&!/Windows|CrOS/.test(navigator.userAgent));
+    const mode=()=>{const m=phone()&&M.matches;document.body.classList.toggle('mxm',m);if(m)stkEl.closest('.mxwrap').after(fe);else mrk.after(fe);FXP.place();if(FXP.strips&&gridEl.children.length)FXP.strips()};
+    (M.addEventListener?M.addEventListener('change',mode):M.addListener(mode));mode();
+    new MutationObserver(()=>{if(!C.hidden)mxUsed()}).observe(C,{attributes:true,attributeFilter:['hidden']});document.getElementById('ins').addEventListener('change',()=>setTimeout(mxUsed,60))}
   function build(){
+    if(gridEl.contains(FXP.el)){const k=FXP.k;FXP.k=null;FXP.place();FXP.k=k}
     gridEl.innerHTML='';stkEl.innerHTML='';Object.keys(meters).forEach(k=>delete meters[k]);
     MIX_CH.forEach(([k,n])=>{if(k!=='master')gridEl.appendChild(strip(k,n,{pan:true,sm:'SM',def:MIX_DEF[k]}))});
     gridEl.appendChild(strip('auxR','Reverb',{pan:true,sm:'M',aux:'r'}));gridEl.appendChild(strip('auxD','Delay',{pan:true,sm:'M',aux:'d'}));
@@ -4531,7 +4667,7 @@ const NT=(()=>{
       const n=(MIX_CH.find(c=>c[0]===d)||[,d])[1],g=mk('div','sgrp',stkEl);mk('span','',g).textContent=n;const row=mk('div','',g);
       mixStk(d).forEach(s=>row.appendChild(strip(d+'.'+s,s,{mini:true,def:100,title:'แตะเพื่อฟังเสียง '+s+' ของ'+n,onName:()=>{ac();NT.hit(mixInst(d),s,true)}})));
     });
-    FXP.strips();
+    FXP.strips();FXP.place();if(!document.getElementById('mixCard').hidden)mxUsed();
   }
   build();preBar(document.querySelector('#mixCard .auxq'),'mix','แบบทั้งชุด');
   document.getElementById('mixReset').onclick=()=>{MIX=mixInit();Object.assign(FEEL,FEEL_DEF);feelUI();mixApplyAll();fxSyncAll();build();FXP.redo();window.syncVolM&&syncVolM()};
@@ -4719,7 +4855,7 @@ function ask(text,yes='ตกลง'){return new Promise(done=>{
   d.addEventListener('keydown',e=>e.stopPropagation());d.onclose=()=>{d.remove();done(r)};document.body.appendChild(d);d.showModal();ok.focus()})}
 function withIns(id,fn){const sI=INS,sN=N;setIns(id);try{return fn()}finally{INS=sI;N=sN}}
 const BAND_IDS=['ranat','thum','gong','gyai','khim','jakhe','khlui','tr','khaek','taphon','that','ching','chap','krap'];
-const hasNotes=t=>/[ดรมฟซลทdrmfslt]|ติง|โจ๊ะ|จ๊ะ|ฉิ่ง|ฉับ|แช่/.test(String(t||'').replace(/\[[^\]]*\]/g,'').replace(CMD_RE,'').replace(/มือขวา|มือซ้าย|ขวา|ซ้าย/g,'').replace(/^[ \t]*(?:สาย)?(?:เอก|ทุ้ม|ลวด)(?=[ \t]*[:：|])/gm,''));
+const HNX=new RegExp('[ดรมฟซลทdrmfslt]|(?:^|[\\s|(+])(?:ต[\\u0E4D\\u0E3A]?|[ถพ])(?=$|[\\s|)+{])|'+STKX,'m'),hasNotes=t=>HNX.test(String(t||'').replace(/\[[^\]]*\]/g,'').replace(CMD_RE,'').replace(/มือขวา|มือซ้าย|ขวา|ซ้าย/g,'').replace(/^[ \t]*(?:สาย)?(?:เอก|ทุ้ม|ลวด)(?=[ \t]*[:：|])/gm,''));
 BAND.save=function(){try{localStorage.setItem('band.v1',JSON.stringify({parts:BAND.parts,on:BAND.on,play:BAND.play&&!BAND.solo,sc:BAND.sc,tn:BAND.tn||undefined,x:insCopies()}))}catch(e){}};
 BAND.sync=function(){BAND.parts[INS.id]=src.value};
 BAND.parts4play=function(){
@@ -4749,7 +4885,7 @@ BAND.parts4play=function(){
 }
 // เดี่ยว / รวมวง: ที่เดียวที่เปลี่ยนโหมด · BAND.solo = หน้าสกอร์กำลังเล่นทั้งวงชั่วคราว (โหมดจริงคือเดี่ยว)
 BAND.solo=0;
-BAND.mode=function(v,quiet){BAND.solo=0;BAND.play=!!v;keySync();if(v&&!isDrum(INS.id))BAND.on[INS.id]=true;BAND.save();bandRender();if(window.pickDraw)pickDraw();if(document.body.classList.contains('stage'))setTimeout(bandViewSync,30);if(typeof percSync==='function')setTimeout(percSync,40);if(run)liveRe();
+BAND.mode=function(v,quiet){BAND.solo=0;BAND.play=!!v;if(window.NTK)NTK.soon();keySync();if(v&&!isDrum(INS.id))BAND.on[INS.id]=true;BAND.save();bandRender();if(window.pickDraw)pickDraw();if(document.body.classList.contains('stage'))setTimeout(bandViewSync,30);if(typeof percSync==='function')setTimeout(percSync,40);if(run)liveRe();
  if(v&&!quiet&&window.appToast&&!BAND.parts4play().length)appToast('รวมวง: ยังไม่ได้เลือกเครื่องอื่น ติ๊กเลือกได้ที่เมนูรวมวง หรือปุ่มเลือกเครื่องในจอแสดงผล')};
 BAND.unsolo=function(){if(!BAND.solo)return;BAND.solo=0;BAND.play=false;bandRender()};
 function bmDraw(){const v=BAND.play&&!BAND.solo;document.querySelectorAll('.bmseg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.bm==='1')===v))}
@@ -4966,7 +5102,7 @@ function percSync(){
 {
   const nav=document.querySelector('nav.menu'),fold=document.getElementById('mnFold'),hide=document.getElementById('mnHide'),show=document.getElementById('mnShow');
   nav.querySelectorAll(':scope>button').forEach(b=>{if(!b.title){const l=b.querySelector('.mlab');if(l)b.title=l.textContent.trim()}});
-  const set=v=>{
+  const set=v=>{if(document.body.classList.contains('phn'))v='full';
     nav.classList.toggle('compact',v==='compact');nav.classList.toggle('hid',v==='hid');show.hidden=v!=='hid';
     fold.textContent=v==='compact'?'▾ ขยาย':'▴ ย่อ';fold.title=v==='compact'?'ขยายเมนู (แสดงชื่อเมนู)':'ย่อเมนู (เหลือแต่ไอคอน)';fold.setAttribute('aria-pressed',v==='compact');
     try{localStorage.setItem('menu.view',v)}catch(e){}
@@ -4974,8 +5110,8 @@ function percSync(){
   /* เมนูแนวตั้งทางซ้าย (ผู้ใช้ขอ 2026-12-22) · ใช้กับจอกว้างเท่านั้น จอแคบ/มือถือยังเป็นแถบด้านบน */
   /* จอแคบ + เมนูซ้าย: ช่องเลือกเครื่องดนตรีย้ายมาอยู่บนหน้า (แถบซ้ายแคบเกินไป) */
   {const sb=document.getElementById('mnSide'),ms=nav.querySelector('.msel'),mf=nav.querySelector('.mfold'),host=document.getElementById('mselHost'),mq=matchMedia('(max-width:899px)'),
-     place=()=>{const out=document.body.classList.contains('mside');if(out&&ms.parentNode!==host)host.appendChild(ms);else if(!out&&ms.parentNode!==nav)nav.insertBefore(ms,mf);host.hidden=!out},
-     ss=on=>{document.body.classList.toggle('mside',on);sb.textContent=on?'⇡ บน':'⇤ ซ้าย';sb.title=on?'ย้ายแถบเมนูกลับไปไว้ด้านบน (หรือลากแถบเมนูไปด้านบน)':'ย้ายแถบเมนูไปไว้ทางซ้าย (หรือลากแถบเมนูไปทางซ้าย)';sb.setAttribute('aria-pressed',on);place();try{localStorage.setItem('menu.side',on?'1':'0')}catch(e){}if(typeof kprev!=='undefined'&&kprev>=0)requestAnimationFrame(()=>karaTo(kprev))};
+     place=()=>{const out=document.body.classList.contains('mside')||document.body.classList.contains('phn');if(out&&ms.parentNode!==host)host.appendChild(ms);else if(!out&&ms.parentNode!==nav)nav.insertBefore(ms,mf);host.hidden=!out},
+     ss=on=>{if(document.body.classList.contains('phn'))on=false;document.body.classList.toggle('mside',on);sb.textContent=on?'⇡ บน':'⇤ ซ้าย';sb.title=on?'ย้ายแถบเมนูกลับไปไว้ด้านบน (หรือลากแถบเมนูไปด้านบน)':'ย้ายแถบเมนูไปไว้ทางซ้าย (หรือลากแถบเมนูไปทางซ้าย)';sb.setAttribute('aria-pressed',on);place();try{localStorage.setItem('menu.side',on?'1':'0')}catch(e){}if(typeof kprev!=='undefined'&&kprev>=0)requestAnimationFrame(()=>karaTo(kprev))};
    let on=false;try{on=localStorage.getItem('menu.side')==='1'}catch(e){}ss(on);sb.onclick=()=>ss(!document.body.classList.contains('mside'));mq.addEventListener('change',place);
    /* ลากแถบเมนูเพื่อย้ายตำแหน่ง (ผู้ใช้ขอ 2026-12-22): เมาส์ = คลิกค้างแล้วลาก · มือถือ = กดค้างครึ่งวินาทีแล้วลาก · ปล่อยในช่วงซ้ายของจอ = เมนูซ้าย ที่อื่น = เมนูด้านบน */
    let st=null,gh=null;const zone=x=>x<Math.min(innerWidth*.3,260)?'side':'top',
@@ -4986,7 +5122,7 @@ function percSync(){
    nav.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||skip(e.target))return;st={x:e.clientX,y:e.clientY,on:false}});
    addEventListener('pointermove',e=>{if(!st||st.touch)return;if(!st.on&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>12)begin(e.clientX);if(st.on){show(e.clientX);e.preventDefault()}});
    addEventListener('pointerup',e=>{if(st&&!st.touch)end(e.clientX)});
-   nav.addEventListener('touchstart',e=>{if(e.touches.length!==1||skip(e.target))return;const t=e.touches[0];st={x:t.clientX,y:t.clientY,on:false,touch:true,lx:t.clientX};st.tm=setTimeout(()=>{if(st&&!st.on)begin(st.lx)},480)},{passive:true});
+   nav.addEventListener('touchstart',e=>{if(e.touches.length!==1||skip(e.target)||document.body.classList.contains('phn'))return;const t=e.touches[0];st={x:t.clientX,y:t.clientY,on:false,touch:true,lx:t.clientX};st.tm=setTimeout(()=>{if(st&&!st.on)begin(st.lx)},480)},{passive:true});
    addEventListener('touchmove',e=>{if(!st||!st.touch)return;const t=e.touches[0];st.lx=t.clientX;if(st.on){e.preventDefault();show(t.clientX)}else if(Math.hypot(t.clientX-st.x,t.clientY-st.y)>10){clearTimeout(st.tm);st=null}},{passive:false});
    addEventListener('touchend',e=>{if(st&&st.touch){if(end(st.lx))e.preventDefault()}},{passive:false});
    addEventListener('touchcancel',()=>{if(st&&st.touch)end(st.lx)});
@@ -5103,7 +5239,7 @@ document.addEventListener('keydown',e=>{
 // 1) แตะลูกระนาด/ลูกฆ้องในภาพเพื่อเขียนโน้ต  2) ใส่เส้นห้องอัตโนมัติ (ห้องละ 4 ตัว)  3) ตารางห้องแบบโน้ตไทย
 // 4) อัดจากการตีจริงตามจังหวะฉิ่ง  5) แป้นตัวเลข 1–7 / ลูกศรขึ้นลงเปลี่ยนช่วงเสียง / คัดลอก-วาง-ซ้ำห้อง
 // ทุกช่องทางป้อนโน้ตผ่าน writeTok(): ถ้ากำลังอัด → เก็บเป็นการตี · ถ้าเปิดตาราง → ใส่ช่องที่เลือก · ไม่งั้นพิมพ์ลงช่องโน้ต
-const isNoteTok=t=>INS.kind==='drum'?new RegExp('^\\(?(?:'+STKX+')').test(t||''):/^[ดรมฟซลท]/.test(t||'');
+const isNoteTok=t=>INS.kind==='drum'?new RegExp('^\\(?(?:'+STKX+')').test(dIn(INS.id,t)):/^[ดรมฟซลท]/.test(t||'');
 // แป้นลัดของกลอง: 1 ติง 2 โจ๊ะ 3 ทั่ง 4 จ๊ะ 5 = - 6 = |
 function drumKey(e){
   if(INS.kind!=='drum'||!document.getElementById('neKeys').checked||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.isComposing)return false;
@@ -5111,14 +5247,14 @@ function drumKey(e){
   caret=src.selectionStart;writeTok(t);if(isNoteTok(t))tokPlay(t);e.preventDefault();e.stopImmediatePropagation();return true}
 let DPLUS=false;
 function tokIdx(t){
-  if(INS.kind==='drum'){const m=String(t||'').match(new RegExp(STKX));return m?stk(INS.id).indexOf(m[0]==='ทั่ม'?'ทั่ง':m[0]):-1}const m=String(t||'').match(/^([ดรมฟซลท])([ฺํ,'°]*)/);if(!m)return -1;const d=SOL.indexOf(m[1]),up=(m[2].match(/[ํ'°]/g)||[]).length,lo=(m[2].match(/[ฺ,]/g)||[]).length;return 3+d+7*(up-lo)-INS.lo}
+  if(INS.kind==='drum'){const m=dIn(INS.id,t).match(new RegExp(STKX));return m?stk(INS.id).indexOf(m[0]==='ทั่ม'?'ทั่ง':m[0]):-1}const m=String(t||'').match(/^([ดรมฟซลท])([ฺํ,'°]*)/);if(!m)return -1;const d=SOL.indexOf(m[1]),up=(m[2].match(/[ํ'°]/g)||[]).length,lo=(m[2].match(/[ฺ,]/g)||[]).length;return 3+d+7*(up-lo)-INS.lo}
 function tokPlay(t){const b=tokIdx(t);if(b>=0&&b<N){ac();tone(b)}}
 function shiftOct(t,dir){const m=String(t).match(/^([ดรมฟซลท])([ฺํ]*)(.*)$/);if(!m)return t;let o=(m[2].match(/ํ/g)||[]).length-(m[2].match(/ฺ/g)||[]).length;o=Math.max(-2,Math.min(2,o+dir));return m[1]+(o<0?'ฺ'.repeat(-o):'ํ'.repeat(o))+m[3]}
-function writeTok(t){
+function writeTok(t){if(INS.kind==='drum')t=dOut(INS.id,t);
   if(REC.on){if(isNoteTok(t))REC.add(t);return}
   if(DPLUS){DPLUS=false;if(INS.kind==='drum'&&isNoteTok(t)){
     if(GRID.on){const s=GRID.last,v=GRID.cell(s);if(s&&isNoteTok(v)){GRID.lines[s.l].bars[s.b][s.c]=v+'+'+t;GRID.commit();return}}
-    else{const p=pos0(),v=src.value,m=v.slice(0,p).match(/(ติง|โจ๊ะ|จ๊ะ|ทั่[มง])(\s*\|?\s*)$/);if(m){const n=v.slice(0,p-m[2].length)+'+'+t+m[2];setText(n+v.slice(p),n.length);return}}}}
+    else{const p=pos0(),v=src.value,m=v.slice(0,p).match(DSY[INS.id]?new RegExp('('+accN()+')(\\s*\\|?\\s*)$'):/(ติง|โจ๊ะ|จ๊ะ|ทั่[มง])(\s*\|?\s*)$/);if(m){const n=v.slice(0,p-m[2].length)+'+'+t+m[2];setText(n+v.slice(p),n.length);return}}}}
   if(GRID.put(t))return;
   const auto=wrAuto.checked&&t!=='|'&&!inGrp();
   if(auto){const p=pos0(),ls=src.value.lastIndexOf('\n',p-1)+1;if(!src.value.slice(ls,p).trim())insTok('|')}
@@ -5381,7 +5517,7 @@ const JKUI=(()=>{
   (async()=>{try{const K=await db('readonly',s=>s.getAllKeys()),V=await db('readonly',s=>s.getAll());for(let j=0;j<K.length;j++)try{jkAdd(K[j],await dec(V[j]))}catch(e){}}catch(e){}stat()})();
   // แป้น 1 2 3 = ดีดเข้า สายเอก ทุ้ม ลวด · กด Shift ค้าง = ดีดออก (เมื่อไม่ได้พิมพ์อยู่)
   document.addEventListener('keydown',e=>{const S=main(),m=/^(?:Digit|Numpad)([123])$/.exec(e.code);if(!S||!m||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;const t=e.target;if(t&&(t.isContentEditable||/^(TEXTAREA|SELECT|INPUT)$/.test(t.tagName)||(t.closest&&t.closest('#gridBox'))))return;if(typeof GRID!=='undefined'&&GRID.on)return;e.preventDefault();S.manual(3-m[1],e.shiftKey?'out':'in')});
-  const ro=()=>{const S=main();if(S&&S.root.isConnected&&!S.ptr.size&&(S.band!==document.body.classList.contains('bandview')||(!S.band&&S.low!==jkLow())))buildIns('jakhe');JKH3.layout()};window.addEventListener('resize',()=>requestAnimationFrame(ro));if(window.ResizeObserver){const o=new ResizeObserver(ro);o.observe($('svg'));o.observe($('insCard'))}
+  const ro=()=>{const S=main();if(S&&S.root.isConnected&&!S.ptr.size&&(S.band!==document.body.classList.contains('bandview')||(!S.band&&(S.low!==jkLow()||(S.main&&JKO.pad!==0&&!!S.tp!==jkTall())))))buildIns('jakhe');JKH3.layout()};window.addEventListener('resize',()=>requestAnimationFrame(ro));if(window.ResizeObserver){const o=new ResizeObserver(ro);o.observe($('svg'));o.observe($('insCard'))}
   new MutationObserver(()=>requestAnimationFrame(ro)).observe(document.body,{attributes:true,attributeFilter:['class']});
   src.addEventListener('input',()=>{clearTimeout(events.t);events.t=setTimeout(events,400)});
   return {sync:()=>{sync();if($('jkDtab').open)table();events()}};
@@ -5418,12 +5554,12 @@ window.JKUI_=JKUI;JKUI.sync();
 var SCO=(()=>{
   const $=id=>document.getElementById(id),card=$('scoreCard'),MEL=()=>BAND_IDS.filter(id=>!isDrum(id));
   const PN={tr:'โทนรำมะนา',thon:'โทน',ramana:'รำมะนา',khaek:'กลองแขก',taphon:'ตะโพน',that:'กลองทัด',ching:'ฉิ่ง',chap:'ฉาบ',krap:'กรับ'},PERC=Object.keys(PN);
-  const PW={ching:['ฉิ่ง','ฉับ'],chap:['ฉับ','แช่'],krap:['กรับ'],taphon:['เท่ง','เทิด','ถะ','ป๊ะ','ติง','ตืด','ตุ๊บ','พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง'],that:['ตุม','ต้อม'],tr:['ติง','โจ๊ะ','ทั่ง','จ๊ะ']};PW.thon=PW.ramana=PW.khaek=PW.tr;
+  const PW={ching:['ฉิ่ง','ฉับ'],chap:['ฉับ','แช่'],krap:['กรับ'],taphon:['เท่ง','เทิด','ถะ','ป๊ะ','ติง','ตืด','ตุ๊บ','พริง','เพริ่ง','เพริด','ผรึด','ปลั้ง'],that:['ตุ้ม','ต่อม'],tr:['ติง','โจ๊ะ','ทั่ง','จ๊ะ']};PW.thon=PW.ramana=PW.khaek=PW.tr;
   // อักษรย่อที่พิมพ์แทนชื่อเสียงได้
-  const SH={ching:{'บ':'ฉับ','ฉ':'ฉิ่ง'},chap:{'บ':'ฉับ','ช':'แช่','ฉ':'ฉับ'},krap:{'ก':'กรับ'},taphon:{'ท':'เท่ง','ถ':'ถะ','ป':'ป๊ะ','ต':'ติง','บ':'ตุ๊บ','พ':'พริง'},that:{'ต':'ตุม','อ':'ต้อม'},tr:{'ต':'ติง','โ':'โจ๊ะ','จ':'จ๊ะ','ท':'ทั่ง'}};SH.thon=SH.ramana=SH.khaek=SH.tr;
+  const SH={ching:{'บ':'ฉับ','ฉ':'ฉิ่ง'},chap:{'บ':'ฉับ','ช':'แช่','ฉ':'ฉับ'},krap:{'ก':'กรับ'},taphon:{'ท':'เท่ง','ถ':'ถะ','ป':'ป๊ะ','ต':'ติง','บ':'ตุ๊บ','พ':'เพริ่ง'},that:{'ต':'ตุ้ม','อ':'ต่อม'},tr:{'ต':'ติง','โ':'โจ๊ะ','จ':'จ๊ะ','ท':'ทั่ง'}};SH.thon=SH.ramana=SH.khaek=SH.tr;
   const nm=id=>PN[id]||insName(id),isP=id=>!!PN[id];
   const CT=/\[[^\]\n]*\]|\([^()|\n]*\)|[ดรมฟซลทdrmfslt][,'°˚\u030A\u0307\u0E4D⁰○◦\u0E3A\u0323]*(?:\{[^}\n]*\})?(?:~~|\^\^|==|[*~^!%>&@=x;])*|-|_|0/g;
-  const PT=/\([^()|\n]*\)|(?:ติง|โจ๊ะ|จ๊ะ|ทั่ม|ทั่ง|ฉิ่ง|ฉับ|แช่|กรับ|ตุม|ต้อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง)(?:\+(?:ติง|โจ๊ะ|จ๊ะ|ทั่ม|ทั่ง|ฉิ่ง|ฉับ|แช่|กรับ|ตุม|ต้อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง))*(?:\{[^}\n]*\})?|-|_|[ตโจทฉบชกอถปพ]/g,PW1=/ติง|โจ๊ะ|จ๊ะ|ทั่ม|ทั่ง|ฉิ่ง|ฉับ|แช่|กรับ|ตุม|ต้อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง/;
+  const PT=/\([^()|\n]*\)|(?:ติง|โจ๊ะ|จ๊ะ|ทั่ม|ทั่ง|ฉิ่ง|ฉับ|แช่|กรับ|ตุ้ม|ต่อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง)(?:\+(?:ติง|โจ๊ะ|จ๊ะ|ทั่ม|ทั่ง|ฉิ่ง|ฉับ|แช่|กรับ|ตุ้ม|ต่อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง))*(?:\{[^}\n]*\})?|-|_|[ตโจทฉบชกอถปพ]/g,PW1=/ติง|โจ๊ะ|จ๊ะ|ทั่ม|ทั่ง|ฉิ่ง|ฉับ|แช่|กรับ|ตุ้ม|ต่อม|เท่ง|เทิด|ถะ|ป๊ะ|ตืด|ตุ๊บ|พริง|เพริ่ง|เพริด|ผรึด|ปลั้ง/;
   const PTC=new RegExp('\\[[^\\]\\n]*\\]|'+PT.source,'g');
   const DASH='<i class="r">-</i>';
   let C={},pre={},post={},hand={},bars=0,sel=null,cur=null,hot=null,grp=0,rng=null,dirty=0,wT=0,plus=false,added=0,anchor=0,lastRow=null,picking=false,ptab='note',hush=false,curEls=[],SY=[],clip=null,E={},HD={},sig='',busy=false,U=[],R=[],onEls=[],only=false;
@@ -5433,7 +5569,7 @@ var SCO=(()=>{
   const isC=t=>t[0]==='[',slotsOf=(s,p)=>(String(s||'').match(p?PT:CT)||[]).filter(t=>!isC(t));
   // จัดข้อความ 1 ห้อง: เว้นวรรคทีละตัว เติมขีดให้ครบ 4 · smart = เติมแบบโน้ตไทย (1 ตัวตกจังหวะท้าย · 2 ตัวตกจังหวะ 2 และ 4)
   function norm(s,id,smart){
-    const p=isP(id);if(p)s=String(s||'').replace(/ทั่ม/g,'ทั่ง');let a=(String(s||'').match(p?PT:CT)||[]);
+    const p=isP(id);if(p)s=dIn(id,s).replace(/ทั่ม/g,'ทั่ง');let a=(String(s||'').match(p?PT:CT)||[]);
     if(p)a=a.map(t=>{if(t[0]==='('){const g=(t.slice(1,-1).match(PT)||[]).map(x=>x==='-'||x==='_'?'-':SH[id][x]||(PW1.test(x)?x:'')).filter(Boolean);return g.length?'('+g.join(' ')+')':''}return t==='-'||t==='_'?'-':SH[id][t]||(PW1.test(t)?t:'')}).filter(Boolean);
     else a=a.map(t=>t==='0'?'-':t).filter(t=>!/^\(\s*\)$/.test(t));
     const q=a.filter(t=>!isC(t)),n=q.length;if(!n)return a.join(' ');
@@ -5470,7 +5606,7 @@ var SCO=(()=>{
     return {h:3,a:A,o:A[0]}}
   function readPart(id,txt){
     if(INSDEF[id].kind==='jakhe')return read3(id,txt);
-    const t=brk(txt==null?textOf(id):txt),hs=INSDEF[id].kind==='gong'||/^\s*(มือขวา|มือซ้าย|ขวา\s*[:：]|ซ้าย\s*[:：])/m.test(t),mk=()=>({c:[],pre:{},post:{},id,tail:[]});
+    const t=brk(isP(id)?dIn(id,txt==null?textOf(id):txt):txt==null?textOf(id):txt),hs=INSDEF[id].kind==='gong'||/^\s*(มือขวา|มือซ้าย|ขวา\s*[:：]|ซ้าย\s*[:：])/m.test(t),mk=()=>({c:[],pre:{},post:{},id,tail:[]});
     if(!hs){const o=mk();t.split('\n').forEach(l=>toBars(tagged(o.tail)+l,o));if(o.c.length)add(o.post,o.c.length-1,o.tail);return {h:0,o}}
     const A={R:mk(),L:mk()};let ex='R',st=null,carry='';
     const even=()=>{const m=Math.max(A.R.c.length,A.L.c.length);['R','L'].forEach(h=>{while(A[h].c.length<m)A[h].c.push('')})};
@@ -5505,7 +5641,7 @@ var SCO=(()=>{
   // ----- เขียนกลับเป็นโน้ตของแต่ละเครื่อง (บรรทัดละ 4 ห้อง) -----
   function partText(id){
     const LN=4,row=(k,cm)=>{const out=[];for(let a=0;a<bars;a+=LN){const x=[];for(let b=a;b<Math.min(bars,a+LN);b++)x.push((cm?tagged(pre[b]):'')+(slotsOf(C[k][b],isP(id)).length?C[k][b]:'- - - -')+(cm&&post[b]||[]).map(c=>' ['+c+']').join(''));out.push('| '+x.join(' | ')+' |')}return out};
-    if(!hand[id])return row(id,1).join('\n');
+    if(!hand[id])return isP(id)?dOut(id,row(id,1).join('\n')):row(id,1).join('\n');
     if(hand[id]===3){const R3=[row(id+'.1',1),row(id+'.2'),row(id+'.3')];return R3[0].map((_,i)=>JK3.map((n,j)=>n+': '+R3[j][i]).join('\n')).join('\n')}
     const r=row(id+'.R',1),l=row(id+'.L');return r.map((x,i)=>'มือขวา: '+x+'\nมือซ้าย: '+l[i]).join('\n');
   }
@@ -5525,10 +5661,10 @@ var SCO=(()=>{
     const B=[],use4=rs=>{const pick=i=>rs.filter(r=>r.inst===i&&r.beats.length);let use=id==='tr'?[...pick('thon'),...pick('ramana')]:pick(id);if(!use.length&&id!=='taphon'&&id!=='that'&&id!=='chap'&&id!=='krap')use=id==='khaek'?[...pick('thon'),...pick('ramana')]:pick('khaek').length?pick('khaek'):pick('thon');return use},
       hits=(use,g)=>{const h=[];use.forEach(r=>(r.beats[g%r.beats.length]||[]).forEach(x=>{const y=x==='ทั่ม'?'ทั่ง':x;if(PW1.test(y)&&!h.includes(y))h.push(y)}));return h.join('+')||'-'};
     if(k==='set'){// ชุดหน้าทับเปลี่ยนตามคำสั่งชั้น
-      const U4={};[3,2,1,'l'].forEach(t=>U4[t]=use4(NT.slotRows(t)));let t=chapType.value,g=0;
+      const U4={};[3,2,1,'l'].forEach(t=>U4[t]=use4(NT.slotRows(t,id==='khaek')));let t=chapType.value,g=0;
       for(let b=0;b<bars;b++){(post[b-1]||[]).concat(pre[b]||[]).forEach(x=>{const m=parseCmd(x);if(m.t==='chan'){t=m.n;g=0}else if(m.t==='lukmod'){t='l';g=0}});for(let i=0;i<4;i++)B.push(hits(U4[t],g++))}}
     else if(id==='ching'||k==='x'){let ct=+chapType.value,q=0;for(let b=0;b<bars;b++){(post[b-1]||[]).concat(pre[b]||[]).forEach(x=>{const m=parseCmd(x);if(m.t==='chan'){ct=m.n;q=0}else if(m.t==='lukmod'&&NT.setOn()){ct=1;q=0}});for(let i=0;i<4;i++){const c=CH[ct];B.push(id==='krap'?(q===c.b?'กรับ':'-'):q===c.f?'ฉิ่ง':q===c.b?'ฉับ':'-');q=(q+1)%c.n}}}
-    else{const P=NT.pats().find(p=>p[0]===k);if(!P)return (C[id]||[]).slice();const rs=NT.rowsOf(P[2]),pick=i=>rs.filter(r=>r.inst===i&&r.beats.length);
+    else{const P=NT.pats(id==='khaek').find(p=>p[0]===k);if(!P)return (C[id]||[]).slice();const rs=NT.rowsOf(P[2]),pick=i=>rs.filter(r=>r.inst===i&&r.beats.length);
       let use=id==='tr'?[...pick('thon'),...pick('ramana')]:pick(id);
       if(!use.length&&id!=='taphon'&&id!=='that'&&id!=='chap'&&id!=='krap')use=id==='khaek'?pick('thon'):pick('khaek').length?pick('khaek'):pick('thon');if(!use.length)return (C[id]||[]).slice();
       for(let g=0;g<bars*4;g++){const h=[];use.forEach(r=>(r.beats[g%r.beats.length]||[]).forEach(x=>{const y=x==='ทั่ม'?'ทั่ง':x;if(PW1.test(y)&&!h.includes(y))h.push(y)}));B.push(h.join('+')||'-')}}
@@ -5540,7 +5676,7 @@ var SCO=(()=>{
   const accOf=t=>{const m=/\{([^}]*)\}/.exec(t||'');return m?accGet(m[1]):''},accHTML=a=>+a>0?'<sup style="position:absolute;top:-.1em;left:0;right:0;text-align:center;font-size:.52em;line-height:1;font-weight:700;color:'+(a>5?'#c2261c':a<5?'#3a68a8':'#6b6458')+'">'+a+'</sup>':a?'<sup style="position:absolute;top:-.1em;left:0;right:0;text-align:center;font-size:.5em;line-height:1;color:'+(a==='+'?'#c2261c">▼':'#4a78b8">▽')+'</sup>':'';
   function beatsIn(id,s,hd){
     const o=[[],[],[],[]];let q,t=0;
-    if(isP(id)){const a=slotsOf(s,1),w=a.length>4?4/a.length:1;a.forEach(x=>{const g=x[0]==='('?x.slice(1,-1).match(PT)||[]:[x];g.forEach((y,i)=>{const p=t+w*i/g.length+1e-9,b=Math.min(3,Math.floor(p)),ac=accOf(y);y=y.replace(/\{[^}]*\}/,'');o[b].push({s:y==='-'||y==='_'?[]:y.split('+'),sub:p-b,acc:ac,html:accHTML(ac)+(y==='-'?DASH:y.includes('+')?'<span style="font-size:.74em;line-height:1.25;white-space:normal;text-align:center">'+y.split('+').map(esc).join('+<br>')+'</span>':esc(y))})});t+=w});return o}
+    if(isP(id)){const a=slotsOf(s,1),w=a.length>4?4/a.length:1;a.forEach(x=>{const g=x[0]==='('?x.slice(1,-1).match(PT)||[]:[x];g.forEach((y,i)=>{const p=t+w*i/g.length+1e-9,b=Math.min(3,Math.floor(p)),ac=accOf(y);y=y.replace(/\{[^}]*\}/,'');o[b].push({s:y==='-'||y==='_'?[]:y.split('+'),sub:p-b,acc:ac,html:accHTML(ac)+(y==='-'?DASH:y.includes('+')?'<span style="font-size:.74em;line-height:1.25;white-space:normal;text-align:center">'+y.split('+').map(x=>esc(dOut(id,x))).join('+<br>')+'</span>':esc(dOut(id,y)))})});t+=w});return o}
     const f=FAST;FAST=true;try{q=withIns(id,()=>parse('| '+String(s||'').replace(/\[[^\]]*\]/g,m=>' '.repeat(m.length)).replace(/\{[^}]*\}/g,'')+' |'))}finally{FAST=f}
     const AC=[...String(s||'').replace(/\[[^\]]*\]/g,'').matchAll(/[ดรมฟซลทdrmfslt][,'°˚\u030A\u0307\u0E4D⁰○◦\u0E3A\u0323]*(\{[^}\n]*\})?/g)].map(m=>{const a=accOf(m[1]);return {a,tz:(m[1]||'').slice(1,-1),sb:m[1]?withIns(id,()=>sbAnn(m[1].slice(1,-1))):null}});let ai=0;
     q.forEach(x=>{if(x.bar)return;const b=Math.min(3,Math.floor(t+1e-9));o[b].push({note:x.i!=null,bad:x.bad,html:x.i!=null?(x.sb=(AC[ai]||{}).sb,x.tv=withIns(id,()=>tvAnn((AC[ai]||{}).tz,x.i)),x.lgs=/⌒/.test((AC[ai]||{}).tz),x.lge=/⌣/.test((AC[ai]||{}).tz),accHTML((AC[ai++]||{}).a))+withIns(id,()=>{if(hd&&hd[0]==='S'){if(!x.bad&&!jkK(+hd[1],x.i)){x.bad=true;x.ws=1;o[b][o[b].length-1].bad=true}}else if(hd)x.rh=hd;return chipHTML(x)}):x.t3h?'<i class="t3h"></i>':x.hold?'<i class="r">–</i>':DASH});t+=x.sl});return o;
@@ -5766,7 +5902,9 @@ var SCO=(()=>{
   function chars(s){for(const c of s){if(!cur)return;const p=isP(idOf(cur.k));
     if(c==='['){cmdDlg();return}
     if(c==='\n')row(1,true);else if(c===' ')put('-');else if(c==='|')barKey();else if(c==='('){if(!grp)paren()}else if(c===')'){if(grp)paren()}else if(c==='-')put('-');else if(c==='_')put(p?'-':'_');
-    else if(p){const id=idOf(cur.k);if(c==='+'){plus=true;continue}if(Date.now()-pendT<700&&pend[0]===c){pend=pend.slice(1);pendT=Date.now();continue}
+    else if(p){const id=idOf(cur.k);if(c==='+'){plus=true;continue}
+      // พิมพ์ ต แล้วตามด้วย ฺ หรือ ํ = เปลี่ยนเสียงที่เพิ่งใส่
+      if(DSY[id]&&'ฺ.,ํ°'.includes(c)){const q=hot||cur,x=getA(q.k,q.b),a=id==='that'?['ตุ้ม','ต่อม']:['ติง','ตุ๊บ'],to='ํ°'.includes(c)?a[0]:a[1],z=String(x[q.q]||'').replace(new RegExp('(?:'+a.join('|')+')(\\)?)$'),to+'$1');if(z!==x[q.q]&&x[q.q]){x[q.q]=z;setA(q.k,q.b,x);snd(lineOf(q.k),to);showCur()}pend='';continue}if(Date.now()-pendT<700&&pend[0]===c){pend=pend.slice(1);pendT=Date.now();continue}
       const w=/[1-9]/.test(c)?PW[id][c-1]:SH[id][c];if(w){put(w);pend=w.slice(1);pendT=Date.now()}}
     else if('ดรมฟซลท'.includes(c))put(c);
     else if(rowMode()&&ROWK['Key'+c.toUpperCase()])put(ROWK['Key'+c.toUpperCase()]);
@@ -5839,7 +5977,7 @@ var SCO=(()=>{
     if(cur&&!isBlk()&&rngCells().length){const t=copyTxt();clip={txt:t};toClip(t);if(cut)delRng();msg(cut?'ตัดแล้ว':'คัดลอกแล้ว');return}
     if(!isBlk())sel={a:sel.a,b:sel.b,ks:[cur?cur.k:lastRow]};showSelB();flush();toClip(copyBlk());said(cut?'cut':'copy');if(cut)clearBlk()}
   function doPaste(ins){if(!clip)return msg('ยังไม่ได้คัดลอก: เลือกห้องแล้วกด ⧉ คัดลอก ก่อน');flush();if(clip.rows)pasteBlk(ins);else if(cur)pasteText(clip.txt);else msg('แตะตำแหน่งที่จะวางก่อน')}
-  const norm0=(t,l)=>(String(t).match(l.p?PT:CT)||[]).map(x=>l.p?(x==='-'||x==='_'?'-':SH[l.id][x]||x):x==='0'?'-':x).join(' ');
+  const norm0=(t,l)=>((l.p?dIn(l.id,t):String(t)).match(l.p?PT:CT)||[]).map(x=>l.p?(x==='-'||x==='_'?'-':SH[l.id][x]||x):x==='0'?'-':x).join(' ');
   const techs=l=>l.p?[]:TECH[INSDEF[l.id].kind]||TECH.ranat;
   function pad(l){
     keySync();const P=$('scPad');P.hidden=false;if(window.KP)KP.name(0,INSDEF[l.id].name,l.p);const b0=cur.b,kind=[l.p?l.id:'m.'+INSDEF[l.id].kind,JSON.stringify([b0,pre[b0],mids(b0),post[b0]].slice((pre[b0]||post[b0]||mids(b0).length)?0:1)),picking,wtOn].join('|'),ns=P.querySelector('.ns');if(P.dataset.k===kind){if(ns)ns.value=$('neSlot').value;return}
@@ -5860,7 +5998,7 @@ var SCO=(()=>{
       B('ล้างน้ำหนักทั้งแถว',()=>{const k=cur.k;undoPush();let c=0;for(let b=0;b<bars;b++)toks(k,b).forEach((t,q)=>{if(/\{/.test(t)&&/\{[^}]*\}/g[Symbol.match](t).some(x=>accGet(x.slice(1,-1)))){wtSet(k,b,q,0);c++}});showCur();focusKI();msg(c?'คืนเป็นอัตโนมัติ '+c+' ตัวแล้ว (กด ↶ เรียกคืนได้)':'แถวนี้ยังไม่ได้เขียนน้ำหนักเอง')},'w','คืนน้ำหนักทุกโน้ตของแถวนี้เป็นอัตโนมัติ');
       P.querySelectorAll('.scl>div').forEach(d=>d.onscroll());card.style.setProperty('--pdh',P.offsetHeight+'px');showLoop();wtDraw();return}
     row1('note','โน้ต');
-    if(l.p)PW[l.id].forEach((w,i)=>B(w,()=>put(w),'w',w,'แป้น '+(i+1)));
+    if(l.p)PW[l.id].forEach((w,i)=>B(dLab(l.id,w),()=>put(w),'w',w,'แป้น '+(i+1)));
     /* ปุ่มโน้ตครบ 3 ช่วงเสียง (ผู้ใช้ขอ 2026-12-22): แถวบน = เสียงสูง แถวกลาง = เสียงกลาง แถวล่าง = เสียงต่ำ กดครั้งเดียวได้โน้ตที่ต้องการ */
     else{const G=document.createElement('div'),keep=box;G.className='ngrid';box.appendChild(G);
       [['ํ','สูง'],['','กลาง'],['ฺ','ต่ำ'],['ฺฺ','ต่ำมาก']].forEach(([m,t])=>{const r=document.createElement('div');r.className='nrow n-'+(m?t==='สูง'?'hi':'lo':'mid');const lb=document.createElement('i');lb.textContent=t;r.appendChild(lb);G.appendChild(r);box=r;
@@ -6047,7 +6185,7 @@ var SCO=(()=>{
   const has=w=>pRows().some(id=>w==='ching'?id==='ching':id!=='ching'&&id!=='krap');// มีแถวนี้ในสกอร์ = ใช้ตามที่เขียน แทนฉิ่ง/หน้าทับอัตโนมัติของเมนู
   function beat(gb,at,bt){
     const b=Math.floor(gb/4),q=gb%4;
-    pRows().forEach(id=>{if(!sc().mut[id]&&(id!==INS.id||only))pcell(id,b)[q].forEach(x=>x.s.forEach(w=>{const hw=humBeat(id,gb,x.sub,bt,gb,HUM.q,x.acc,w);TS(()=>humRun(hw,()=>{if(id==='ching')chapSnd(w==='ฉิ่ง');else drumHit(id,w)}),at+x.sub*bt+(hw?hw.dt:0))}))});
+    pRows().forEach(id=>{if(!sc().mut[id]&&(id!==INS.id||(only&&!NT.kp.on())))pcell(id,b)[q].forEach(x=>x.s.forEach(w=>{const hw=humBeat(id,gb,x.sub,bt,gb,HUM.q,x.acc,w);TS(()=>humRun(hw,()=>{if(id==='ching')chapSnd(w==='ฉิ่ง');else drumHit(id,w)}),at+x.sub*bt+(hw?hw.dt:0))}))});
     if(act()&&!card.hidden)T(()=>mark(b,q),at)}
   function clearM(){onEls.forEach(x=>x.classList.remove('on'));onEls=[]}
   function mark(b,q){clearM();if(!q)posT(b);let f=null;const SW=$('scWrap');for(const k in E){const td=E[k][b],s=td&&td.querySelectorAll('.scc>span.b')[q];if(td&&!f)f=td;if(s){s.classList.add('on');onEls.push(s)}}
@@ -6061,7 +6199,7 @@ var SCO=(()=>{
   const LAT={d:'ด',r:'ร',m:'ม',f:'ฟ',s:'ซ',l:'ล',t:'ท'};
   const pTok=(t,p)=>{if(t==='-'||t==='_')return '-';if(t[0]==='(')return (t.slice(1,-1).match(p?PT:CT)||[]).filter(x=>!isC(x)).map(x=>pTok(x,p)).join('');
     t=t.replace(/\{[^}]*\}/g,'');if(p)return t;const m=t.match(/^(.)([,'°˚\u030A\u0307\u0E4D⁰○◦\u0E3A\u0323]*)/),lo=(m[2].match(/[,\u0E3A\u0323]/g)||[]).length,hi=m[2].length-lo;return (LAT[m[1]]||m[1])+(lo>1?'\uE000':lo?'\u0E3A':'')+(hi?'\u0E4D':'')};
-  const pCell=(l,b)=>{const a=slotsOf((C[l.key]||[])[b],l.p);return a.length?a.map(t=>pTok(t,l.p)).join(' '):'- - - -'},pW=s=>s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\uE000]/g,'').length;
+  const pCell=(l,b)=>{const a=slotsOf((C[l.key]||[])[b],l.p);return a.length?dOut(l.id,a.map(t=>pTok(t,l.p)).join(' ')):'- - - -'},pW=s=>s.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\uE000]/g,'').length;
   const NTC={3:'สามชั้น',2:'สองชั้น',1:'ชั้นเดียว'};
   const cmdAll=()=>{const o=[];for(let b=0;b<bars;b++)o.push(...(pre[b]||[]),...mids(b),...(post[b]||[]));return o.map(parseCmd)};
   function ntAuto(){// ชื่อหน้าทับที่เพลงนี้ใช้อยู่จริง (เปิดเล่นหน้าทับ หรือมีแถวกลองที่เติมจากหน้าทับ)
@@ -6228,7 +6366,7 @@ var SBP=(()=>{
   B('x',()=>writeTok('|'),'','ขีดเส้นห้อง').textContent='| ห้อง';B('↵',newLine,'','ขึ้นบรรทัดใหม่','Enter');B('⧉| แผงลอย',()=>KP.set(true),'kpx','เปลี่ยนเป็นแผงลอย 4 หมวด ลากย้ายได้');
   if(U){sep('sp');B(SYM?'Aa':'♪',()=>{U.setSym(!SYM);nePadDraw();info.textContent=!SYM?'ปุ่มเทคนิคและคำสั่งแสดงเป็นสัญลักษณ์ · ชี้ค้างจะบอกชื่อ':'ปุ่มเทคนิคและคำสั่งแสดงชื่อเต็ม'},'',SYM?'แสดงชื่อเต็มของปุ่มเทคนิคและคำสั่ง':'แสดงปุ่มเทคนิคและคำสั่งเป็นสัญลักษณ์')}
   row1('note','โน้ต');
-  if(drum){stk(INS.id).forEach((s,i)=>B(s,()=>{writeTok(s);ac();tone(i)},'w','เขียน '+s,'แป้น '+(i+1)));if(isSkin(INS.id)||INS.id==='that'||INS.id==='taphon')B('+พร้อมกัน',()=>{DPLUS=true;info.textContent='กดเสียงถัดไป จะตีพร้อมกับเสียงก่อนหน้า'},'w','ตีเสียงถัดไปพร้อมกับเสียงก่อนหน้า')}
+  if(drum){stk(INS.id).forEach((s,i)=>B(dLab(INS.id,s),()=>{writeTok(s);ac();tone(i)},'w','เขียน '+s,'แป้น '+(i+1)));if(isSkin(INS.id)||INS.id==='that'||INS.id==='taphon')B('+พร้อมกัน',()=>{DPLUS=true;info.textContent='กดเสียงถัดไป จะตีพร้อมกับเสียงก่อนหน้า'},'w','ตีเสียงถัดไปพร้อมกับเสียงก่อนหน้า')}
   else{const G=document.createElement('div'),keep=box;G.className='ngrid';box.appendChild(G);
     [['ํ','สูง'],['','กลาง'],['ฺ','ต่ำ'],['ฺฺ','ต่ำมาก']].forEach(([m,t])=>{const r=document.createElement('div');r.className='nrow n-'+(m?t==='สูง'?'hi':'lo':'mid');const lb=document.createElement('i');lb.textContent=t;r.appendChild(lb);G.appendChild(r);box=r;
       SOL.forEach((n,d)=>{if(m==='ฺฺ'&&'ดรมฟ'.includes(n)){const s=B(n,()=>{},'nsp');s.disabled=true;s.setAttribute('aria-hidden','true');return}B(n+m,()=>{writeTok(n+m);ac();const b2=3+d+(m==='ํ'?7:-7*m.length)-INS.lo;if(b2>=0&&b2<N)tone(b2)},'',(m?'เสียง'+t+' ':'')+n).dataset.k=KRL[n+m]})});box=keep}
@@ -6509,7 +6647,7 @@ If the images hold no Thai letter notation (for example Western staff notation),
  // ⛶ เต็มจอสกอร์: อยู่บนแถบเล่น แถบย่อ และแป้นโน้ตของสกอร์ (แป้นโน้ตเปิด = แถบเล่นซ่อน)
  $('fpF').onclick=mf.onclick=()=>$('scFS').click();
  function padFS(){const p=document.querySelector('#scoreCard .scpad .g-play>div');if(!p)return;let b=$('fpF3');if(!b||!p.contains(b)){if(b)b.remove();b=mk('fpF3','⛶','เต็มจอหน้าสกอร์',p);b.onmousedown=e=>e.preventDefault();b.onclick=()=>$('scFS').click()}const on=B.classList.contains('scFS');if(b.dataset.on!==on+''){b.dataset.on=on;b.textContent=on?'✕':'⛶';b.title=on?'ออกจากเต็มจอ':'เต็มจอหน้าสกอร์';b.setAttribute('aria-label',b.title)}}
- let whole=true,pos=null;try{pos=JSON.parse(localStorage.getItem('fp.pos2')||'null')}catch(e){}
+ let whole=true,pos=null;try{if(!B.classList.contains('phn'))pos=JSON.parse(localStorage.getItem('fp.pos2')||'null')}catch(e){}
  const save=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},inSc=()=>!$('scoreCard').hidden&&!B.classList.contains('stage');
  window.fpAct=id=>{const s=inSc()&&whole&&SC[id];if(inSc()&&!whole&&id==='play'&&$('bandOn').checked)$('bandOn').click();$(s||id).click()};
  // คลิกจริงบนแถบ ขณะเปิดหน้าสกอร์ = สั่งปุ่มของสกอร์แทน
@@ -6522,7 +6660,7 @@ If the images hold no Thai letter notation (for example Western staff notation),
   st.setProperty('--fpx',X+'px');st.setProperty('--fpy',Y+'px');st.setProperty('--fph',Math.min(r.height,130)+'px')}
  const ro=new ResizeObserver(place);[C,M,main].forEach(e=>ro.observe(e));addEventListener('resize',place);
  const mini=on=>{B.classList.toggle('fpc',on);off();save('fp.mini',on?'1':'0');place()};
- let m0=false;try{m0=localStorage.getItem('fp.mini')==='1'}catch(e){}B.classList.toggle('fpc',m0);
+ let m0=false;try{m0=!B.classList.contains('phn')&&localStorage.getItem('fp.mini')==='1'}catch(e){}B.classList.toggle('fpc',m0);
  $('pmBtn').addEventListener('click',place);
  x.onclick=()=>{mini(true);mo.focus({preventScroll:true})};mo.onclick=()=>{mini(false);if(!pos)C.scrollIntoView({block:'center'});x.focus({preventScroll:true})};mp.onclick=()=>fpAct(run?'stop':'play');
  all.onclick=()=>{whole=!whole;if(run)$('stop').click();sync()};
@@ -6539,8 +6677,9 @@ If the images hold no Thai letter notation (for example Western staff notation),
   const side=innerWidth>=900&&B.classList.contains('mside')&&!host.hidden&&!!host.querySelector('.msel');
   if(side!==(bs.parentNode===host)){if(side)host.prepend(bs);else hd.appendChild(bs);host.classList.toggle('withsave',side)}
   B.classList.toggle('solo',![...document.querySelectorAll('main>.card')].some(e=>e!==card&&e!==pc&&!e.classList.contains('fw')&&!e.classList.contains('scf')&&e.offsetHeight));
-  let v='';
-  const kl=B.classList.contains('klp');if((innerWidth>=700||kl)&&innerHeight>=(kl?480:520)&&!B.classList.contains('stage')&&sv.parentNode===card){
+  let v='';const ph=B.classList.contains('phn');if(ph&&B.classList.contains('ppg'))return;
+  if(ph&&!B.classList.contains('stage')&&sv.parentNode===card){const k=[...card.children].filter(e=>e!==sv&&e.offsetHeight&&!/fixed|absolute/.test(getComputedStyle(e).position)).reduce((a,e)=>a+e.offsetHeight+(parseFloat(getComputedStyle(e).marginTop)||0)+(parseFloat(getComputedStyle(e).marginBottom)||0),0),c=getComputedStyle(card),t=card.getBoundingClientRect().top+scrollY,bot=parseFloat(getComputedStyle($('phB')).height)||0,a=Math.floor(innerHeight-t-bot-7);B.style.setProperty('--phA',a+'px');v=Math.max(120,Math.floor(a-k-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)-4))+'px';const vb=(sv.getAttribute('viewBox')||'').split(' ');if(vb[3]>0)B.style.setProperty('--phR',vb[2]/vb[3])}
+  const kl=B.classList.contains('klp');if(!ph&&(innerWidth>=700||kl)&&innerHeight>=(kl?480:520)&&!B.classList.contains('stage')&&sv.parentNode===card){
    const dock=B.classList.contains('fpd')&&!B.classList.contains('fpc'),r=sv.getBoundingClientRect(),end=(dock?pc:card).getBoundingClientRect().bottom,ib=$('infoBox');
    v=Math.max(kl?140:190,Math.floor(innerHeight-(end+scrollY-r.height-(ib&&!ib.hidden?ib.offsetHeight:0))-10))+'px'}
   if(v===last)return;last=v;B.classList.toggle('fith',!!v);if(v)B.style.setProperty('--fitH',v);else B.style.removeProperty('--fitH');dispatchEvent(new Event('resize'))}
@@ -6765,7 +6904,7 @@ const vis=()=>W.find(o=>o.w.offsetWidth&&o.w.offsetHeight&&getComputedStyle(o.w)
 let act='sc';const both=()=>{const n=!$('noteEdit').hidden&&!!$('noteEdit').offsetHeight&&!$('noteEdit').closest('#scoreCard'),s=!$('scoreCard').hidden,u=n&&s?act:s?'sc':'ne';W[0].w.classList.toggle('oth',u!=='sc');W[1].w.classList.toggle('oth',u!=='ne')},use=k=>{if(act!==k){act=k;both();place()}};
 ['pointerdown','focusin'].forEach(t=>document.addEventListener(t,e=>{const c=e.target.closest&&e.target;if(!c)return;if(c.closest('#scoreCard'))use(c.closest('#noteEdit')?'ne':'sc');else if(c.closest('#noteEdit'))use('ne')},true));
 function place(){if(!KP.fl)return;both();const o=vis();if(!o)return;const w=o.w.offsetWidth,h=o.w.offsetHeight,vw=document.documentElement.clientWidth,vh=innerHeight,p=pos||[vw-w-14,vw<700?vh-h-70:Math.max(90,vh-h-90)],x=Math.max(4,Math.min(vw-w-4,p[0])),y=Math.max(4,Math.min(vh-Math.min(h,60)-4,p[1])),yy=Math.min(y,Math.max(4,vh-h-4));
-  B.style.setProperty('--kpx',x+'px');B.style.setProperty('--kpy',yy+'px');B.style.setProperty('--kpb',(w>vw*.6&&yy>vh*.35?Math.round(vh-yy):0)+'px')}
+  B.style.setProperty('--kpx',x+'px');B.style.setProperty('--kpy',yy+'px');if(B.classList.contains('phn')){B.style.setProperty('--kpb',h+'px');return}B.style.setProperty('--kpb',(w>vw*.6&&yy>vh*.35?Math.round(vh-yy):0)+'px')}
 function show(){W.forEach(o=>{o.w.dataset.t=tab;o.w.classList.toggle('mn',mn);o.m.textContent=mn?'▢':'–';o.m.title=mn?'ขยายแผง':'ย่อแผง';o.m.setAttribute('aria-label',o.m.title);o.g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===tab))});place()}
 window.KP={fl:false,name(i,n,dr){const o=W[i];if(!o)return;o.t.textContent='⠿ '+n;o.w.setAttribute('aria-label','แผงโน้ตของ'+n);o.t.title='กำลังเขียน'+n+' · ลากเพื่อย้ายแผง';const b=o.g.children[1];b.innerHTML='<i>2</i>'+(dr?'น้ำหนัก':'เทคนิค');b.title=(dr?'น้ำหนักของ':'เทคนิคของ')+n},set(f){this.fl=f;B.classList.toggle('kpf',f);sv('kp.fl',f?'1':'0');$('scPad').dataset.k='';nePadDraw();if(!$('scoreCard').hidden&&!$('scPad').hidden)SCO.wake();show();setTimeout(place,0)}};
 mk($('scPad'),'scUndo','scRedo',()=>SCO.closePad());mk($('nePad'),'undo','redo');
@@ -6780,7 +6919,7 @@ $('mScore').addEventListener('click',()=>setTimeout(()=>{if(!$('scoreCard').hidd
 // จอแคบ: เลื่อนให้บรรทัดที่กำลังเขียน (จะเข้ = ครบ 3 บรรทัด) อยู่เหนือแผงโน้ตลอย
 window.padClear=(el,top)=>{if(innerWidth>700){document.getElementById("scoreCard").style.paddingBottom="";return}const K=[...document.querySelectorAll(".kp")].find(e=>e.offsetHeight),fs=document.body.classList.contains("scFS"),C=document.getElementById("scoreCard");if(!K||!K.offsetHeight||getComputedStyle(K).position!=="fixed"){C.style.paddingBottom="";return}const k=K.getBoundingClientRect();if(k.top<200)return;if(fs)C.style.paddingBottom=(innerHeight-k.top+20)+"px";const d=el.getBoundingClientRect().bottom+10-k.top;if(d>0)(fs?C:window).scrollBy(0,d)};
 src.addEventListener("focus",()=>setTimeout(()=>{if(document.activeElement===src&&src.offsetHeight<220)padClear(src)},60));
-{let busy3=0;const has=t=>/[-_ดรมฟซลท]/.test(t),cv=()=>{if(INS.kind==='jakhe'&&document.activeElement!==src&&!busy3&&!GRID.on&&!jkIs3(src.value)&&has(src.value)){const v=jkTo3(src.value);if(v!==src.value){src.value=v;caret=null}}};
+{let busy3=0;const has=t=>/[-_ดรมฟซลท]/.test(t),cv=()=>{if(INS.kind==='jakhe'&&document.activeElement!==src&&!busy3&&!GRID.on&&!jkIs3(src.value)&&has(src.value)){const v=jkTo3(src.value);if(v!==src.value){src.value=v;caret=null}}else if(DSY[INS.id]&&document.activeElement!==src&&!busy3&&!GRID.on&&!RE0()){const v=dOut(INS.id,src.value);if(v!==src.value){src.value=v;caret=null}}},RE0=()=>typeof REC!=='undefined'&&REC.on;
 const _st=setText;setText=function(v,c){busy3++;try{return _st(v,c)}finally{busy3--}};
 const _d=drawStrip;drawStrip=function(){cv();return _d.apply(this,arguments)};
 if(window.KBD){const _u=KBD.R.use;KBD.R.use=function(r){_u.call(this,r);if(INS.kind==='jakhe'){const L=src.value.split('\n');if(jkIs3(src.value)){let v='',buf=[];const fl=()=>{if(buf.length)v+=jkTo3(buf.join('\n'))+'\n';buf=[]};L.forEach(l=>{if(JKRX.test(l)||!l.trim()){fl();if(l.trim())v+=l+'\n'}else buf.push(l)});fl();setText(v,v.length)}else cv()}}}
@@ -7338,24 +7477,29 @@ body:not(.mside) .menu:not(.compact)>button{flex-direction:row;gap:7px;min-heigh
 .brand .bsave{flex:0 0 auto;order:1}.brand .prof{order:2}}
 @media (min-width:1200px){body:not(.mside) .menu:not(.compact){margin-bottom:8px}body:not(.mside) .menu:not(.compact) .mfold{top:auto;bottom:5px;right:8px;border:0;background:none;padding:0}body:not(.mside) .menu:not(.compact) .mfold button{border-radius:7px}}
 body:not(.stage) #insCard{display:flex;flex-direction:column}body:not(.stage) #insCard>*{flex-shrink:0}
-body:not(.stage) #insCard>.kara{order:-4;margin:0}body:not(.stage) #insCard>.kbar{order:-3;margin:4px 0}body:not(.stage) #insCard>#infoBox{order:-2}
+body:not(.stage) #insCard>.kara{order:-4;margin:0}body:not(.stage) #insCard>.kbar{order:50;margin:6px 0 0;justify-content:center}body:not(.stage) #insCard>#infoBox{order:49}body.rnlo:not(.stage) #insCard>.kbar{margin:4px 0 6px}
+/* แถบปุ่มของโน้ตอยู่ล่าง (ผู้ใช้ขอ 2026-12-26): จอกว้างอยู่ซ้ายของแถบเล่น จอเล็กอยู่ใต้เครื่องดนตรี */
+#playCard:has(>.kbar){position:relative}#playCard>.kbar{position:absolute;left:12px;top:50%;transform:translateY(-50%);margin:0;flex-wrap:nowrap;z-index:2}body.stage #playCard>.kbar{display:none}#playCard>.kbar #klTog{margin-left:4px}#playCard>.kbar #kLoopClear{font-size:0;white-space:nowrap}#playCard>.kbar #kLoopClear::before{content:"✕ วน";font-size:.8rem}
 /* จอแสดงผล: แถบโน้ตห่างจากขอบบน */
 body.stage #insCard{padding-top:max(clamp(18px,4.6dvh,46px),env(safe-area-inset-top,0px))!important}
 @media (orientation:landscape) and (max-height:500px){body.stage #insCard{padding-top:max(10px,env(safe-area-inset-top,0px))!important}}
-#sgKaraL{display:flex;align-items:center;gap:5px;color:var(--champ);font-size:.86rem;white-space:nowrap}#sgKara{flex:1;min-width:0;max-width:130px;padding:6px 8px;border-radius:999px;font-size:.88rem}
+#kNt[hidden]{display:none}#kNt[aria-pressed=true]{background:var(--chalkY);color:#1c2b22;border-color:transparent}#sgKaraL{display:flex;align-items:center;gap:5px;color:var(--champ);font-size:.86rem;white-space:nowrap}#sgKara{flex:1;min-width:0;max-width:130px;padding:6px 8px;border-radius:999px;font-size:.88rem}
 @media (max-width:700px) and (orientation:portrait){#sgKaraL{font-size:0;gap:0}#sgKara{max-width:96px;padding:5px;font-size:.7rem}body.stage #stageBar{flex-wrap:wrap!important;justify-content:center;left:6px;right:6px;border-radius:18px}}
 body.klp:not(.stage) #klTog{position:static;margin-left:auto}#insCard>.kbar{align-items:center}
 </style>
 <script>
-{const k=document.getElementById('klTog'),b=document.querySelector('#insCard .kbar');if(k&&b)b.append(k)}
+{const k=document.getElementById('klTog'),b=document.querySelector('#insCard .kbar');if(k&&b)b.append(k);
+ const I=document.getElementById('insCard'),Q=document.getElementById('playCard'),B=document.body,put=()=>{const t=B.classList.contains('fpd')&&!B.classList.contains('stage')&&Q.clientWidth>=1080?Q:I;if(b.parentNode!==t)t===Q?Q.append(b):document.getElementById('infoBox').before(b)};
+ put();new MutationObserver(put).observe(B,{attributes:true,attributeFilter:['class']});new ResizeObserver(()=>requestAnimationFrame(put)).observe(Q)}
 /* จอแสดงผล: เลือกเครื่องที่จะให้แสดงโน้ตในแถบคาราโอเกะ (จังหวะของทุกเครื่องตรงกัน จึงเปลี่ยนเฉพาะตัวโน้ต) */
 {const s=document.getElementById('sgKara'),B=document.body;let id='',busy=0;
- const txt=k=>k===INS.id?'':isDrum(k)?(hasNotes(BAND.parts[k])?BAND.parts[k]:''):BAND.own(k)?BAND.parts[k]:'',on=()=>B.classList.contains('stage')&&id&&id!==INS.id&&txt(id),
-  list=()=>{const L=BAND_IDS.filter(k=>txt(k)),key=INS.id+L;if(id&&!L.includes(id))id='';if(s.dataset.k!==key){s.dataset.k=key;s.innerHTML='';[['',INSDEF[INS.id].name],...L.map(k=>[k,INSDEF[k].name])].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)})}s.value=id},
+ const ownD=k=>BAND.sc&&BAND.sc.rows.includes(k)||BAND.parts4play().some(x=>x[0]===k),txt=(k,q)=>k===INS.id?'':isDrum(k)?(!ownD(k)&&NT.kp.has(k)?(q?'1':NT.kp.text(k)):hasNotes(BAND.parts[k])?BAND.parts[k]:''):BAND.own(k)?BAND.parts[k]:'',on=()=>B.classList.contains('stage')&&id&&id!==INS.id&&txt(id),
+  list=()=>{const L=BAND_IDS.filter(k=>txt(k,1)),key=INS.id+L;if(id&&!L.includes(id))id='';if(s.dataset.k!==key){s.dataset.k=key;s.innerHTML='';[['',INSDEF[INS.id].name],...L.map(k=>[k,INSDEF[k].name])].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)})}s.value=id},
   _r=renderKara;
  renderKara=function(){if(!on()){_r();return}const m=model,L=loopSel,x=txt(id),o=document.getElementById('ordInfo'),t=o&&o.textContent;busy=1;
   try{withIns(id,()=>{model=buildModel(x);_r()})}finally{model=m;loopSel=L;busy=0;if(o)o.textContent=t}showSel();if(!document.getElementById('bandCard').hidden)bandRender()};
  const again=()=>{const g=run&&playPos?playPos.gb:paused?paused.gb:0;renderKara();kSeek(g);karaTo(g)};
+ let sk='';window.sgKaraRe=()=>{if(!B.classList.contains('stage'))return;list();if(!id||!isDrum(id))return;const t=txt(id);if(t!==sk){sk=t;again()}};
  s.onchange=()=>{qAhead();id=s.value;again();s.blur()};
  let st=false;new MutationObserver(()=>{const n=B.classList.contains('stage');if(n===st)return;st=n;if(n)list();if(id)again()}).observe(B,{attributes:true,attributeFilter:['class']});
  ['pointerdown','focus'].forEach(e=>s.addEventListener(e,list));const _b=bandRender;bandRender=function(){_b();if(!busy&&st)list()}}
@@ -7371,5 +7515,109 @@ body.rnlo #svg.wfade{-webkit-mask-image:linear-gradient(#000 97%,transparent)!im
 </style>
 <script>
 document.querySelectorAll('.tnSel').forEach(s=>{s.onchange=()=>{BAND.setTn(s.value);s.blur()}});BAND.tnDraw();
+</script>
+<style>
+/* ===== หน้าจอมือถือ (ผู้ใช้ขอ 2026-12-27) · เฉพาะ body.phn · คอมไม่เปลี่ยน =====
+   แถบเมนูล่างสุด + แถบเล่นเหนือเมนู อยู่กับที่ · เมนูแต่ละอันเปิดเป็นหน้าเต็ม · แผงโน้ตชิดล่างเต็มความกว้าง · แนวนอน: เมนูเป็นแถบซ้าย */
+#phB,#mHome,#mMore,#phSet{display:none}
+body.phn{--nb:calc(54px + env(safe-area-inset-bottom,0px));--nl:0px;--pb:48px}
+body.phn #phB{display:block;position:fixed;bottom:0;width:0;height:calc(var(--nb) + var(--pb));visibility:hidden;pointer-events:none}
+body.phn #deco>*{display:none!important}
+body.phn:not(.stage):not(.scFS):not(.neFS) main{padding:4px 6px calc(var(--nb) + var(--pb) + 6px)!important}
+body.phn header.brand{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;min-height:0;margin:0 0 4px;padding:2px 4px}
+body.phn .brand .logo{width:32px;height:32px;flex:0 0 32px}body.phn .brand .logo svg{width:100%;height:100%}
+body.phn .brand .btxt{flex:1 1 auto;min-width:0}body.phn .brand h1{font-size:1.02rem;line-height:1.2;margin:0;white-space:nowrap}body.phn .brand .bsub{display:block;font-size:.54rem;letter-spacing:.03em;margin:0;white-space:nowrap}
+body.phn .brand .bsave{order:1;display:flex;flex:0 0 auto;gap:4px;margin:0;width:auto}body.phn .brand .bsave button{width:38px;min-width:38px;height:38px;min-height:38px;padding:0;margin:0;display:flex;align-items:center;justify-content:center}body.phn .brand .bsave svg{width:20px;height:20px}body.phn .brand .bsave .mlab{display:none}
+body.phn .brand .prof{order:2;flex:0 0 auto;padding:0;margin:0;border:0;background:none;box-shadow:none}body.phn .brand .prof .pn{display:none}body.phn .brand .prof img{width:36px;height:36px}
+/* แถบเมนูล่าง */
+body.phn nav.menu{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px 0;margin:0;padding:3px 4px calc(3px + env(safe-area-inset-bottom,0px));border-radius:0;border-width:1px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.45);background:#0b2a23}
+body.phn nav.menu>button{display:flex;flex-direction:column;grid-column:span 5;order:2;min-height:47px!important;padding:3px 1px!important;gap:2px!important;font-size:.7rem!important;line-height:1.15;border-radius:10px;transform:none}
+body.phn nav.menu>button svg{width:21px!important;height:21px!important}body.phn nav.menu .mlab{white-space:nowrap;overflow:visible;line-height:1.15}
+body.phn nav.menu>button.px{order:1;grid-column:span 6;display:none}body.phn nav.menu.more>button.px{display:flex}
+body.phn nav.menu.more{border-radius:14px 14px 0 0;border-top-color:var(--champ)}body.phn nav.menu.more>button.px{border:1px solid rgba(212,175,104,.35);margin:3px 2px;min-height:54px!important}
+body.phn nav.menu #mHome,body.phn nav.menu #mMore{display:flex}body.phn .mfold,body.phn #mnShow{display:none!important}
+body.phn:is(.scFS,.neFS,.stage,.arr,.kbd) nav.menu{display:none}body.phn.scFS:not(.kbd):not(.stage):not(.arr) nav.menu{display:grid;z-index:89}
+/* แถวเลือกเครื่องดนตรี: แถวเดียว ที่เหลืออยู่ใต้ ⚙ */
+body.phn #mselHost{margin:0 0 4px!important}body.phn #mselHost .msel{flex-wrap:nowrap;gap:6px;padding:4px 6px;margin:0;justify-content:flex-start}
+body.phn #mselHost .msel>b{display:none}body.phn #mselHost .msel .bmseg{flex:0 0 auto;order:0}body.phn #mselHost .msel #ins{flex:1 1 auto;min-width:0;order:1;min-height:38px;font-size:1rem}body.phn #phSet{display:block;order:2;flex:0 0 40px;min-height:38px;margin:0;padding:0;font-size:1.1rem;border-radius:9px}
+body.phn #mselHost .bmseg button{min-height:36px!important;padding:3px 11px!important}
+body.phn #mselHost .msel:not(.op)>:not(.bmseg):not(#ins):not(#phSet){display:none!important}
+body.phn #mselHost .msel.op{flex-wrap:wrap}body.phn #mselHost .msel.op>:not(.bmseg):not(#ins):not(#phSet){order:5}body.phn #mselHost .msel.op select{min-height:36px}body.phn #mselHost .msel.op #ins{flex:1 1 110px}body.phn #mselHost .msel.op::after{content:"";order:4;flex:1 1 100%;height:0}
+/* หน้าหลัก: เครื่องดนตรีใช้พื้นที่ที่เหลือทั้งหมด */
+body.phn:not(.stage) #insCard{min-height:var(--phA,0);margin:0;padding:4px;box-sizing:border-box}body.phn:not(.stage) #insCard>#svg{margin-top:auto;margin-bottom:auto}
+body.phn:not(.stage) .kbar{flex-wrap:nowrap;gap:5px}body.phn:not(.stage) .kbar button{min-height:36px;min-width:38px}
+body.phn.ppg:not(.stage) #insCard{position:fixed!important;left:0;right:0;top:0;visibility:hidden;pointer-events:none;z-index:-1}body.phn.ppg:not(.stage) #insCard *{visibility:hidden!important}
+body.phn.ppg:not(.stage) header.brand{display:none}body.phn.ppg:not(.stage):not(:has(#noteEdit:not([hidden]))) #mselHost{display:none}
+body.phn #kNt{white-space:nowrap;flex:0 0 auto;min-width:max-content!important;padding:2px 6px!important;font-size:.76rem!important}body.phn:not(.stage) .kbar:has(#kNt:not([hidden])) button{min-width:34px;padding:2px 4px}
+body.phn:not(.stage) #insCard>#svg{height:min(var(--fitH,300px),calc((100vw - var(--nl) - 22px)/var(--phR,2)))!important;min-height:0!important;max-height:none!important}body.phn.klp #klTog{white-space:nowrap;font-size:.72rem!important;padding:2px 5px!important}
+body.phn #toast{bottom:calc(var(--nb) + var(--pb) + 10px);z-index:95}
+/* แถบเล่น */
+body.phn #playCard{position:fixed!important;left:var(--nl)!important;right:0;bottom:var(--nb)!important;width:auto!important;max-width:none!important;transform:none!important;z-index:66;margin:0!important;border-radius:0;border-width:1px 0 0;padding:3px 6px!important;background:#0b2a23;box-shadow:none;max-height:60dvh;overflow-y:auto}
+body.phn.kbd #playCard{display:none}body.phn #fpMini,body.phn #fpG,body.phn #fpX,body.phn #fpF{display:none!important}
+body.phn #playCard .tctl{flex:1 1 auto;justify-content:space-between}body.phn #playCard .tctl button,body.phn #fpH button{min-width:40px;min-height:39px;font-size:1rem}body.phn #playCard .tctl #play{min-width:58px;flex:1 1 58px;max-width:110px}
+body.phn #playCard>.row{flex-wrap:nowrap}body.phn #playCard:has(#pmBtn[aria-expanded=true])>.row{flex-wrap:wrap}body.phn #playCard .prog{margin:2px 0 0;height:2px}
+/* หน้าต่างเมนู = เต็มจอเหนือแถบเล่น */
+body.phn:not(.neFS) main>.card.fw:not(.fwm),body.phn:not(.neFS) main>.card.fw.fwm{left:var(--nl)!important;right:0!important;top:0!important;bottom:calc(var(--nb) + var(--pb))!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;border-radius:0;border-width:0;resize:none;padding:0 8px 10px}
+body.phn:not(.neFS) main>.card.fw>.fwh,body.phn #scoreCard>.scw{cursor:default;margin:0 -8px 6px;touch-action:auto}body.phn .fwh button:not(:last-child),body.phn .scw button:not(:last-child){display:none}body.phn .fwh button,body.phn .scw button{min-width:44px;min-height:36px;font-size:1.05rem}
+body.phn main>#saveCard,body.phn main>#chingCard,body.phn main>#noteEdit:not(.fw){margin:0;padding:8px}
+body.phn .subm button{min-height:38px}
+/* พิมพ์โน้ต */
+body.phn #nePlay,body.phn #neStop,body.phn .nehelp{display:none!important}body.phn:not(.neFS) #noteEdit #neTop{position:static!important}
+body.phn.pkp:not(.kbd):not(.neFS) #noteEdit{padding-bottom:calc(var(--kpb,0px) + 8px)}body.phn #noteEdit #src{font-size:1.15rem;min-height:26dvh;max-height:none}
+body.phn .nekey{display:none!important}body.phn.pkb #noteEdit>.subm{display:none}
+body.phn .nebar{gap:4px;flex-wrap:nowrap}body.phn #neSv:empty{display:none}body.phn #neName{flex:1 1 70px;min-width:0;min-height:38px}body.phn #noteEdit .icb{min-width:42px;min-height:38px}
+/* แผงโน้ตชิดล่าง */
+body.phn.kpf .kp{left:var(--nl)!important;right:0;top:auto!important;bottom:calc(var(--nb) + var(--pb));width:auto!important;border-radius:12px 12px 0 0;border-width:1px 0 0;z-index:88;box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+body.phn.scFS.kpf .kp{bottom:var(--nb)}body.phn.neFS.kpf .kp{bottom:0}body.phn.kbd .kp{display:none!important}
+body.phn.kpf .kph{cursor:default;touch-action:auto}.phn .kp .kph button{min-width:42px!important;min-height:32px!important}.phn .kp .kph button:has(+button[aria-label^="ปิดแผง"]),.phn .kp .kph button[aria-label^="ปักแผง"]{display:none}
+body.phn.kpf .kp .kpt button{min-height:32px;font-size:.86rem}body.phn.kpf .kp>.scpad{max-height:min(44dvh,300px)}
+body.phn.kpf .kp .scl>div{gap:3px}body.phn.kpf .kp .scl>div>button,body.phn.kpf .kp .scpad .g-note>div>button,body.phn.kpf .kp .scl select{min-height:34px!important;height:auto;font-size:.88rem}
+body.phn.kpf .kp .scpad .g-note>div .nrow button{min-height:33px!important;height:33px;font-size:1.12rem!important}body.phn.kpf .kp .ngrid,body.phn.kpf .kp .nrow{gap:3px}
+body.phn.kpf .kp .g-tech button,body.phn.kpf .kp .g-cmd button,body.phn.kpf .kp .g-bar button{min-height:40px!important;font-size:.82rem!important}
+body.phn.kpf .kp .g-play>div>:is(.pl,.lpb,.ppx),body.phn.kpf .kp #fpF3{display:none!important}
+body.phn.kpf .kp .scpad .g-note>div>button{min-width:max-content!important;padding:2px 7px}
+body.phn #noteEdit>.ttl{display:none}
+/* สกอร์ */
+body.phn #scBar .sctop{flex-wrap:nowrap!important}body.phn #scBar .sctop input[type=text]{flex:1 1 90px!important;min-width:0}body.phn #scBar .sctop .tnSel{max-width:112px}
+body.phn.scFS #scoreCard{padding:0 6px calc(var(--nb) + 10px)!important}body.phn.scFS.pkp:not(.kbd) #scoreCard{padding-bottom:calc(var(--nb) + var(--kpb,0px) + 10px)!important}body.phn.scFS #scoreCard>.scw{display:none!important}
+body.phn.scFS #scoreCard .scplay{position:sticky!important;top:0!important;left:0!important;z-index:7;width:auto!important;max-width:none!important;margin:0 -6px 4px!important;padding:max(4px,env(safe-area-inset-top,0px)) 5px 4px!important;gap:3px;flex-wrap:nowrap;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+body.phn.scFS #scoreCard .scplay :is(#scG,#scRew,#scNext,.tloop,#scPos){display:none!important}body.phn.scFS #scoreCard .scplay .tctl{flex:1 1 auto}body.phn.scFS #scoreCard .scplay button{min-width:34px!important;min-height:38px!important;flex:1 1 34px}body.phn.scFS #scoreCard .scplay .scb{flex:0 0 auto;font-size:0}body.phn.scFS #scoreCard #scBpm{width:50px;min-height:36px;font-size:.95rem}body.phn.scFS .scplay .scr2{margin:0;gap:3px}
+body.phn.scFS #scoreCard #scBar{gap:4px;padding:0!important}
+/* แนวนอน: เมนูเป็นแถบซ้าย */
+@media (orientation:landscape){
+body.phn{--nb:0px;--nl:60px;--pb:45px}
+body.phn:not(.stage):not(.scFS):not(.neFS) main{max-width:none;padding:3px 6px calc(var(--pb) + 4px) 66px!important}
+body.phn header.brand{display:none}
+body.phn nav.menu{top:0;right:auto;width:60px;grid-template-columns:1fr;grid-template-rows:repeat(6,1fr);grid-auto-flow:column;grid-auto-columns:64px;border-width:0 1px 0 0;padding:2px;box-sizing:border-box}
+body.phn nav.menu>button{grid-column:1!important;min-height:0!important;padding:1px!important;font-size:.64rem!important;gap:1px!important}body.phn nav.menu.more{width:134px;border-radius:0 12px 12px 0}body.phn nav.menu.more>button.px{grid-column:2!important;order:3;margin:1px 2px;min-height:0!important}
+body.phn #playCard{padding:2px 6px!important}body.phn #playCard .tctl{justify-content:center;gap:8px}
+body.phn.scFS #scoreCard{padding-left:66px!important}body.phn.scFS #scoreCard .scplay{margin-left:-6px!important}
+body.phn.kpf .kp{left:auto!important;width:min(340px,48vw)!important;right:0;border-radius:12px 0 0 0;border-width:1px 0 0 1px}body.phn.kpf .kp>.scpad{max-height:calc(100dvh - 130px)}
+body.phn.pkp:not(.kbd):not(.neFS) #noteEdit,body.phn.scFS.pkp:not(.kbd) #scoreCard{padding-right:calc(min(340px,48vw) + 8px)!important;padding-bottom:12px!important}}
+</style>
+<script>
+/* มือถือ: หน้าหลัก + หน้าเมนูทีละหน้า · ปุ่ม "เพิ่มเติม" · ⚙ ตัวเลือกเครื่องดนตรี · ซ่อนแถบล่างตอนแป้นพิมพ์ขึ้น */
+if(document.body.classList.contains('phn')){const $=i=>document.getElementById(i),B=document.body,N=document.querySelector('nav.menu'),
+ PG=[['mNote','noteEdit'],['mScore','scoreCard'],['mChing','chingCard'],['mNatab','natabCard'],['mMix','mixCard'],['mSave','saveCard'],['mBand','bandCard']],
+ mk=(id,t,p)=>{const b=document.createElement('button');b.type='button';b.id=id;b.title=t;b.setAttribute('aria-label',t);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg><span class="mlab">'+t+'</span>';return b},
+ vis=c=>!$(c).hidden&&!(c==='noteEdit'&&$(c).closest('#scoreCard')),shut=x=>PG.forEach(([m,c])=>{if(c!==x&&vis(c))$(m).click()}),more=on=>{N.classList.toggle('more',on);$('mMore').setAttribute('aria-expanded',on)};
+ {const d=document.createElement('div');d.id='phB';B.append(d)}
+ const hm=mk('mHome','หน้าหลัก','<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5.5h4V20"/>'),mo=mk('mMore','เพิ่มเติม','<circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/>');
+ N.prepend(hm);N.insertBefore(mo,$('mBand').nextSibling);['mNew','mChing','mNatab','mBand','mStage'].forEach(i=>$(i).classList.add('px'));N.insertBefore($('mSave'),$('mNote'));
+ hm.onclick=()=>{shut();scrollTo(0,0)};mo.onclick=e=>{e.stopPropagation();more(!N.classList.contains('more'))};
+ document.addEventListener('click',e=>{if(N.classList.contains('more')&&!(e.target.closest&&e.target.closest('#mMore')))more(false)});
+ let q=0;const was={};const sync=()=>{q=0;let nw='';PG.forEach(([,c])=>{const v=vis(c);if(v&&!was[c])nw=c;was[c]=v});
+  if(nw){shut(nw);PG.forEach(([,c])=>was[c]=vis(c));if(nw==='scoreCard'||nw==='noteEdit'){if(nw==='scoreCard')setTimeout(()=>{try{SCO.closePad()}catch(e){}if(!run)$('scoreCard').scrollTop=0},120)}scrollTo(0,0);$(nw).scrollTop=0}
+  const on=PG.some(([,c])=>vis(c)),b4=B.classList.contains('ppg');B.classList.toggle('ppg',on);hm.setAttribute('aria-pressed',!on);
+  mo.setAttribute('aria-pressed',['chingCard','natabCard','bandCard'].some(vis));if(b4&&!on)dispatchEvent(new Event('resize'))};
+ const go=()=>{if(!q){q=1;queueMicrotask(sync)}},O=new MutationObserver(go);PG.forEach(([,c])=>O.observe($(c),{attributes:true,attributeFilter:['hidden']}));sync();
+ {const s=document.querySelector('.msel'),g=document.createElement('button');g.type='button';g.id='phSet';g.textContent='⚙';g.title='ตัวเลือกเครื่องดนตรี: การตั้งเสียง ไม้ แสดงมือ คีย์บอร์ด';g.setAttribute('aria-label',g.title);g.setAttribute('aria-expanded',false);g.onclick=()=>g.setAttribute('aria-expanded',s.classList.toggle('op'));s.append(g)}
+ // แผงโน้ตเปิดอยู่ = เผื่อที่ด้านล่าง
+ {const K=[...document.querySelectorAll('.kp')],f=()=>{const x=Math.max(...K.map(k=>k.offsetHeight));B.classList.toggle('pkp',x>0);B.classList.toggle('pkb',x>90)},r=new ResizeObserver(f);K.forEach(k=>r.observe(k));f();
+  const P=()=>document.querySelectorAll('.kp .g-play>div>button').forEach(b=>{if(/^[⏸⏹]$/.test(b.textContent.trim()))b.classList.add('ppx')});P();new MutationObserver(P).observe($('scPad'),{childList:true,subtree:true});new MutationObserver(P).observe($('nePad'),{childList:true,subtree:true})}
+ // แป้นพิมพ์มือถือขึ้น = ซ่อนแถบล่าง
+ {const V=window.visualViewport,hh={},f=()=>{const w=innerWidth,h=V?V.height*V.scale:innerHeight;hh[w]=Math.max(hh[w]||0,h);const a=document.activeElement;B.classList.toggle('kbd',!!(a&&a.matches('textarea,input:not([type=checkbox]):not([type=range]):not([type=radio])')&&hh[w]-h>130))};(V||window).addEventListener('resize',f);['focusin','focusout'].forEach(e=>document.addEventListener(e,()=>setTimeout(f,60)));f()}
+ new MutationObserver(()=>dispatchEvent(new Event('resize'))).observe($('svg'),{attributes:true,attributeFilter:['viewBox']});
+ dispatchEvent(new Event('resize'))}
 </script>
 </body></html>
