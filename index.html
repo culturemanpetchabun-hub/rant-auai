@@ -55,7 +55,9 @@ function init(){box=document.createElement('div');box.id='gate';box.innerHTML='<
  // เคยได้รับอนุญาตใน 7 วัน: เข้าได้ทันทีแม้ไม่มีเน็ต แล้วตรวจซ้ำเบื้องหลัง
  if(ok&&Date.now()-ok.t<KEEP&&ok.t<=Date.now()+6e4&&(!ok.until||ok.until>=today()))unlock();else show('load');check();
  setInterval(()=>{if(open&&!document.hidden)check()},30*6e4)}
-if(document.readyState==='loading')addEventListener('DOMContentLoaded',init);else init();
+// ขึ้นหน้านี้ทันทีที่หัวแอปมาถึง ไม่รอไฟล์ทั้งก้อน (12 MB) เน็ตช้าจะได้ไม่เห็นจอว่าง
+let up=0;const go=()=>{if(up)return;up=1;mo.disconnect();init()},mo=new MutationObserver(()=>{if(document.querySelector('.menu'))go()});
+if(document.readyState==='loading'){mo.observe(R,{childList:true,subtree:true});addEventListener('DOMContentLoaded',go)}else go();
 })();
 </script>
 <script>
