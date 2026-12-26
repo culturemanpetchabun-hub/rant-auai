@@ -48,8 +48,15 @@ func buildPage(page []byte) []byte {
 }
 
 // ปิด AUAI-MTTeacher ตัวอื่นที่ยังทำงานค้างอยู่ (ไม่รวมตัวนี้)
-func stopOthers() {
-	hidden("taskkill", "/F", "/IM", "AUAI-MTTeacher.exe", "/FI", "PID ne "+strconv.Itoa(os.Getpid()))
+// keep = ตัวที่เรียกตัวนี้ขึ้นมา (ตอนขอสิทธิ์ผู้ดูแลเครื่อง) ห้ามปิด
+func stopOthers(keep ...int) {
+	a := []string{"/F", "/IM", "AUAI-MTTeacher.exe", "/FI", "PID ne " + strconv.Itoa(os.Getpid())}
+	for _, p := range keep {
+		if p > 0 {
+			a = append(a, "/FI", "PID ne "+strconv.Itoa(p))
+		}
+	}
+	hidden("taskkill", a...)
 	time.Sleep(500 * time.Millisecond)
 }
 
@@ -113,6 +120,9 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--uninstall" {
 		uninstall()
 		return
+	}
+	if len(os.Args) > 1 && (os.Args[1] == "--install-all" || os.Args[1] == "--uninstall-all") {
+		os.Exit(adminTask(sub, os.Args[1:]))
 	}
 	if !testing && maybeInstall(sub) {
 		return
