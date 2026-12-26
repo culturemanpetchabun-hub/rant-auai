@@ -3637,15 +3637,17 @@ function shWhy(e){
   return 'เชื่อมต่อไม่ได้ ('+s+')';
 }
 const normSong=s=>({id:String(s.id),name:String(s.name||''),ins:insFix(s.ins),tun:s.tun==='pp'||s.tun==='ks'?s.tun:undefined,text:String(s.text||''),bpm:+s.bpm||undefined,mode:s.mode||undefined,chapType:s.chapType?String(s.chapType):undefined,chapOn:!(s.chapOn===false||s.chapOn==='false'||s.chapOn==='FALSE'),nt:(()=>{try{const n=typeof s.nt==='string'?JSON.parse(s.nt):s.nt;return n&&typeof n.t==='string'?n:undefined}catch(e){}})(),band:(()=>{try{const b=typeof s.band==="string"&&s.band?JSON.parse(s.band):s.band;return b&&b.parts?b:undefined}catch(e){}})(),updated:+s.updated||0});
+// สคริปต์ Google Sheets รุ่นเก่าไม่มีช่อง band: จำโน้ตเครื่องอื่นไว้ในเครื่องนี้ด้วย เปิดจากรายการแล้วยังได้ครบทุกเครื่อง
+function bandCopy(){try{return JSON.parse(localStorage.getItem('ranat.bandcopy.v1')||'{}')||{}}catch(e){return {}}}
 async function sGet(){
   if(store.mode==='db'){const q=await store.col.get();return q.docs.map(d=>Object.assign({id:d.id},d.data()))}
-  if(store.mode==='sheet')return (await shCall({action:'list'})).songs.map(normSong);
+  if(store.mode==='sheet'){const C=bandCopy();return (await shCall({action:'list'})).songs.map(normSong).map(s=>{const c=C[s.id];if(!s.band&&c&&c.u===s.updated)s.band=c.b;return s})}
   return lsRead();
 }
 async function sPut(id,data){
   data=JSON.parse(JSON.stringify(data));// ตัดช่องที่ไม่มีค่าออก (ที่เก็บบางแบบไม่รับ undefined)
   if(store.mode==='db')return store.col.doc(id).set(data);
-  if(store.mode==='sheet')return shCall({action:'put',id,song:data});
+  if(store.mode==='sheet'){const C=bandCopy();if(data.band)C[id]={u:+data.updated||0,b:data.band};else delete C[id];try{localStorage.setItem('ranat.bandcopy.v1',JSON.stringify(C))}catch(e){}return shCall({action:'put',id,song:data})}
   const a=lsRead().filter(s=>s.id!==id);a.push(Object.assign({id},data));if(!lsWrite(a))throw new Error('ls');
 }
 async function sDel(id){
@@ -3821,21 +3823,33 @@ document.getElementById('sfSave').onclick=async()=>{
   if(window.appToast)appToast(stState.textContent.replace(/^·\s*/,''));
 };
 document.getElementById('sfOpen').onclick=()=>{sfile._open=true;sfile.click()};
+// เปิดจากข้อมูลในไฟล์ทันที แล้วค่อยเก็บลงที่เก็บเพลง (ผู้ใช้แจ้ง 2026-12-26: เดิมถ้าที่เก็บเพลงมีปัญหา ไฟล์จะไม่เปิด หน้าจอค้างที่เครื่องเดียว)
 sfile.onchange=async()=>{
-  const f=sfile.files[0];sfile.value='';if(!f)return;
-  try{
-    const j=JSON.parse(await f.text());
-    const list=Array.isArray(j.songs)?j.songs.filter(x=>x&&typeof x.name==='string'&&typeof x.text==='string'):[];
-    if(!list.length){stState.textContent='· ไฟล์นี้ไม่มีเพลงที่นำเข้าได้';return}
-    await loadSongs();
-    for(const sg of list)await putSong(sg);
-    await loadSongs();let lost=0;list.forEach(g=>{const P=g.band&&g.band.parts;if(!P)return;const c=catOf({ins:insFix(g.ins)}),x=songs.find(y=>y.name===g.name&&catOf(y)===c),q=x&&x.band&&x.band.parts||{};if(x&&Object.keys(P).some(k=>q[k]!==P[k])){x.band=g.band;lost++}});stState.textContent='· นำเข้า '+list.length+' เพลงแล้ว (ชื่อซ้ำจะทับของเดิม)';
-    NEWS=new Set(list.map(g=>{const c=catOf({ins:insFix(g.ins)}),x=songs.find(y=>y.name===g.name&&catOf(y)===c);return x&&x.id}).filter(Boolean));document.getElementById('sfilt').value='all';document.getElementById('sfind').value='';renderSongList();
-    if((sfile._open||list.length===1)&&NEWS.size){songGo([...NEWS][0]);stState.textContent='· เปิดไฟล์แล้ว: '+list[0].name+(list.length>1?' (และเก็บอีก '+(list.length-1)+' เพลงไว้ในรายการ)':'');if(lost){stState.textContent='· เปิดครบทุกเครื่องแล้ว แต่ที่เก็บเพลง ('+(store.mode==='sheet'?'Google Sheets':'ในเครื่องนี้')+') เก็บโน้ตเครื่องอื่นไม่ครบ · เก็บไฟล์ .json นี้ไว้ แล้วเปิดจากไฟล์';if(window.appToast)appToast(stState.textContent.replace(/^·\s*/,''))}if(list.length<2)return}
-    else{document.getElementById('sview').scrollTop=0;stState.textContent='· นำเข้า '+list.length+' เพลงแล้ว อยู่บนสุดของรายการ แตะชื่อเพลงเพื่อเปิด'}
-    if(window.appToast)appToast(stState.textContent.replace(/^·\s*/,''));
-  }catch(e){stState.textContent='· นำเข้าไม่สำเร็จ ตรวจว่าเป็นไฟล์ที่ส่งออกจากแอปนี้';if(window.appToast)appToast('เปิดไฟล์ไม่สำเร็จ ต้องเป็นไฟล์ .json ที่บันทึกจากแอปนี้')}
+  const f=sfile.files[0],open=sfile._open;sfile.value='';if(!f)return;
+  const say=t=>{stState.textContent='· '+t;if(window.appToast)appToast(t)};let list=[];
+  try{const j=JSON.parse((await f.text()).replace(/^\uFEFF/,''));list=(Array.isArray(j.songs)?j.songs:[]).filter(x=>x&&typeof x.name==='string'&&typeof x.text==='string')}
+  catch(e){say('เปิดไฟล์ไม่สำเร็จ ต้องเป็นไฟล์ .json ที่บันทึกจากแอปนี้');return}
+  if(!list.length){say('ไฟล์นี้ไม่มีเพลงที่นำเข้าได้');return}
+  const same=(x,m)=>x.name===m.name&&catOf(x)===catOf(m),mem=list.map((g,i)=>{const m=Object.assign(normSong(g),{end:g.end,updated:+g.updated||Date.now()}),x=songs.find(y=>same(y,m));m.id=x?x.id:'s'+Date.now()+i+Math.floor(Math.random()*1000);return m});
+  const show=()=>{const I=mem.map(m=>m.id);songs=songs.filter(s=>!I.includes(s.id)).concat(mem);NEWS=new Set(I);renderSongList()};
+  document.getElementById('sfilt').value='all';document.getElementById('sfind').value='';show();
+  const one=open||mem.length===1;let tell='';
+  if(one){songGo(mem[0].id);tell=fileTell(mem[0]);say(tell)}else document.getElementById('sview').scrollTop=0;
+  let bad=0;
+  try{songs=await sGet()}catch(e){songs=songs.filter(s=>!mem.includes(s))}
+  for(const m of mem){const x=songs.find(y=>same(y,m)),old=m.id;if(x&&x.id!==old){m.id=x.id;if(openId===old)openId=x.id}const d=Object.assign({},m);delete d.id;try{await sPut(m.id,d)}catch(e){bad++}}
+  if(!bad){await loadSongs();mem.forEach(m=>{const s=songs.find(x=>x.id===m.id),P=m.band&&m.band.parts||{},q=s&&s.band&&s.band.parts||{};if(!s||s.text.trim()!==m.text.trim()||Object.keys(P).some(k=>q[k]!==P[k]))bad++})}
+  show();if(openId){slist.value=openId;songView()}
+  const wh=store.mode==='sheet'?'Google Sheets':store.mode==='db'?'บัญชี':'เครื่องนี้';
+  if(bad)say((one?tell+' · แต่':'นำเข้า '+mem.length+' เพลงแล้ว แต่')+'เก็บลง '+wh+' ไม่ครบ ให้เก็บไฟล์ .json นี้ไว้เปิดครั้งต่อไป');
+  else if(one)stState.textContent='· '+tell+(mem.length>1?' (และเก็บอีก '+(mem.length-1)+' เพลงไว้ในรายการ)':'');
+  else say('นำเข้า '+mem.length+' เพลงแล้ว อยู่บนสุดของรายการ แตะชื่อเพลงเพื่อเปิด');
 };
+// บอกชื่อเครื่องที่เปิดมาได้ และเครื่องที่มีโน้ตในไฟล์แต่ไม่ได้อยู่ในสกอร์
+function fileTell(m){
+  const P=m.band&&m.band.parts||{},R=m.band&&m.band.sc&&m.band.sc.rows,nm=i=>INSDEF[i]?insName(i):i,all=[m.ins,...Object.keys(P).filter(k=>k!==m.ins&&hasNotes(P[k]))],inS=R?R.filter(i=>all.includes(i)||isDrum(i)):all,out=R?all.filter(i=>!R.includes(i)):[];
+  return 'เปิดไฟล์แล้ว: '+m.name+' · '+inS.length+' เครื่อง: '+inS.map(nm).join(' ')+(out.length?' · มีโน้ตแต่ไม่ได้ใส่ในสกอร์: '+out.map(nm).join(' '):'');
+}
 // ตั้งค่า Google Sheets
 {
   const u=document.getElementById('shUrl'),k=document.getElementById('shKey'),msg=document.getElementById('shMsg');
